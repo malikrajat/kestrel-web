@@ -3215,6 +3215,47 @@ html[data-theme='light'] .share-chip:hover {
   scroll-margin-top: 6rem;
 }
 
+.install-steps {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: install-step;
+}
+.install-steps li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-3);
+  counter-increment: install-step;
+}
+.install-steps li::before {
+  content: counter(install-step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent-2);
+}
+.install-steps strong {
+  color: var(--text-2);
+  font-weight: 620;
+}
+.install-steps code {
+  overflow-wrap: anywhere;
+}
+
 /* ===== Forced colors ====================================================== */
 @media (forced-colors: active) {
   .card,

@@ -7,11 +7,15 @@
     <title>Kestrel — Private, offline file manager for Windows 11 &amp; Linux</title>
     <meta
       name="description"
-      content="A fast, completely private file manager for Windows 11 and Linux. Your data never leaves your machine — works offline, no account, no telemetry, no cloud. Free and MIT licensed."
+      content="A fast, completely private file manager for Windows 11 and Linux. Works offline, no account, no telemetry, no cloud. Free and MIT licensed."
     />
     <link rel="canonical" href="https://kestrel.rajatmalik.dev/" />
+    <link rel="alternate" hreflang="en" href="https://kestrel.rajatmalik.dev/" />
+    <link rel="alternate" hreflang="x-default" href="https://kestrel.rajatmalik.dev/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Rajat Malik" />
+    <meta name="application-name" content="Kestrel" />
+    <meta name="apple-mobile-web-app-title" content="Kestrel" />
     <meta name="theme-color" content="#04101f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#eef8ff" media="(prefers-color-scheme: light)" />
     <meta name="color-scheme" content="dark light" />
@@ -25,8 +29,8 @@
       content="A swift, native file manager for Windows 11 and Linux. Your data never leaves your machine — no account, no telemetry, no cloud. Free and MIT licensed."
     />
     <meta property="og:url" content="https://kestrel.rajatmalik.dev/" />
-    <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine. A swift, native file manager for Windows 11 and Linux." />
@@ -37,7 +41,7 @@
       name="twitter:description"
       content="A swift, native file manager for Windows 11 and Linux. Your data never leaves your machine — no account, no telemetry, no cloud."
     />
-    <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.png" />
+    <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
     <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -45,7 +49,19 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Kestrel — summary for language models" />
-    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Kestrel — the page as Markdown" />
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Kestrel — the home page and docs as Markdown" />
+    <link rel="alternate" type="application/json" href="/kestrel.json" title="Kestrel — facts for agents and scripts (JSON)" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/screenshots/hero-window.webp"
+      imagesrcset="/screenshots/hero-window-720.webp 720w, /screenshots/hero-window.webp 1440w"
+      imagesizes="(max-width: 760px) calc(100vw - 2.3rem), 700px"
+      fetchpriority="high"
+    />
 
     <!-- Applies the saved theme (and water preference) before first paint. -->
     <script src="/theme.js"></script>
@@ -65,6 +81,25 @@
             "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" }
           },
           {
+            "@type": "WebPage",
+            "@id": "https://kestrel.rajatmalik.dev/#webpage",
+            "url": "https://kestrel.rajatmalik.dev/",
+            "name": "Kestrel — Private, offline file manager for Windows 11 & Linux",
+            "description": "A fast, completely private file manager for Windows 11 and Linux. Works offline, no account, no telemetry, no cloud. Free and MIT licensed.",
+            "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
+            "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
+            "mainEntity": { "@id": "https://kestrel.rajatmalik.dev/#app" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://kestrel.rajatmalik.dev/og-image.jpg",
+              "width": 1200,
+              "height": 630,
+              "caption": "Kestrel — Completely private. Completely offline. On your machine."
+            },
+            "dateModified": "2026-12-19",
+            "inLanguage": "en"
+          },
+          {
             "@type": "Person",
             "@id": "https://kestrel.rajatmalik.dev/#author",
             "name": "Rajat Malik",
@@ -82,6 +117,18 @@
             ]
           },
           {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://kestrel.rajatmalik.dev/#source",
+            "name": "Kestrel source code",
+            "description": "The MIT-licensed source for Kestrel, a native file manager for Windows 11 and Linux built with Tauri 2, Rust, React and TypeScript.",
+            "codeRepository": "https://github.com/malikrajat/kestrel",
+            "url": "https://github.com/malikrajat/kestrel",
+            "license": "https://github.com/malikrajat/kestrel/blob/main/LICENSE",
+            "programmingLanguage": ["Rust", "TypeScript"],
+            "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
+            "targetProduct": { "@id": "https://kestrel.rajatmalik.dev/#app" }
+          },
+          {
             "@type": "SoftwareApplication",
             "@id": "https://kestrel.rajatmalik.dev/#app",
             "name": "Kestrel",
@@ -89,7 +136,10 @@
             "applicationCategory": "UtilityApplication",
             "applicationSubCategory": "File manager",
             "operatingSystem": "Windows 11 and newer, Linux",
+            "softwareRequirements": "Windows 11 or newer (x64; Arm64 best-effort), or a Linux desktop with Wayland or X11 (Ubuntu 24.04+ and Fedora current are the reference desktops)",
             "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "dateModified": "2026-12-19",
             "description": "A swift, lightweight, completely private native file manager for Windows 11 and newer and Linux. Your data never leaves your machine: no account, no telemetry, no cloud dependency, and browsing, previews, search, archives and file operations all work offline. It pairs Windows File Explorer's file-management power with Finder-style browsing: seven virtualized views, Quick Look, tags, Smart Folders, streaming copy/move with pause and resume, archive browsing, encrypted LAN Nearby Transfer, and opt-in local search.",
             "url": "https://kestrel.rajatmalik.dev/",
             "downloadUrl": "https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe",
@@ -98,8 +148,17 @@
             "license": "https://github.com/malikrajat/kestrel/blob/main/LICENSE",
             "screenshot": [
               "https://kestrel.rajatmalik.dev/screenshots/hero-window.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/views-icons.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/views-tiles.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/views-list.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/views-details.webp",
               "https://kestrel.rajatmalik.dev/screenshots/views-columns.webp",
-              "https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp"
+              "https://kestrel.rajatmalik.dev/screenshots/views-gallery.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/flow-command-palette.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/flow-panes.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/settings-light.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/home-dark.webp"
             ],
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
@@ -128,8 +187,40 @@
             ]
           },
           {
+            "@type": "HowTo",
+            "@id": "https://kestrel.rajatmalik.dev/#install",
+            "name": "How to download, verify and install Kestrel on Windows",
+            "description": "Download the standalone Windows installer, check its SHA-256 digest in PowerShell, and run it. No account is needed.",
+            "totalTime": "PT2M",
+            "tool": { "@type": "HowToTool", "name": "PowerShell" },
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Download the installer",
+                "text": "Download Kestrel_x64-setup.exe (5,602,797 bytes) for Windows 11 and newer x64.",
+                "url": "https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Verify the SHA-256 checksum",
+                "text": "In PowerShell run (Get-FileHash .\\Kestrel_x64-setup.exe -Algorithm SHA256).Hash and confirm it equals 995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4.",
+                "url": "https://kestrel.rajatmalik.dev/#download"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Run the installer",
+                "text": "Open Kestrel_x64-setup.exe. The current installer is an unsigned release candidate, so if Windows SmartScreen appears choose More info, then Run anyway.",
+                "url": "https://kestrel.rajatmalik.dev/#download"
+              }
+            ]
+          },
+          {
             "@type": "FAQPage",
             "@id": "https://kestrel.rajatmalik.dev/#faq",
+            "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#webpage" },
             "mainEntity": [
               {
                 "@type": "Question",
@@ -402,6 +493,8 @@
               </div>
               <img
                 src="/screenshots/hero-window.webp"
+                srcset="/screenshots/hero-window-720.webp 720w, /screenshots/hero-window.webp 1440w"
+                sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px"
                 width="1440"
                 height="900"
                 alt="Kestrel's Icons view open to Documents, with the navigation sidebar on the left and distinct file-type icons for Projects, Reports, archive.zip, budget.xlsx, notes.txt, photo2.png, setup.exe and song1.mp3."
@@ -500,7 +593,7 @@
                     <span class="window__title">Kestrel — Icons view</span>
                     <span class="window__chip">Ctrl+Shift+1…4</span>
                   </div>
-                  <img src="/screenshots/views-icons.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Icons view showing distinct icons for folders, archives, a spreadsheet, an image, a video, an executable, audio and documents in the Documents folder, with the sidebar on the left." />
+                  <img src="/screenshots/views-icons.webp" srcset="/screenshots/views-icons-720.webp 720w, /screenshots/views-icons.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Icons view showing distinct icons for folders, archives, a spreadsheet, an image, a video, an executable, audio and documents in the Documents folder, with the sidebar on the left." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">01</span>
@@ -528,7 +621,7 @@
                     <span class="window__title">Kestrel — Tiles view</span>
                     <span class="window__chip">Ctrl+Shift+7</span>
                   </div>
-                  <img src="/screenshots/views-tiles.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Tiles view showing each Document as a thumbnail with name, type, size and media details." />
+                  <img src="/screenshots/views-tiles.webp" srcset="/screenshots/views-tiles-720.webp 720w, /screenshots/views-tiles.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Tiles view showing each Document as a thumbnail with name, type, size and media details." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">02</span>
@@ -597,7 +690,7 @@
                     <span class="window__title">Kestrel — List view</span>
                     <span class="window__chip">Ctrl+Shift+5</span>
                   </div>
-                  <img src="/screenshots/views-list.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel List view showing the Documents folder as compact single-line rows." />
+                  <img src="/screenshots/views-list.webp" srcset="/screenshots/views-list-720.webp 720w, /screenshots/views-list.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel List view showing the Documents folder as compact single-line rows." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">04</span>
@@ -621,7 +714,7 @@
                     <span class="window__title">Kestrel — Details view</span>
                     <span class="window__chip">Ctrl+Shift+6</span>
                   </div>
-                  <img src="/screenshots/views-details.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Details view with columns for name, date modified, type and size, and the café 日本語 file selected." />
+                  <img src="/screenshots/views-details.webp" srcset="/screenshots/views-details-720.webp 720w, /screenshots/views-details.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Details view with columns for name, date modified, type and size, and the café 日本語 file selected." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">05</span>
@@ -646,7 +739,7 @@
                     <span class="window__title">Kestrel — Columns view</span>
                     <span class="window__chip">Ctrl+Shift+9</span>
                   </div>
-                  <img src="/screenshots/views-columns.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Columns view drilling from Users into Documents, Projects and plan.md, with a preview shelf on the right." />
+                  <img src="/screenshots/views-columns.webp" srcset="/screenshots/views-columns-720.webp 720w, /screenshots/views-columns.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Columns view drilling from Users into Documents, Projects and plan.md, with a preview shelf on the right." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">06</span>
@@ -671,7 +764,7 @@
                     <span class="window__title">Kestrel — Gallery view</span>
                     <span class="window__chip">Ctrl+Shift+0</span>
                   </div>
-                  <img src="/screenshots/views-gallery.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Gallery view showing a large photo preview, its dimensions and a filmstrip of the folder underneath." />
+                  <img src="/screenshots/views-gallery.webp" srcset="/screenshots/views-gallery-720.webp 720w, /screenshots/views-gallery.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Gallery view showing a large photo preview, its dimensions and a filmstrip of the folder underneath." />
                 </figure>
                 <div class="view-panel__copy">
                   <span class="view-panel__num">07</span>
@@ -735,7 +828,7 @@
                 <span class="window__title">Kestrel — Quick Look</span>
                 <span class="window__chip">Space</span>
               </div>
-              <img src="/screenshots/flow-quicklook.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Quick Look showing a text document over the Documents folder, with actions for Open, Open With, Share, Nearby Transfer, Open in Terminal and Calculate SHA-256 in the side panel." />
+              <img src="/screenshots/flow-quicklook.webp" srcset="/screenshots/flow-quicklook-720.webp 720w, /screenshots/flow-quicklook.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Quick Look showing a text document over the Documents folder, with actions for Open, Open With, Share, Nearby Transfer, Open in Terminal and Calculate SHA-256 in the side panel." />
             </figure>
           </article>
 
@@ -947,7 +1040,7 @@
                   <span class="window__title">Kestrel — Command palette</span>
                   <span class="window__chip">Ctrl+Shift+P</span>
                 </div>
-                <img src="/screenshots/flow-command-palette.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel's command palette open over a dark Documents view, listing commands such as New Tab, Split view, Batch rename, Power tools, PDF tools and folder color." />
+                <img src="/screenshots/flow-command-palette.webp" srcset="/screenshots/flow-command-palette-720.webp 720w, /screenshots/flow-command-palette.webp 1440w" sizes="(max-width: 760px) calc(100vw - 2.3rem), 700px" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel's command palette open over a dark Documents view, listing commands such as New Tab, Split view, Batch rename, Power tools, PDF tools and folder color." />
               </figure>
             </article>
 
@@ -1537,6 +1630,7 @@
                 <li><a class="btn btn--ghost btn--sm" href="https://github.com/malikrajat" target="_blank" rel="noopener">GitHub <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external" /></svg></a></li>
                 <li><a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/errajatmalik" target="_blank" rel="noopener">LinkedIn <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external" /></svg></a></li>
                 <li><a class="btn btn--ghost btn--sm" href="/about/">About this site</a></li>
+                <li><a class="btn btn--ghost btn--sm" href="/press/">Press &amp; media kit</a></li>
               </ul>
             </div>
           </article>
@@ -1586,12 +1680,17 @@
                 </div>
               </div>
 
+              <ol class="install-steps">
+                <li><strong>Download</strong> Kestrel_x64-setup.exe (5.3 MB · 5,602,797 bytes).</li>
+                <li><strong>Verify</strong> in PowerShell: <code>(Get-FileHash .\Kestrel_x64-setup.exe -Algorithm SHA256).Hash</code> should match the checksum above.</li>
+                <li><strong>Install</strong> by opening the file. If Windows SmartScreen appears, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+              </ol>
+
               <p class="download-note">
                 <strong>Straight talk:</strong> the current installer is a local release-candidate
                 build and is not yet Authenticode-signed, and the Microsoft Store identity is still
                 pending. SmartScreen may ask you to confirm. The checksum above matches the exact
-                file this page serves; run <code>Get-FileHash .\Kestrel_x64-setup.exe</code>
-                in PowerShell to compare.
+                file this page serves.
               </p>
               <ul class="download-notes">
                 <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Free and MIT licensed — no feature gates</li>
@@ -1827,6 +1926,8 @@ cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
               <li><a href="https://github.com/malikrajat/kestrel" target="_blank" rel="noopener">Source on GitHub</a></li>
               <li><a href="https://github.com/malikrajat/kestrel/issues" target="_blank" rel="noopener">Report an issue</a></li>
               <li><a href="https://github.com/malikrajat/kestrel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a></li>
+              <li><a href="/guides/">Guides &amp; how-tos</a></li>
+              <li><a href="/press/">Press &amp; media kit</a></li>
               <li><a href="/contact/">Contact the maker</a></li>
               <li><a href="#faq">Common questions</a></li>
             </ul>
@@ -1844,6 +1945,23 @@ cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
           </div>
         </div>
 
+        <div class="share-strip" aria-labelledby="share-title">
+          <div class="share-strip__copy">
+            <strong id="share-title">No ads. No trackers. Just word of mouth.</strong>
+            <span>If Kestrel earns a place on your machine, pass the link to someone who still cares where their files live.</span>
+          </div>
+          <div class="share-strip__actions">
+            <button class="share-chip" type="button" data-share-native hidden>Share…</button>
+            <button class="share-chip" type="button" data-copy-link>Copy link</button>
+            <a class="share-chip" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fkestrel.rajatmalik.dev%2F&amp;text=Kestrel%20%E2%80%94%20a%20completely%20private%2C%20offline%20file%20manager%20for%20Windows%2011%20and%20Linux.%20No%20account%2C%20no%20telemetry%2C%20no%20cloud." target="_blank" rel="noopener noreferrer">Share on X</a>
+            <a class="share-chip" href="https://www.reddit.com/submit?url=https%3A%2F%2Fkestrel.rajatmalik.dev%2F&amp;title=Kestrel%20%E2%80%94%20private%2C%20offline%20file%20manager%20for%20Windows%2011%20%26%20Linux" target="_blank" rel="noopener noreferrer">Reddit</a>
+            <a class="share-chip" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fkestrel.rajatmalik.dev%2F&amp;t=Kestrel%20%E2%80%94%20a%20completely%20private%2C%20offline%20file%20manager" target="_blank" rel="noopener noreferrer">Hacker News</a>
+            <a class="share-chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fkestrel.rajatmalik.dev%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="share-chip" href="mailto:?subject=Kestrel%20%E2%80%94%20private%2C%20offline%20file%20manager&amp;body=Thought%20you%20might%20like%20Kestrel%3A%20https%3A%2F%2Fkestrel.rajatmalik.dev%2F">Email</a>
+          </div>
+          <p class="share-strip__status" data-copy-link-status role="status" aria-live="polite"></p>
+        </div>
+
         <div class="footer__bottom">
           <span>© 2026 Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" target="_blank" rel="noopener">Rajat Malik</a></span>
           <span>No analytics, no cookies, no ads. Your files never leave your machine.</span>
@@ -1853,8 +1971,11 @@ cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
           <a href="/about/">About this site</a>
+          <a href="/guides/">Guides</a>
+          <a href="/press/">Press kit</a>
           <a href="/contact/">Contact</a>
           <a href="/llms.txt">llms.txt</a>
+          <a href="/kestrel.json">kestrel.json</a>
           <a href="/sitemap.xml">Sitemap</a>
         </nav>
       </div>

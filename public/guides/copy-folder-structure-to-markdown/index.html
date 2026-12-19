@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Copy a folder structure as Markdown or text — Kestrel guides</title>
+    <meta
+      name="description"
+      content="Capture a folder tree as Markdown, relative paths, file URLs or absolute paths without screenshots, using Kestrel's developer copy tools — and share structure without leaking private paths."
+    />
+    <link rel="canonical" href="https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/" />
+    <link rel="alternate" hreflang="en" href="https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/" />
+    <link rel="alternate" hreflang="x-default" href="https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/" />
+    <link rel="alternate" type="text/markdown" href="/guides/copy-folder-structure-to-markdown/index.md" title="This guide as Markdown" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Rajat Malik" />
+    <meta name="application-name" content="Kestrel" />
+    <meta name="theme-color" content="#04101f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e9f5fc" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Kestrel" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Copy a folder structure as Markdown or text for docs and AI prompts" />
+    <meta property="og:description" content="Capture a folder tree without screenshots using Kestrel's developer copy tools — and keep private paths out of what you share." />
+    <meta property="og:url" content="https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/" />
+    <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Copy a folder structure as Markdown or text" />
+    <meta name="twitter:description" content="Capture a folder tree without screenshots using Kestrel's developer copy tools." />
+    <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/legal/legal.css" />
+    <script src="/legal/legal.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kestrel.rajatmalik.dev/#website",
+            "url": "https://kestrel.rajatmalik.dev/",
+            "name": "Kestrel"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://kestrel.rajatmalik.dev/#author",
+            "name": "Rajat Malik",
+            "url": "https://rajatmalik.dev/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kestrel.rajatmalik.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://kestrel.rajatmalik.dev/guides/" },
+              { "@type": "ListItem", "position": 3, "name": "Copy a folder structure as Markdown or text", "item": "https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/" }
+            ]
+          },
+          {
+            "@type": "Article",
+            "@id": "https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/#article",
+            "headline": "Copy a folder structure as Markdown or text for docs and AI prompts",
+            "description": "Capture a folder tree as Markdown, relative paths, file URLs or absolute paths without screenshots, using Kestrel's developer copy tools — and share structure without leaking private paths.",
+            "datePublished": "2026-12-19",
+            "dateModified": "2026-12-19",
+            "inLanguage": "en",
+            "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
+            "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" },
+            "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
+            "mainEntityOfPage": "https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/",
+            "image": "https://kestrel.rajatmalik.dev/og-image.jpg",
+            "articleSection": "Developer workflow"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="doc-header">
+      <div class="doc-header__inner">
+        <a class="brand" href="/" aria-label="Kestrel — home">
+          <img src="/icons/icon-256.png" width="34" height="34" alt="" />
+          <span>Kestrel</span>
+        </a>
+        <nav class="doc-nav" aria-label="Site">
+          <a href="/">Home</a>
+          <a href="/#download">Download</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/about/">About this site</a>
+          <a href="/guides/" aria-current="page">Guides</a>
+          <a href="/press/">Press</a>
+          <a href="/contact/">Contact</a>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc" id="main">
+      <p class="doc__eyebrow">Guide · Developer workflow</p>
+      <h1>Copy a folder structure as Markdown or text.</h1>
+      <div class="doc__meta">
+        <span>Updated 19 December 2026</span>
+        <span>5 min read</span>
+        <span>For docs, bug reports and AI prompts</span>
+      </div>
+
+      <p class="doc__lead">
+        Explaining a project layout in a README, an issue or an AI prompt usually ends with either
+        a screenshot nobody can search or a request to “just run <code>tree</code>”. Kestrel puts
+        the tree and the path you need on the clipboard straight from the file manager — no
+        terminal, no extension and no upload.
+      </p>
+
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#tools">The two copy tools</a></li>
+          <li><a href="#paths">Copy Path As: which format when</a></li>
+          <li><a href="#structure">Copy Folder Structure step by step</a></li>
+          <li><a href="#prompts">Using it in docs and AI prompts</a></li>
+          <li><a href="#privacy">Keep private paths out</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="tools">The two copy tools</h2>
+      <p>
+        Kestrel has developer copy options in the right-click menu for any selection. They run
+        locally — the text goes to your clipboard and nowhere else.
+      </p>
+      <ul>
+        <li><strong>Copy Path As</strong> — right-click a selection to copy its path in one of several formats: absolute path, path relative to the current folder, quoted path, Unix-style or quoted Unix path, <code>file://</code> URL, parent folder path, or a Markdown link.</li>
+        <li><strong>Copy Folder Structure</strong> — right-click a folder (or the empty background inside a folder) to copy a bounded tree of what is inside. Heavy dependency and VCS folders such as <code>node_modules</code>, <code>target</code> and <code>.git</code> are marked as skipped rather than dumped in full.</li>
+        <li><strong>Quick path copy</strong> — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copies the path of the current selection when you do not need a special format.</li>
+      </ul>
+      <p>
+        <strong>Open in Terminal</strong> and <strong>Open in Editor / IDE</strong> sit in the same
+        menu when Kestrel detects a terminal or editor.
+      </p>
+
+      <h2 id="paths">Copy Path As: which format when</h2>
+      <p>
+        For a file at <code>C:\Users\you\Projects\app\src\main.ts</code>, the useful variants look
+        roughly like this:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Format</th>
+              <th scope="col">Typical output</th>
+              <th scope="col">Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Absolute</th>
+              <td><code>C:\Users\you\Projects\app\src\main.ts</code></td>
+              <td>Pasting into a terminal, File Explorer or an app dialog.</td>
+            </tr>
+            <tr>
+              <th scope="row">Relative to current folder</th>
+              <td><code>src\main.ts</code></td>
+              <td>READMEs, code comments, issue reports and prompts that should stay portable.</td>
+            </tr>
+            <tr>
+              <th scope="row">Quoted</th>
+              <td><code>"C:\Users\you\My Project\src\main.ts"</code></td>
+              <td>Paths containing spaces in a shell command.</td>
+            </tr>
+            <tr>
+              <th scope="row">Unix-style</th>
+              <td><code>src/main.ts</code> or <code>/c/Users/you/...</code></td>
+              <td>Git Bash, WSL notes, cross-platform docs.</td>
+            </tr>
+            <tr>
+              <th scope="row">file:// URL</th>
+              <td><code>file:///C:/Users/you/Projects/app/src/main.ts</code></td>
+              <td>Markdown or HTML links that open locally.</td>
+            </tr>
+            <tr>
+              <th scope="row">Markdown link</th>
+              <td><code>[main.ts](src/main.ts)</code></td>
+              <td>Docs, changelogs and chat messages that render Markdown.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Use relative paths or Markdown links whenever the text will be shared — they read the same
+        on every machine and do not expose your user name.
+      </p>
+
+      <h2 id="structure">Copy Folder Structure step by step</h2>
+      <ol>
+        <li>Open the project folder in Kestrel.</li>
+        <li>Right-click the folder in the sidebar, in the file list, or on empty background inside it.</li>
+        <li>Choose <strong>Copy Folder Structure</strong>. Kestrel walks a bounded tree; heavy dependency and VCS folders (<code>node_modules</code>, <code>target</code>, <code>.git</code>) are marked skipped so the output stays readable.</li>
+        <li>Paste into your README, issue, notes or prompt. Trim anything you do not want to share.</li>
+        <li>For a specific file inside that tree, right-click it → <strong>Copy Path As</strong> → <strong>Markdown link</strong> or <strong>Relative</strong> and add it next to the structure.</li>
+      </ol>
+      <p>
+        The copied structure is a snapshot; it does not keep updating. Copy it again after adding
+        or renaming folders.
+      </p>
+
+      <h2 id="prompts">Using it in docs and AI prompts</h2>
+      <p>
+        A folder structure is often the cheapest context you can give a person or a language model.
+        Instead of pasting a screenshot, paste text — it is searchable, diffable and accessible to
+        screen readers. A useful pattern is: the file tree first, then the specific files you want
+        to discuss as relative Markdown links. For example, a README section can show a layout
+        like this:
+      </p>
+      <pre><code>app/
+├── src/
+│   ├── main.ts
+│   └── ui/
+├── tests/
+└── package.json</code></pre>
+      <p>
+        That snippet is just an example of the kind of text you can paste. You can pair it with
+        Kestrel’s <strong>Calculate SHA-256</strong> action in the same context menu when you need
+        to identify a file, or <strong>Open in Terminal</strong> when you want to run
+        <code>tree</code> yourself with custom filters.
+      </p>
+
+      <h2 id="privacy">Keep private paths out</h2>
+      <ul>
+        <li><strong>Your clipboard is local.</strong> Kestrel copies text to your machine’s clipboard; it has no telemetry or cloud service, and nothing is uploaded by the copy action.</li>
+        <li><strong>Paths leak user names and project names.</strong> Prefer relative, Unix-style or Markdown-link formats in public issues and prompts. Avoid absolute paths when pasting into a chat with a hosted model or a public issue tracker.</li>
+        <li><strong>Check the tree before sending.</strong> Even a bounded structure can reveal internal project names, client names or folder conventions. Read it once before hitting send.</li>
+        <li><strong>Heavy folders are skipped.</strong> That keeps the output useful and avoids accidentally listing thousands of dependency files.</li>
+      </ul>
+
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="/guides/finder-style-file-manager-windows/">Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks</a></li>
+        <li><a href="/guides/private-file-manager-windows/">How to choose a private, offline file manager for Windows 11</a></li>
+        <li><a href="/guides/transfer-files-windows-linux-without-cloud/">How to transfer files between Windows and Linux without the cloud</a></li>
+      </ul>
+
+      <div class="cta-box">
+        <p><strong>Developer tools, no terminal required.</strong> Copy Path As, Copy Folder Structure, Open in Terminal and Calculate SHA-256 are built into Kestrel.</p>
+        <div class="btn-row">
+          <a class="btn" href="/#download">Download Kestrel <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/guides/">All guides</a>
+        </div>
+      </div>
+
+      <footer class="doc-footer">
+        <div class="doc-footer__links">
+          <a href="/">Home</a>
+          <a href="/#download">Download</a>
+          <a href="/guides/">Guides</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/about/">About this site</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No analytics, no cookies, no ads.</p>
+      </footer>
+    </main>
+  </body>
+</html>
