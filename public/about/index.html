@@ -9,15 +9,81 @@
       content="How kestrel.rajatmalik.dev is made: the water shader, the real screenshots, the typefaces, the privacy choices and the maker behind Kestrel."
     />
     <link rel="canonical" href="https://kestrel.rajatmalik.dev/about/" />
-    <meta name="robots" content="index, follow" />
+    <link rel="alternate" hreflang="en" href="https://kestrel.rajatmalik.dev/about/" />
+    <link rel="alternate" hreflang="x-default" href="https://kestrel.rajatmalik.dev/about/" />
+    <link rel="alternate" type="text/markdown" href="/about/index.md" title="About this site as Markdown" />
+    <link rel="alternate" type="application/json" href="/kestrel.json" title="Kestrel facts (JSON)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="Rajat Malik" />
-    <meta name="theme-color" content="#04101f" />
+    <meta name="application-name" content="Kestrel" />
+    <meta name="theme-color" content="#04101f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e9f5fc" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kestrel" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="About this site — Kestrel" />
+    <meta property="og:description" content="How kestrel.rajatmalik.dev is made: the water shader, the real screenshots, the typefaces, the privacy choices and the maker behind Kestrel." />
+    <meta property="og:url" content="https://kestrel.rajatmalik.dev/about/" />
+    <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About this site — Kestrel" />
+    <meta name="twitter:description" content="How kestrel.rajatmalik.dev is made: the water shader, real screenshots, typefaces and the maker behind Kestrel." />
+    <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/legal/legal.css" />
     <script src="/legal/legal.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kestrel.rajatmalik.dev/#website",
+            "url": "https://kestrel.rajatmalik.dev/",
+            "name": "Kestrel"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://kestrel.rajatmalik.dev/#author",
+            "name": "Rajat Malik",
+            "url": "https://rajatmalik.dev/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://kestrel.rajatmalik.dev/about/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kestrel.rajatmalik.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "About this site", "item": "https://kestrel.rajatmalik.dev/about/" }
+            ]
+          },
+          {
+            "@type": "AboutPage",
+            "@id": "https://kestrel.rajatmalik.dev/about/#webpage",
+            "url": "https://kestrel.rajatmalik.dev/about/",
+            "name": "About this site — Kestrel",
+            "description": "How kestrel.rajatmalik.dev is made: the water shader, the real screenshots, the typefaces, the privacy choices and the maker behind Kestrel.",
+            "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
+            "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/about/#breadcrumb" },
+            "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
+            "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
+            "dateModified": "2026-12-19",
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +98,9 @@
           <a href="/#download">Download</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
-          <a href="/about/">About this site</a>
+          <a href="/about/" aria-current="page">About this site</a>
+          <a href="/guides/">Guides</a>
+          <a href="/press/">Press</a>
           <a href="/contact/">Contact</a>
           <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
             <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
@@ -85,7 +153,8 @@
         <li><strong>Screenshots</strong><span>Every product image in <code>/screenshots/</code> is a capture of the Kestrel production interface using its built-in demo file set, exported as WebP. The Content-view row anatomy, the Job Center and the Nearby Transfer pairing panel are labelled illustrations or schematics, not screenshots. The hero wraps the real capture in a decorative “your machine” boundary, privacy chips and a “Local only” bar label drawn in CSS and inline SVG — a visual metaphor, not an extra app feature.</span></li>
         <li><strong>Performance numbers</strong><span>Taken from the December 2026 Kestrel performance audit on a Windows 11 reference machine. The home page's “How these numbers were measured” panel explains the host and the limits; the full methodology lives in the repository at <code>docs/qa/performance.md</code>.</span></li>
         <li><strong>Privacy</strong><span>Completely private by design: no analytics, no cookies, no ads. The home page and static documents load no third-party fonts, scripts or iframes; the <a href="/contact/">contact page</a> uses Web3Forms and hCaptcha only when you open and use its form. The only browser storage is three local preferences (theme, water on/off, and keyboard preset preview), described in the <a href="/privacy/">privacy notice</a> — your data never leaves your machine.</span></li>
-        <li><strong>Crawlers</strong><span>The site ships <a href="/sitemap.xml">a sitemap</a>, <a href="/robots.txt">robots.txt</a>, <a href="/llms.txt">llms.txt</a> and a plain-Markdown copy of the home page in <a href="/llms-full.txt">llms-full.txt</a>. There are no invented ratings, user counts or testimonials anywhere on this site.</span></li>
+        <li><strong>Crawlers &amp; agents</strong><span>The site is static HTML readable without JavaScript, with a <a href="/sitemap.xml">sitemap</a> (including image captions), <a href="/robots.txt">robots.txt</a> that welcomes search and AI crawlers, <a href="/llms.txt">llms.txt</a>, a full plain-Markdown copy in <a href="/llms-full.txt">llms-full.txt</a>, Markdown mirrors of each document, and a machine-readable <a href="/kestrel.json">kestrel.json</a> fact sheet with the installer URL, byte size and SHA-256 digest. Structured data covers the app, author, FAQ, install steps, articles and press assets. An IndexNow key and script help search engines pick up new pages after deployment. There are no invented ratings, user counts or testimonials anywhere on this site.</span></li>
+        <li><strong>Media &amp; sharing</strong><span>Social cards use one optimised 1200×630 JPEG with complete Open Graph and Twitter metadata on every indexable page. Screenshots are real WebP captures with responsive 720 px variants and dimensions on every <code>&lt;img&gt;</code>. The <a href="/press/">press &amp; media kit</a> collects boilerplate, honest caveats, logos, all captures and plain share links; <a href="/guides/">guides</a> cover private file management, Finder-style browsing, cloud-free Windows↔Linux transfer and developer copy tools.</span></li>
       </ul>
 
       <h2>The maker</h2>
@@ -111,12 +180,15 @@
 
       <p>
         <a class="btn" href="/">Back to Kestrel <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/press/">Press &amp; media kit</a>
       </p>
 
       <footer class="doc-footer">
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>
+          <a href="/guides/">Guides</a>
+          <a href="/press/">Press &amp; media kit</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
           <a href="/contact/">Contact</a>

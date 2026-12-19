@@ -21,3 +21,27 @@
 /downloads/*
   Content-Disposition: attachment
   Cache-Control: public, max-age=86400
+
+# Hashed Vite assets are content-addressed; font and image files rarely change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/screenshots/*
+  Cache-Control: public, max-age=2592000
+/icons/*
+  Cache-Control: public, max-age=2592000
+/legal/*
+  Cache-Control: public, max-age=86400
+/theme.js
+  Cache-Control: public, max-age=86400
+/llms.txt
+  Cache-Control: public, max-age=3600
+/llms-full.txt
+  Cache-Control: public, max-age=3600
+/kestrel.json
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600

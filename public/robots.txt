@@ -1,55 +1,84 @@
 # Kestrel — https://kestrel.rajatmalik.dev
-# Everything here is public and meant to be readable, including by AI crawlers.
+# Everything here is public and meant to be readable, including by AI crawlers
+# and agents. See https://kestrel.rajatmalik.dev/llms.txt and /kestrel.json.
 
 User-agent: *
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+# Search engines
 User-agent: Googlebot
 Allow: /
-
+User-agent: Googlebot-Image
+Allow: /
 User-agent: Bingbot
 Allow: /
-
+User-agent: DuckDuckBot
+Allow: /
+User-agent: YandexBot
+Allow: /
 User-agent: Applebot
 Allow: /
 
+# OpenAI
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Google AI / Gemini grounding
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence / other Apple crawlers
 User-agent: Applebot-Extended
 Allow: /
 
+# Meta
+User-agent: meta-externalagent
+Allow: /
+User-agent: meta-externalfetcher
+Allow: /
+User-agent: FacebookBot
+Allow: /
+
+# Amazon, Common Crawl, Cohere, Mistral, ByteDance, You.com, DuckDuckGo AI
 User-agent: Amazonbot
 Allow: /
-
 User-agent: CCBot
 Allow: /
-
 User-agent: cohere-ai
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: YouBot
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
+
+# Other AI assistants and research crawlers
+User-agent: AI2Bot
+Allow: /
+User-agent: Diffbot
+Allow: /
+User-agent: omgili
 Allow: /
 
 Sitemap: https://kestrel.rajatmalik.dev/sitemap.xml

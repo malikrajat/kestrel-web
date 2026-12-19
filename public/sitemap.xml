@@ -8,6 +8,23 @@
     <image:image>
       <image:loc>https://kestrel.rajatmalik.dev/screenshots/hero-window.webp</image:loc>
       <image:title>Kestrel Icons view open to Documents</image:title>
+      <image:caption>Kestrel Icons view open to Documents with distinct file-type icons, wrapped in the “your machine” privacy frame.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-icons.webp</image:loc>
+      <image:title>Kestrel Icons view with Stacks and Explorer-aligned file-type glyphs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-tiles.webp</image:loc>
+      <image:title>Kestrel Tiles view with thumbnails and media details</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-list.webp</image:loc>
+      <image:title>Kestrel List view with compact rows</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-details.webp</image:loc>
+      <image:title>Kestrel Details view with sortable columns</image:title>
     </image:image>
     <image:image>
       <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-columns.webp</image:loc>
@@ -21,6 +38,116 @@
       <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp</image:loc>
       <image:title>Kestrel Quick Look over Documents</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-command-palette.webp</image:loc>
+      <image:title>Kestrel command palette over a Documents view</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/guides/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-columns.webp</image:loc>
+      <image:title>Kestrel Columns view with a preview shelf</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp</image:loc>
+      <image:title>Kestrel Quick Look over the Documents folder</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/guides/transfer-files-windows-linux-without-cloud/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/press/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/og-image.jpg</image:loc>
+      <image:title>Kestrel social card — Completely private. Completely offline. On your machine.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/hero-window.webp</image:loc>
+      <image:title>Kestrel Icons view, Documents folder</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-icons.webp</image:loc>
+      <image:title>Kestrel Icons view with distinct file types</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-tiles.webp</image:loc>
+      <image:title>Kestrel Tiles view</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-list.webp</image:loc>
+      <image:title>Kestrel List view</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-details.webp</image:loc>
+      <image:title>Kestrel Details view</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-columns.webp</image:loc>
+      <image:title>Kestrel Columns view with preview shelf</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/views-gallery.webp</image:loc>
+      <image:title>Kestrel Gallery view with filmstrip</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp</image:loc>
+      <image:title>Kestrel Quick Look over Documents</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-command-palette.webp</image:loc>
+      <image:title>Kestrel command palette</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/flow-panes.webp</image:loc>
+      <image:title>Kestrel List view with docked Preview and Details panes in the light theme</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/home-dark.webp</image:loc>
+      <image:title>Kestrel Home hub in the dark theme</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/settings-dark.webp</image:loc>
+      <image:title>Kestrel Settings Appearance panel in the dark theme</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kestrel.rajatmalik.dev/screenshots/settings-light.webp</image:loc>
+      <image:title>Kestrel Settings Appearance panel in the light theme</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kestrel.rajatmalik.dev/about/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kestrel.rajatmalik.dev/privacy/</loc>
@@ -33,12 +160,6 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://kestrel.rajatmalik.dev/about/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kestrel.rajatmalik.dev/contact/</loc>

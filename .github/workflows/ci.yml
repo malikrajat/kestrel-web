@@ -25,7 +25,7 @@ jobs:
       - name: Audit the built site
         run: npm run audit
 
-      - name: Check llms-full.txt is up to date
+      - name: Check Markdown and llms-full.txt are up to date
         run: |
           npm run llms
-          git diff --exit-code -- public/llms-full.txt
+          git diff --exit-code -- public/llms-full.txt public/privacy/index.md public/terms/index.md public/about/index.md public/press/index.md public/contact/index.md public/guides

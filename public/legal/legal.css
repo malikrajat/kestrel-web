@@ -1130,6 +1130,16 @@ main p a,
 main li a {
   overflow-wrap: anywhere;
 }
+kbd {
+  padding: 0.08em 0.42em;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--kbd-bg);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--text);
+  white-space: nowrap;
+}
 @media (max-width: 700px) {
   body {
     font-size: 16px;

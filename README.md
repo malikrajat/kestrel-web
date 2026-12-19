@@ -21,8 +21,11 @@ npm install
 npm run dev        # local dev server at http://127.0.0.1:5173
 npm run build      # typecheck + production build -> dist/
 npm run preview    # serve dist/ at http://127.0.0.1:4174
-npm run audit      # assertions against the built site in Chromium (needs build first)
-npm run llms       # regenerate public/llms-full.txt from the rendered home page (needs build + preview)
+npm run audit      # 376 assertions against the built site in Chromium (needs build first)
+npm run llms       # regenerate public/llms-full.txt and every per-page index.md mirror (needs build + preview)
+npm run icons      # regenerate PWA/touch icons from public/favicon.svg (Chromium)
+npm run shots      # regenerate 720px WebP variants of the nine home screenshots (Chromium)
+npm run indexnow   # submit public/sitemap.xml URLs to IndexNow after deploying (-- --dry-run supported)
 ```
 
 `audit` and `llms` start `vite preview` themselves if nothing is listening on port 4174. Chromium must
@@ -55,10 +58,28 @@ to override it in `.env.local` or CI. Without a key the contact form falls back 
 Static documents live in `public/` as self-contained HTML sharing `public/legal/legal.css` and
 `public/legal/legal.js`:
 
+- `/press/` — press & media kit: quick facts, short/medium/long boilerplate with copy buttons,
+  honest caveats, logo/social-card downloads, all 13 real captures with full-size download links,
+  plain share links and press contact.
+- `/guides/` — guides hub plus four practical guides:
+  - `/guides/private-file-manager-windows/` — a seven-question privacy checklist and how to test
+    a file manager offline, with Kestrel's answers and limits.
+  - `/guides/finder-style-file-manager-windows/` — Finder-style Columns, Quick Look, tags, Stacks
+    and Smart Folders on Windows 11, plus where File Explorer still fits.
+  - `/guides/transfer-files-windows-linux-without-cloud/` — USB, SMB, SFTP, Syncthing or Kestrel
+    Nearby Transfer, with step-by-step LAN pairing and troubleshooting.
+  - `/guides/copy-folder-structure-to-markdown/` — copying path variants and a bounded folder
+    tree for docs, issue reports and AI prompts.
 - `/privacy/` — combined website + app privacy notice, including the contact form's two services
-- `/terms/` — MIT licence note, download status, site terms
+- `/terms/` — MIT licence note, download status, site terms and press-asset permission
 - `/about/` — colophon: how the site, the water effect and the contact form are built
 - `/404.html` — branded not-found page with `noindex`
+
+The home page also ends with a privacy-friendly **share strip** (native share when the browser
+supports it, copy-link, and plain compose links for X, Reddit, Hacker News, LinkedIn and email —
+no scripts or trackers) and the download card spells out the three steps: download, verify in
+PowerShell, install (including the SmartScreen "More info → Run anyway" path for the unsigned
+release candidate).
 
 The **contact page** is a second Vite HTML entry (`contact/index.html`) so its script can be bundled
 and typechecked:
@@ -100,6 +121,75 @@ and typechecked:
   stays hidden and the CSS gradient in `.water-fallback` takes over.
 - **Performance:** internal resolution is capped at 2 megapixels and DPR 1.6. The loop stops when the
   tab is hidden or water is off; reduced motion draws a single frame and stops.
+
+---
+
+## Reach, media and AI readability
+
+- **One social card, optimised.** `public/og-image.jpg` is a 1200×630 JPEG (~128 KB, down from a
+  503 KB PNG) generated from `.qa/og.html`; every indexable page sets complete Open Graph and
+  Twitter tags (title, description, URL, image dimensions/type/alt). The Finder-style guide leads
+  with the real Columns screenshot instead.
+- **Real media with responsive delivery.** All 13 captures are real WebP files. The nine home
+  screenshots ship 720px variants (`*-720.webp`, e.g. hero 11.5 KB instead of 33.9 KB) selected
+  through `srcset`/`sizes`; every image declares `width`/`height` and meaningful alt text. The
+  hero is preloaded with its responsive candidates and the two critical fonts are preloaded.
+  The manifest carries purpose-built 192/512/maskable icons and wide screenshots.
+- **Machine-readable facts for agents.** `/kestrel.json` carries the download URL, byte size,
+  SHA-256, platforms, feature list, limits, privacy flags and links. `/llms.txt` adds a
+  "For AI agents and scripts" section with the verify command and install caveat.
+  `/llms-full.txt` now contains the home page, privacy, terms, about, press kit, guides hub, all
+  four guides and contact. Each of those pages also has a Markdown mirror at `<path>/index.md`,
+  advertised with `<link rel="alternate" type="text/markdown">` and generated from the rendered
+  HTML so the two cannot drift.
+- **Structured data everywhere.** The home graph connects `WebSite`, `WebPage`, `Person`,
+  `SoftwareApplication`, `SoftwareSourceCode`, `HowTo` (download → verify checksum → install) and
+  `FAQPage`. Press, privacy, terms, about, contact, the guides hub and each article carry their
+  own `BreadcrumbList` plus page/article structured data. No ratings, reviews or version strings
+  are fabricated.
+- **Crawlers and discovery.** `robots.txt` explicitly welcomes search and AI crawlers (OpenAI,
+  Anthropic, Perplexity, Google-Extended, Applebot-Extended, Meta, Mistral, DuckDuckBot, CCBot
+  and others). `sitemap.xml` lists all 11 indexable pages and 14 unique images with captions.
+  A public IndexNow key file lives at `/<32-hex>.txt`; `tools/indexnow.mjs` discovers it and
+  submits every sitemap URL to participating engines after a deploy.
+- **Share and press tools.** The press kit's copy buttons and the home share strip are plain
+  links/local clipboard only; the privacy notice records that. `legal.js` provides copy-target
+  buttons and native share on static documents; `main.ts` provides the home share strip.
+- **Guides for organic reach.** Four intent-matched guides (private file manager, Finder-style
+  browsing on Windows, cloud-free Windows↔Linux transfer, folder structure for docs/AI prompts)
+  give search and AI answers real, linkable content without overclaiming.
+
+---
+
+## Getting the word out (manual distribution checklist)
+
+The site now gives every channel something useful to point at. These steps are manual because
+they need a human account and community norms — do them in order, be transparent that you are
+the maker, and never buy reviews/stars or post the same link where self-promotion is banned.
+
+1. **Search engines:** verify `kestrel.rajatmalik.dev` in Google Search Console and Bing Webmaster
+   Tools, submit `https://kestrel.rajatmalik.dev/sitemap.xml`, then run `npm run indexnow` after
+   each deploy (the key file is already in `public/`). Check coverage after a week.
+2. **GitHub:** set the app repository's Description/Website to `https://kestrel.rajatmalik.dev/`,
+   add topics such as `file-manager`, `windows`, `linux`, `tauri`, `rust`, `privacy`, `offline`,
+   `open-source`, `finder`, `explorer`, pin the repo, and publish release notes linking the site.
+   Keep `LICENSE`, `SECURITY.md` and `CONTRIBUTING.md` easy to find.
+3. **Directories:** submit to AlternativeTo (as an alternative to Windows File Explorer and
+   Finder-style managers), Product Hunt, SourceForge/Softpedia-style software directories, and
+   relevant awesome lists (Tauri, Windows, Linux, privacy tools) via a PR that follows each list's
+   rules. Use the `/press/` boilerplate and real screenshots rather than inventing numbers.
+4. **Communities:** consider Show HN, Lobsters, and the relevant Reddit communities
+   (`r/software`, `r/opensource`, `r/Windows11`, `r/linux`, `r/privacy`, `r/selfhosted`). Read each
+   community's rules first, post as the maker, lead with the privacy/offline design and the honest
+   unsigned-candidate caveat, and answer questions instead of dropping a link and leaving.
+5. **Press and creators:** use `/press/` for boilerplate, facts and assets. Pitch privacy, open
+   source and Windows↔Linux newsletters/podcasts/bloggers with a specific angle (e.g. "a file
+   manager with no telemetry and opt-in local search") and include the limits.
+6. **Owned channels:** share via your own site, newsletter, LinkedIn, dev.to/Medium (canonical to
+   the guides), and add the site link to your GitHub/npm profiles. The footer share strip and
+   press share links already open the networks' composers without adding trackers.
+7. **After launch:** keep the guides and FAQ current, reply to issues and press email, publish a
+   short changelog when limits change, and only then run `npm run indexnow` again.
 
 ---
 
@@ -150,18 +240,24 @@ and typechecked:
 
 | File | Purpose |
 | --- | --- |
-| `public/robots.txt` | Allows everything and names AI crawlers explicitly |
-| `public/sitemap.xml` | Home plus the four static documents, with image entries for key screenshots |
-| `public/llms.txt` | Curated, verifiable summary for language models |
-| `public/llms-full.txt` | Generated from the rendered home page by `npm run llms` |
-| `public/site.webmanifest` | Install metadata and shortcuts |
-| `public/og-image.png` | 1200×630 social card (water rings, real Columns capture, measured stats, no version) |
-| `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icons/icon-256.png` | Brand icons from the app |
+| `public/robots.txt` | Allows everything and names search + AI crawlers explicitly |
+| `public/sitemap.xml` | All 11 indexable pages (home, press, guides hub + 4 guides, about, privacy, terms, contact) with `lastmod` and image entries with captions |
+| `public/llms.txt` | Curated summary for language models, including a "For AI agents and scripts" section |
+| `public/llms-full.txt` | Generated from every rendered page by `npm run llms` (home, docs, press, guides, contact) |
+| `public/kestrel.json` | Machine-readable fact sheet: download URL, size, SHA-256, platforms, features, limits, privacy, links |
+| `public/*/index.md`, `public/guides/*/index.md` | Generated Markdown mirrors of privacy, terms, about, press, guides hub + four guides, and contact |
+| `public/site.webmanifest` | Install metadata, 192/512/maskable icons, wide screenshots and shortcuts |
+| `public/og-image.jpg` | 1200×630 JPEG social card (~128 KB; water rings, real Columns capture, measured stats, no version) |
+| `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180), `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png`, `icons/icon-256.png` | Brand icons from the app/vector |
+| `public/<32-hex>.txt` | IndexNow verification key, discovered by `tools/indexnow.mjs` and checked by the audit |
 | `public/.well-known/security.txt` | RFC 9116 pointer to the app's security policy |
 
-Structured data in `index.html` is one connected graph: `WebSite`, `Person`, `SoftwareApplication`
-(MIT, download URL, feature list) and `FAQPage` whose ten answers mirror the ten visible questions.
-There is no `aggregateRating` and no version field.
+Structured data: the home page is one connected graph of `WebSite`, `WebPage`, `Person`,
+`SoftwareApplication` (MIT, download URL, nine screenshots, feature list, no version),
+`SoftwareSourceCode`, `HowTo` (download → checksum → install) and `FAQPage` whose ten answers
+mirror the ten visible questions. Static documents add `BreadcrumbList` plus `WebPage`/`AboutPage`/
+`ContactPage`/`CollectionPage`, and each guide is an `Article`. There is no `aggregateRating`,
+no invented `review`, and no version field.
 
 ---
 
@@ -180,7 +276,9 @@ The site is a static directory (`dist/`) intended for **Cloudflare Pages** on th
   only hCaptcha (`script-src`, `frame-src`, `style-src`, `connect-src`, `worker-src blob:`) plus
   `https://api.web3forms.com` for submissions; `form-action` includes `mailto:` for the no-JS form.
 - **Download headers:** `/downloads/*` is served with `Content-Disposition: attachment` and a one-day
-  cache.
+  cache. Hashed `/assets/*` and `/fonts/*` are cached for a year as immutable; screenshots and icons
+  for 30 days; `legal.js`/`legal.css`, `theme.js`, `llms*.txt`, `kestrel.json`, `sitemap.xml` and
+  `robots.txt` for 1 hour–1 day.
 - **Environment:** `.env` carries `VITE_WEB3FORMS_ACCESS_KEY` (public routing key). Override in
   `.env.local` or the Pages build environment if a dedicated key is created.
 - **Domain:** bind `kestrel.rajatmalik.dev` to the Pages project. `public/CNAME` is kept for hosts
@@ -192,46 +290,65 @@ After deploying, verify the headers, contact form and installer once:
 curl -sI https://kestrel.rajatmalik.dev/ | grep -i -E 'strict-transport|content-security|x-frame|permissions-policy'
 curl -sI https://kestrel.rajatmalik.dev/contact/ | grep -i content-security-policy
 curl -sL https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe | sha256sum
+npm run indexnow -- --dry-run   # inspect the sitemap submission payload
+npm run indexnow                # submit all sitemap URLs via IndexNow (key file is already deployed)
 ```
 
-Only the home page, documents and contact page are loaded from this origin except on `/contact/`, so
-the general CSP stays self-only and the contact rule is the only place hCaptcha/Web3Forms hosts are
-named.
+The audit applies the general `_headers` CSP in Chromium to the home, press, guide and privacy
+pages and fails on any console error; verify the real headers with the curl check above after
+deploy. Only the home page, documents and contact page are loaded from this origin except on
+`/contact/`, so the general CSP stays self-only and the contact rule is the only place
+hCaptcha/Web3Forms hosts are named.
 
 ---
 
 ## Checks
 
 `npm run build` runs `tsc --noEmit` then Vite (home + contact entries). `npm run audit` drives the
-built site in Chromium and asserts **204 checks**:
+built site in Chromium and asserts **376 checks**:
 
 - clean load: no console errors, failed requests or third-party requests on the home page;
 - one `h1`, a privacy-led hero headline, the on-machine promise, the hero "your machine" boundary
-  label, four privacy pillars, canonical, meta description, complete JSON-LD graph and matching FAQ
-  count (including the data-never-leaves question);
-- no product version string in home copy, structured data, documents, contact page or `llms*.txt`;
+  label, four privacy pillars, canonical, a search-sized meta description, the JPEG Open Graph and
+  Twitter card, the responsive-hero preload, manifest link, llms/JSON alternates, 720w/1440w
+  srcsets on all nine screenshots, image dimensions, the three install steps and the share strip;
+- complete JSON-LD graph (`WebSite`, `WebPage`, `Person`, `SoftwareApplication`,
+  `SoftwareSourceCode`, `HowTo`, `FAQPage`) and matching FAQ count (including the data-never-leaves
+  question), with no version, stale checksum or invented ratings;
+- no product version string in home copy, structured data, documents, new guides/press pages,
+  contact, Markdown mirrors, structured data, `llms*.txt` or `kestrel.json`;
 - WebGL water initialised, floating "Click the water" hint visible and dismissed after first
   interaction, ripple counter increments on pointer/touch, water toggle persists, theme toggle
   persists, reduced motion suppresses ripples and hides the hint, mobile hides the floating hint and
   keeps the inline invite;
 - all seven view tabs select exactly one panel and respond to arrow keys;
 - query demo token combinations (2 → 1 → 0 → 6 → 3 → 2), keyboard preset switching, Job Center pause,
-  checksum copy to clipboard, FAQ open/close;
+  checksum copy to clipboard and copy-link share button, FAQ open/close;
+- static documents (privacy, terms, about, press, guides hub, all four guides, 404): titles, one
+  h1, canonical, description, JPEG social card, Markdown mirror link, breadcrumb/page structured
+  data, image dimensions and loading, axe-core WCAG A/AA in dark and light, 360px overflow, and
+  every internal document link responding 200;
+- press-kit copy button copies the boilerplate and restores its label;
 - contact page: fields, mailto fallback action, hCaptcha widget mounted, theme remount, empty/invalid
   validation with all errors, successful mocked Web3Forms submission and payload contents, reset
   after success, captcha-refusal wording with data kept, honeypot dropped without network, no-JS
-  fallback, allowed-hosts-only and no console errors, axe in dark theme and 360 px overflow;
+  fallback, OG card, Markdown mirror, ContactPage structured data, allowed-hosts-only, local links,
+  no console errors, axe in dark theme and 360 px overflow;
 - every in-page anchor and local link resolves (HTTP 200);
 - no horizontal overflow at ten widths from 320 px to 1920 px, on mobile and on all documents;
 - scroll reveals leave nothing hidden after a jump to the bottom;
 - counters finish on their true values (`804`, `196`, `166.2`, `95.3`) and every image loads;
-- axe-core WCAG A/AA reports zero violations on the home page in light and dark themes, on the contact
-  page and on all four other static documents;
+- axe-core WCAG A/AA reports zero violations on the home page in light and dark themes and on every
+  static document and the contact page;
 - JavaScript-disabled home and contact fallbacks, reduced-motion and mobile-menu/mobile-touch flows;
 - documents serve 200, share the theme key with the home page and keep their links alive;
-- installer size + SHA-256 (unversioned filename), `robots.txt`, `sitemap.xml` URLs, `llms.txt`,
-  `llms-full.txt`, `site.webmanifest`, `security.txt`, `og-image.png` and `_headers` directives
-  (general CSP self-only, contact CSP detached with only hCaptcha + Web3Forms).
+- installer size + SHA-256 (unversioned filename), `robots.txt` (search + AI agents), `sitemap.xml`
+  URLs and image URLs, `llms.txt`, `llms-full.txt`, per-page Markdown mirrors, `kestrel.json`
+  download/hash/size parity and feature/limit counts, `site.webmanifest` icons/screenshots/
+  shortcuts, `security.txt`, responsive 720px variants, `og-image.jpg` size + real JPEG 1200×630
+  dimensions, the IndexNow key file, and `_headers` directives (general CSP self-only, contact CSP
+  detached with only hCaptcha + Web3Forms, HSTS, cache rules), plus a simulated general-CSP run
+  across home, press, a guide and privacy with zero console errors.
 
 ---
 
@@ -249,17 +366,23 @@ src/
 .env / .env.example        Web3Forms access key (public routing key) + override docs
 public/
   downloads/               unversioned Windows installer + .sha256 sidecar
-  screenshots/             WebP captures of the production UI (demo file set)
+  screenshots/             WebP captures of the production UI (demo file set) + 720px variants
   fonts/                   Inter, Space Grotesk, JetBrains Mono + OFL licences
-  icons/                   app icon PNGs
-  legal/                   legal.css (includes contact form styles) + legal.js shared by static docs
-  privacy/ terms/ about/   static documents
+  icons/                   app icon PNGs (192, 256, 256@2x, 512, maskable-512)
+  legal/                   legal.css (includes contact form, guides, press styles) + legal.js
+  privacy/ terms/ about/ press/ contact/   static documents + generated index.md if a source page
+  guides/                  guides hub + 4 guides, each with generated index.md
   theme.js                 pre-paint theme + water preference bootstrap
-  robots.txt sitemap.xml llms.txt llms-full.txt site.webmanifest _headers CNAME 404.html og-image.png
+  robots.txt sitemap.xml llms.txt llms-full.txt kestrel.json site.webmanifest _headers CNAME
+  apple-touch-icon.png 404.html og-image.jpg favicon.svg favicon.ico <32-hex-indexnow>.txt
 tools/
-  audit.mjs                Playwright + axe audit of the built site
-  make-llms-full.mjs       regenerates llms-full.txt from the rendered page
+  audit.mjs                Playwright + axe audit of the built site (376 checks)
+  make-llms-full.mjs       regenerates llms-full.txt + per-page Markdown mirrors
+  make-icons.mjs           regenerates 180/192/512/maskable icons from favicon.svg
+  make-responsive-shots.mjs  regenerates 720px WebP screenshot variants
+  indexnow.mjs             submits sitemap URLs to IndexNow after deploy
   server.mjs               starts/reuses vite preview for the tools
+.qa/                       OG-card HTML + render-og.mjs, scratch output
 ```
 
 ---
@@ -267,15 +390,35 @@ tools/
 ## Notes for the next edit
 
 - If a product fact, measurement or limit changes in the app repository, update **all** the places
-  that repeat it: `index.html` (visible copy + JSON-LD), the FAQ, `public/llms.txt`, the static
-  privacy/terms/about pages where relevant, and the installer/hash if a new build is published.
-- Then run `npm run build && npm run llms && npm run build && npm run audit`.
+  that repeat it: `index.html` (visible copy + JSON-LD), the FAQ, `public/press/index.html`,
+  `public/llms.txt`, `public/kestrel.json`, the static privacy/terms/about pages and guides where
+  relevant, and the installer/hash if a new build is published.
+- Then run `npm run build && npm run llms && npm run build && npm run audit`. Markdown mirrors and
+  `llms-full.txt` are generated; never hand-edit them. In CI, the `llms` step must leave
+  `public/llms-full.txt` and every `index.md` mirror unchanged.
+- When adding a page: add it to `PAGES` in `tools/make-llms-full.mjs`, `public/sitemap.xml`, the
+  footer/nav links, `public/llms.txt`, and the `docs` list (or the contact/crawler checks) in
+  `tools/audit.mjs`; give it complete head meta/OG/Twitter/JSON-LD, a Markdown alternate link and a
+  newline-separated fact entry in the sitemap. New guides also go in the guides hub, `Article`
+  schema and the "Contents" links.
+- When adding a new screenshot: add it to `public/screenshots/`, the press gallery with a real
+  caption, `site.webmanifest` screenshots, `sitemap.xml` images, the JSON-LD screenshot list and the
+  audit lists; if it appears on the home page with a 720px variant, add it to `NAMES` in
+  `tools/make-responsive-shots.mjs`, give the `<img>` `srcset`/`sizes`, and preload the hero only.
+- The social card is regenerated with `node .qa/render-og.mjs` (writes `public/og-image.jpg`); keep
+  it well under 250 KB. Icons come from `npm run icons`; keep `favicon.svg` as the source.
+- `npm run indexnow` reads the single 32-hex `.txt` key file in `public/` and posts every sitemap
+  URL. It only works after the matching key file is live on the production domain.
 - When a new installer is dropped into `public/downloads/Kestrel_x64-setup.exe`, update the SHA-256
   constant in `tools/audit.mjs`, the copy button's `data-copy-sha`, the visible hash, the JSON-LD
-  download URL and `public/llms.txt`. Do not add a version to the filename or copy.
+  download URL, `public/kestrel.json` (`download.windows.sizeBytes`/`sha256`), `public/llms.txt`,
+  the press quick facts and the audit size assertion. Do not add a version to the filename or copy.
 - The water shader palette lives at the top of `scene()` in `src/water.ts`; light/dark factors are the
   `uLight` values in the same function. The floating hint copy/markup is `[data-water-hint]` in
   `index.html`, styled in `src/styles/sections.css`, dismissed in `src/main.ts`.
+- Share links/copy live in the footer `.share-strip` (`index.html` + `src/main.ts`), press page
+  share row (`public/press/index.html`) and `public/legal/legal.js` (copy targets + native share).
+  Keep the privacy notice in sync if a share feature ever adds a network request — it should not.
 - The contact form's key is `.env` → `VITE_WEB3FORMS_ACCESS_KEY`; the hCaptcha site key and endpoint
   are constants at the top of `src/contact.ts`. The delivery note and cards are in
   `contact/index.html`; privacy disclosures must be kept in sync with what the form sends.

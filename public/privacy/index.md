@@ -1,0 +1,94 @@
+# Privacy, in plain language.
+
+> Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. Your data never leaves your computer — no telemetry, no accounts, no analytics, local-only app data, and the few optional network and contact-form services explained.
+
+- Canonical URL: https://kestrel.rajatmalik.dev/privacy/
+- Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
+- Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
+- Generated from the rendered page on 2026-12-19.
+
+---
+
+Privacy
+There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, logs and index on your own computer.
+
+## The short version
+- **No telemetry, analytics, advertising, accounts or tracking** in Kestrel.
+- **Completely private, completely offline: your data never leaves your machine.** Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.
+- **No cookies, no analytics. Third parties only on the contact page.** Fonts, styles, scripts, screenshots and the installer are served from this domain. The contact form loads hCaptcha and submits through Web3Forms only when you open and use it.
+- **Local logs only.** Diagnostics stay on your PC unless you choose to export and share them.
+- **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them.
+- **One online feature is on by default:** optional update checks against the public GitHub Releases API for the repository you configure. You can turn it off or clear the repository.
+
+## This website
+
+### What is stored in your browser
+This site stores three small preferences in `localStorage` so your choices survive a reload:
+- `kestrel-theme` — `light` or `dark`.
+- `kestrel-water` — whether the interactive water background is `on` or `off`.
+- `kestrel-keymap` — the keyboard preset shown in the shortcut preview.
+These values never leave your browser and are not sent to any server. Clearing site data in your browser removes them. The only other local storage is your browser's own cache of the files it downloaded to display the page.
+
+### No cookies, no analytics
+This site sets no cookies and runs no analytics, tag manager, advertising, heat-map, session-recording or A/B-testing tool. The home page and every document except the contact page load no third-party fonts, scripts, videos or iframes. The interactive water effect is drawn locally by your browser using WebGL on a single canvas; it sends no data anywhere. Share buttons are plain links to those networks’ own share pages, and the copy buttons use your own clipboard — nothing is sent to another site unless you choose a link.
+
+### The contact form
+The [contact page](https://kestrel.rajatmalik.dev/contact/) is the only part of this site that involves another company. Nothing is sent to either service until you choose to open that page or press *Send message*.
+- **hCaptcha (Intuition Machines, Inc.).** Opening the contact page loads hCaptcha's script and challenge frame to tell people from bots. hCaptcha receives standard request data — such as your IP address, browser details and the page address — and may set its own storage or cookies inside its challenge frame. It is not loaded on any other page of this site.
+- **Web3Forms.** When you press *Send message*, the name, email address, optional phone number, message and hCaptcha token you entered are posted to Web3Forms (api.web3forms.com). Web3Forms emails them to the site owner at [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev) with your email address as the reply-to. Nothing is posted publicly, there is no mailing list and the message is kept only as long as needed to answer it.
+- **No JavaScript or blocked spam check?** Without JavaScript the form opens your own email app instead. If hCaptcha is blocked you can still try the form; if the service refuses it, email [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev) directly.
+The form asks you not to send passwords, licence keys or private files. hCaptcha and Web3Forms handle their own data under their respective privacy policies ([hcaptcha.com/privacy](https://www.hcaptcha.com/privacy) and [web3forms.com/privacy](https://web3forms.com/privacy)).
+
+### Hosting and downloads
+Like any website, the hosting provider that serves these static files may process standard request information — such as your IP address, user agent, requested URL, timestamp and referring page — to deliver the site and protect it from abuse. That information is handled under the hosting provider's own policy; the site owner does not use it to identify you and does not combine it with any other data. Downloading the Windows installer is a direct file download from this domain; the SHA-256 checksum printed on the home page lets you verify that the file you received is the file that was published.
+
+## The Kestrel app
+Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account or a connection, and it contains no third-party analytics, advertising, session-recording or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
+
+## What Kestrel stores locally
+Everything below stays in your local user profile. Kestrel does not upload any of it.
+| Data | Location on Windows | Purpose |
+| --- | --- | --- |
+| **Settings** | `%APPDATA%\Kestrel\config\settings.json` plus a backup | Theme, layout, update preferences and other app settings |
+| **App data and metadata** | `%LOCALAPPDATA%\Kestrel\app.db` and related files | Tags, comments, saved view preferences, recent items, favorites, tab session restore and the operation recovery journal |
+| **Search index** | `%LOCALAPPDATA%\Kestrel\index.db` (only if you opt in) | Local SQLite FTS5 index of locations you explicitly add; extracted text only if you enable content search |
+| **Logs** | `%LOCALAPPDATA%\Kestrel\logs\` | Rotating diagnostic logs, `panic.log` and `ui-errors.log` recording app version, error message and developer contact details when something fails |
+| **Diagnostics exports** | `%LOCALAPPDATA%\Kestrel\diagnostics\` | Created only when you click **Export diagnostics**: a local zip of logs, versions and settings, never file contents (paths are redacted if you enable that option) |
+| **Downloaded updates** | `%LOCALAPPDATA%\Kestrel\updates\` | Installer packages downloaded after an update notification, verified by size and SHA-256 when GitHub publishes a digest |
+| **Caches** | `%LOCALAPPDATA%\Kestrel\cache\` | Local thumbnail, icon, view and preview caches so browsing stays fast |
+On Linux the equivalent files live under the XDG directories used by Kestrel (`~/.config/kestrel`, `~/.local/share/kestrel`, `~/.cache/kestrel`, `~/.local/state/kestrel/logs`). Portable mode stores its data next to the application executable. You can delete these folders at any time. Uninstalling the app removes the program but leaves your settings, tags and logs in place unless you remove them yourself.
+
+## When Kestrel uses the network
+Kestrel makes network requests only in the following cases:
+- **Update checks (optional, on by default).** When update checks are enabled, Kestrel requests the public GitHub Releases API for the repository configured in **Settings → About & Updates** (default `malikrajat/kestrel`): `https://api.github.com/repos/<owner>/<repo>/releases/latest` for the Stable channel, or `.../releases?per_page=20` for the Beta channel. If a newer release exists and you choose to download it (or automatic download is enabled), Kestrel downloads the matching installer from `https://github.com/<owner>/<repo>/releases/download/...` and verifies its size and SHA-256 digest when one is published. GitHub receives your IP address, the app's User-Agent (`Kestrel/<version>`) and standard request metadata under GitHub's Privacy Statement. Kestrel sends no identifiers, file names or usage data with these requests. You can disable automatic checks and downloads, or clear the repository field, at any time.
+- **Nearby Transfer (optional, off by default).** When you enable Nearby Transfer and send or receive files, Kestrel discovers devices on your local network using UDP broadcast on port 47823 and connects directly to the chosen device over mutually authenticated TLS. Files travel only between the two devices on your LAN; there is no cloud relay, no internet service and no account. The discovery broadcast and transfer connection are not used for anything else.
+- **Links you click.** Buttons such as this website, the developer portfolio, GitHub repository or bug report link open in your default browser only when you click them.
+- **Microsoft Store builds.** If you installed Kestrel from the Microsoft Store, updates are delivered by the Microsoft Store; the app itself does not download or install Store updates.
+- **Operations you start through your operating system.** Network drives, SMB shares and cloud placeholder files are handled by Windows or Linux and the provider clients installed on your machine. Kestrel makes no cloud-provider API calls and stores no cloud accounts.
+
+## Diagnostics and indexing
+**Search indexing is opt-in.** A fresh install has no indexed locations. You choose folders in **Settings → Search**, and content extraction is off by default. Extracted text, when enabled, is stored only in the local index database. If `index.db` is corrupted it is preserved as `index.corrupt-*.db` and rebuilt automatically. Network, UNC and disabled folders are searched live and never indexed.
+**Logs stay local.** When an error occurs, Kestrel writes a local entry to its rotating logs and/or `ui-errors.log`. Entries include the app version, operating system, error message or stack and developer contact details; they never include file contents. Nothing is uploaded automatically. **Export diagnostics** creates a local zip that you may choose to share with the developer. If you enable **Redact paths**, configured path-like fields and log file paths are replaced in the export.
+
+## Permissions
+- **Internet (`internetClient`):** used only for optional GitHub update checks and links you open.
+- **Full trust (`runFullTrust`) on Windows/MSIX:** Kestrel is a desktop file manager and needs normal access to the files and folders you browse, copy, move, tag or move to the Recycle Bin, and to local storage for its metadata database.
+- Kestrel does not request camera, microphone, location, contacts, calendar, phone-call or background-task permissions.
+
+## Your choices and deleting data
+- Turn off update checks or clear the update repository in **Settings → About & Updates**.
+- Leave Nearby Transfer disabled, or forget allowed devices in **Settings → Nearby Transfer**.
+- Remove indexed locations, rebuild or clear the local index in **Settings → Search**.
+- Export settings as JSON, or reset individual sections / all settings, in **Settings → Advanced**.
+- Delete the data folders listed above at any time, or use **Export diagnostics** only when you decide to share a report.
+- Clear this website's local storage in your browser to remove its theme, water and keymap preferences.
+
+## Children and sensitive data
+Kestrel does not knowingly collect personal information from anyone, including children. It does not process payment data, health data, location data or biometric data.
+
+## International users
+Because Kestrel does not collect or transmit personal data to the developer, there is no international transfer of your data by the app. GitHub update requests and hosting-provider request logs are handled by those providers as described above.
+
+## Changes and contact
+If this policy changes, the updated version will be published at this address with a new effective date and, where appropriate, noted in the app's release notes.
+Questions about privacy can be sent through the [contact page](https://kestrel.rajatmalik.dev/contact/), the developer's website at [rajatmalik.dev](https://rajatmalik.dev/), or the public repository's issue tracker at [github.com/malikrajat/kestrel](https://github.com/malikrajat/kestrel/issues).

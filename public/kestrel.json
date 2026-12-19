@@ -1,0 +1,115 @@
+{
+  "name": "Kestrel",
+  "tagline": "Completely private. Completely offline. On your machine.",
+  "description": "A swift, native, completely private file manager for Windows 11 and Linux. Your data never leaves your machine: no account, no telemetry, no cloud, and browsing, previews, archives, search and file operations all work offline.",
+  "url": "https://kestrel.rajatmalik.dev/",
+  "source": "https://github.com/malikrajat/kestrel",
+  "issues": "https://github.com/malikrajat/kestrel/issues",
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/malikrajat/kestrel/blob/main/LICENSE"
+  },
+  "price": {
+    "amount": 0,
+    "currency": "USD",
+    "note": "Free and open source. No paid tier, subscription, trial, account or upsell. No ads."
+  },
+  "platforms": {
+    "supported": [
+      "Windows 11 and newer (x64 primary; Arm64 best-effort)",
+      "Linux (Wayland first, X11 supported; Ubuntu 24.04+ and Fedora current are reference desktops; AppImage, deb and rpm packages)"
+    ],
+    "notSupported": ["Windows 10", "macOS", "iOS", "Android"]
+  },
+  "download": {
+    "windows": {
+      "url": "https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe",
+      "filename": "Kestrel_x64-setup.exe",
+      "sizeBytes": 5602797,
+      "sizeLabel": "5.3 MB",
+      "sha256": "995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4",
+      "sha256Sidecar": "https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe.sha256",
+      "signing": "Unsigned local release-candidate build. Authenticode signing and Microsoft Store identity are pending; Windows SmartScreen may ask the user to confirm.",
+      "verifyPowerShell": "(Get-FileHash .\\Kestrel_x64-setup.exe -Algorithm SHA256).Hash",
+      "installNote": "Run the installer. If SmartScreen appears for this unsigned build, choose More info, then Run anyway."
+    },
+    "linux": {
+      "packages": ["AppImage", "deb", "rpm"],
+      "url": "https://github.com/malikrajat/kestrel/releases",
+      "buildGuide": "https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md",
+      "note": "Built by the release workflow from the same source. Flatpak and Snap manifests are templates, not published builds yet."
+    },
+    "source": {
+      "clone": "git clone https://github.com/malikrajat/kestrel.git",
+      "build": "cd kestrel && pnpm install && pnpm tauri:build"
+    }
+  },
+  "privacy": {
+    "telemetry": false,
+    "analytics": false,
+    "accounts": false,
+    "cloudDependency": false,
+    "advertising": false,
+    "crashUpload": false,
+    "worksOffline": true,
+    "indexing": "Strictly opt-in per folder; content extraction off by default; local SQLite FTS5 index.",
+    "nearbyTransfer": "Off by default; LAN-only UDP discovery on 47823 and direct mutually authenticated TLS with ephemeral certificates and a six-digit pairing code; no cloud relay.",
+    "updateChecks": "Optional GitHub Releases update checks for the configured repository are the only online feature on by default; they can be turned off or the repository cleared.",
+    "localData": ["%APPDATA%\\Kestrel", "%LOCALAPPDATA%\\Kestrel (Windows)", "XDG config, data, cache and state directories (Linux)"],
+    "privacyNotice": "https://kestrel.rajatmalik.dev/privacy/"
+  },
+  "features": [
+    "Seven virtualized views: Icons with Stacks, Tiles, Content, List, Details, Columns and Gallery",
+    "Finder-style Quick Look with Space, arrow navigation, full-screen and image rotation",
+    "Tabs that tear off into new windows, session restore, dual pane and linked navigation",
+    "Command palette with fuzzy search for commands, settings, recents, tags and paths",
+    "Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center",
+    "Conflict handling with Replace, Skip, Keep Both, Merge and apply-to-all",
+    "Undo and redo across file operations, plus a crash-recovery operation journal",
+    "Archive browsing, extraction and compression for ZIP, 7z, TAR and TAR.GZ with optional AES-256",
+    "Batch rename with regex, tokens, live preview, conflict checks and undo",
+    "Opt-in local SQLite FTS5 search with query tokens, live unindexed search and Smart Folders",
+    "Encrypted LAN-only Nearby Transfer between Windows and Linux",
+    "Windows shell context menus, Win+Shift+E global hotkey, Taskbar Jump List and WSL discovery",
+    "Linux Wayland and X11 support, XDG launchers, portals and GVFS mounts",
+    "Quick Actions and power tools: PDFs from images, image conversion, duplicate finder, checksums, disk usage treemap, split/join and folder compare preview",
+    "Developer tools: Copy Path As (absolute, relative, parent, quoted, Unix, file URL, Markdown), Copy Folder Structure, Open in Terminal and detected editors or IDEs",
+    "Custom Actions with argument-array execution and a local Plugin API with a Settings manager",
+    "Light, dark and system themes, compact density, reduced motion, high contrast, keyboard presets and rebinding"
+  ],
+  "limits": [
+    "In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback.",
+    "RAR archives can be read only when 7-Zip is installed; RAR creation is not supported.",
+    "Folder compare is a read-only preview, not a two-way sync.",
+    "Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems.",
+    "Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet.",
+    "Nearby Transfer interrupted transfers do not resume yet; partial files are cleaned up so a retry starts clean.",
+    "The interface ships in English.",
+    "The Windows installer is an unsigned release-candidate build; Authenticode signing and Microsoft Store identity are pending."
+  ],
+  "technology": {
+    "framework": "Tauri 2",
+    "backend": "Rust",
+    "frontend": "React and TypeScript",
+    "webView": "WebView2 on Windows, WebKitGTK on Linux",
+    "notIncluded": ["Electron", "bundled Chromium", "Node runtime"]
+  },
+  "author": {
+    "name": "Rajat Malik",
+    "role": "Senior Lead Software Engineer at Siemens",
+    "url": "https://rajatmalik.dev/",
+    "github": "https://github.com/malikrajat",
+    "linkedin": "https://www.linkedin.com/in/errajatmalik"
+  },
+  "links": {
+    "home": "https://kestrel.rajatmalik.dev/",
+    "press": "https://kestrel.rajatmalik.dev/press/",
+    "guides": "https://kestrel.rajatmalik.dev/guides/",
+    "llms": "https://kestrel.rajatmalik.dev/llms.txt",
+    "llmsFull": "https://kestrel.rajatmalik.dev/llms-full.txt",
+    "sitemap": "https://kestrel.rajatmalik.dev/sitemap.xml",
+    "security": "https://kestrel.rajatmalik.dev/.well-known/security.txt",
+    "contact": "mailto:contact@rajatmalik.dev"
+  },
+  "lastUpdated": "2026-12-19"
+}

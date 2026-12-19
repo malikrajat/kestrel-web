@@ -9,7 +9,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
     "audit": "node tools/audit.mjs",
-    "llms": "node tools/make-llms-full.mjs"
+    "llms": "node tools/make-llms-full.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "shots": "node tools/make-responsive-shots.mjs",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -9,7 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensurePreview } from './server.mjs';
@@ -79,14 +79,35 @@ try {
     theme: document.documentElement.dataset.theme,
     water: document.documentElement.dataset.water,
     jsonLd: document.querySelector('script[type="application/ld+json"]')?.textContent ?? '',
+    ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '',
+    twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') ?? '',
+    twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content') ?? '',
+    preloadHero: document.querySelector('link[rel="preload"][as="image"]')?.getAttribute('href') ?? '',
+    preloadHeroSrcset: document.querySelector('link[rel="preload"][as="image"]')?.getAttribute('imagesrcset') ?? '',
+    preloadHeroSizes: document.querySelector('link[rel="preload"][as="image"]')?.getAttribute('imagesizes') ?? '',
+    manifest: document.querySelector('link[rel="manifest"]')?.getAttribute('href') ?? '',
+    alternates: Array.from(document.querySelectorAll('link[rel="alternate"]')).map((link) => link.getAttribute('href') ?? ''),
+    srcsets: Array.from(document.querySelectorAll('img[srcset]')).map((img) => img.getAttribute('srcset') ?? ''),
+    imagesMissingDims: Array.from(document.images).filter((img) => !img.getAttribute('width') || !img.getAttribute('height')).length,
+    installSteps: Array.from(document.querySelectorAll('.install-steps li')).map((item) => item.textContent?.replace(/\s+/g, ' ').trim() ?? ''),
+    shareLinks: Array.from(document.querySelectorAll('.share-strip a')).map((link) => link.getAttribute('href') ?? ''),
+    shareTitle: document.querySelector('.share-strip__copy strong')?.textContent?.trim() ?? '',
   }));
   check(meta.title.startsWith('Kestrel —'), 'home title names Kestrel');
-  check(meta.description.length > 110, 'home meta description is present');
+  check(meta.description.length > 110 && meta.description.length <= 165, `home meta description is present and search-sized (${meta.description.length} chars)`);
   check(meta.canonical === 'https://kestrel.rajatmalik.dev/', 'home canonical URL');
   check(meta.h1s === 1, 'exactly one h1 on home');
   check(meta.h1.includes('Completely private.') && meta.h1.includes('Completely offline.') && meta.h1.includes('On your machine.'), 'hero headline leads with privacy');
   check(meta.theme === 'dark', 'dark theme is default under prefers-color-scheme: dark');
   check(meta.water === 'on', 'water is on by default');
+  check(meta.ogImage === 'https://kestrel.rajatmalik.dev/og-image.jpg' && meta.twitterImage === meta.ogImage && meta.twitterCard === 'summary_large_image', 'home uses the optimised JPEG social card for Open Graph and Twitter');
+  check(meta.preloadHero.includes('hero-window') && meta.preloadHeroSrcset.includes('hero-window-720.webp 720w') && meta.preloadHeroSrcset.includes('hero-window.webp 1440w') && meta.preloadHeroSizes.includes('700px'), 'hero image is preloaded with its responsive 720w/1440w candidates');
+  check(meta.manifest === '/site.webmanifest', 'home links the web app manifest');
+  check(['/llms.txt', '/llms-full.txt', '/kestrel.json'].every((href) => meta.alternates.includes(href)), 'home advertises llms.txt, llms-full.txt and kestrel.json alternates');
+  check(meta.srcsets.length >= 9 && meta.srcsets.every((set) => set.includes('-720.webp 720w') && set.includes('1440w')), 'all nine home screenshots carry 720w/1440w srcset candidates');
+  check(meta.imagesMissingDims === 0, 'every home image declares width and height');
+  check(meta.installSteps.length === 3 && meta.installSteps.join(' ').includes('Get-FileHash') && meta.installSteps.join(' ').includes('More info') && meta.installSteps.join(' ').includes('Run anyway'), 'download card shows download, verify and SmartScreen install steps');
+  check(meta.shareLinks.some((href) => href.includes('twitter.com/intent')) && meta.shareLinks.some((href) => href.includes('reddit.com/submit')) && meta.shareLinks.some((href) => href.includes('news.ycombinator.com')) && meta.shareLinks.some((href) => href.includes('linkedin.com/sharing')) && meta.shareLinks.some((href) => href.startsWith('mailto:')) && meta.shareTitle.includes('word of mouth'), 'footer offers plain share links for the main networks plus email');
   check((await page.locator('.hero__promise').innerText()).includes('Your data never leaves your machine'), 'hero carries the on-machine promise');
   check((await page.locator('.hero__boundary-label').innerText()).toLowerCase().includes('your machine'), 'hero visual frames the app inside the visitor’s machine');
   check((await page.locator('.privacy-pillar').count()) === 4, 'privacy section shows the four privacy pillars');
@@ -100,12 +121,19 @@ try {
   }
   check(Array.isArray(graph), 'JSON-LD parses');
   const types = Array.isArray(graph) ? graph.map((item) => item['@type']) : [];
-  check(['WebSite', 'Person', 'SoftwareApplication', 'FAQPage'].every((type) => types.includes(type)), 'JSON-LD graph includes WebSite, Person, SoftwareApplication and FAQPage');
+  check(['WebSite', 'WebPage', 'Person', 'SoftwareApplication', 'SoftwareSourceCode', 'HowTo', 'FAQPage'].every((type) => types.includes(type)), 'JSON-LD graph includes WebSite, WebPage, Person, SoftwareApplication, SoftwareSourceCode, HowTo and FAQPage');
   check(!meta.jsonLd.includes('aggregateRating') && !meta.jsonLd.includes('"review"'), 'no invented ratings or reviews in structured data');
   const appType = graph?.find((item) => item['@type'] === 'SoftwareApplication');
   check(appType && !('softwareVersion' in appType), 'structured data does not pin a product version');
   check(appType?.downloadUrl === `https://kestrel.rajatmalik.dev/downloads/${INSTALLER}`, `structured data download URL points at ${INSTALLER}`);
   check(appType?.license?.includes('/LICENSE') && appType?.offers?.price === '0', 'structured data names MIT licence and a zero price');
+  check(appType?.inLanguage === 'en' && Array.isArray(appType?.screenshot) && appType.screenshot.length >= 9 && typeof appType?.softwareRequirements === 'string', 'structured data lists language, requirements and nine screenshots');
+  const webPage = graph?.find((item) => item['@type'] === 'WebPage');
+  const sourceType = graph?.find((item) => item['@type'] === 'SoftwareSourceCode');
+  const howTo = graph?.find((item) => item['@type'] === 'HowTo');
+  check(webPage?.['@id'] === 'https://kestrel.rajatmalik.dev/#webpage' && webPage?.primaryImageOfPage?.url === 'https://kestrel.rajatmalik.dev/og-image.jpg', 'WebPage structured data links the page and primary image');
+  check(sourceType?.codeRepository === 'https://github.com/malikrajat/kestrel' && sourceType?.programmingLanguage?.includes('Rust'), 'SoftwareSourceCode structured data points at the public repository');
+  check(howTo?.step?.length === 3 && howTo.step.some((step) => (step.text || '').includes(SHA)) && howTo.step.some((step) => (step.text || '').includes('SmartScreen')), 'HowTo structured data covers download, checksum verification and install');
   const pageText = await page.locator('body').innerText();
   check(!VERSION_PATTERN.test(pageText) && !VERSION_PATTERN.test(meta.jsonLd), 'no product version string in home copy or structured data');
   check(!meta.jsonLd.includes('b84d4fb97d585671'), 'no previous installer checksum in the home page');
@@ -228,6 +256,17 @@ try {
   check((await page.locator('[data-copy-status]').textContent())?.includes('Copied'), 'copy checksum reports success');
   const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
   check(clip === SHA, 'copied checksum matches the published SHA-256');
+
+  // Share strip: copy-link button writes the canonical URL to the clipboard.
+  const copyLink = page.locator('[data-copy-link]');
+  await copyLink.scrollIntoViewIfNeeded();
+  await copyLink.click();
+  await page.waitForTimeout(150);
+  check((await copyLink.textContent())?.trim() === 'Link copied', 'copy-link button reports success');
+  check((await page.locator('[data-copy-link-status]').textContent())?.includes('https://kestrel.rajatmalik.dev/'), 'copy-link status names the copied URL');
+  const sharedClip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
+  check(sharedClip === 'https://kestrel.rajatmalik.dev/', 'copy-link button copies the canonical site URL');
+  check(!(await page.locator('[data-share-native]').isVisible()) || (await page.locator('[data-share-native]').isEnabled()), 'native share stays hidden unless the browser supports it');
 
   // FAQ details
   const firstFaq = page.locator('.faq__item').first();
@@ -380,13 +419,21 @@ try {
     ['/privacy/', 'Privacy — Kestrel', true],
     ['/terms/', 'Terms — Kestrel', true],
     ['/about/', 'About this site — Kestrel', true],
+    ['/press/', 'Press & media kit — Kestrel', true],
+    ['/guides/', 'Guides — Kestrel', true],
+    ['/guides/private-file-manager-windows/', 'How to choose a private, offline file manager for Windows 11 — Kestrel guides', true],
+    ['/guides/finder-style-file-manager-windows/', 'Finder-style file browsing on Windows 11 — Kestrel guides', true],
+    ['/guides/transfer-files-windows-linux-without-cloud/', 'Transfer files between Windows and Linux without the cloud — Kestrel guides', true],
+    ['/guides/copy-folder-structure-to-markdown/', 'Copy a folder structure as Markdown or text — Kestrel guides', true],
     ['/404.html', 'Page not found — Kestrel', false],
   ];
   const docsCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+  await docsCtx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
   const docPage = await docsCtx.newPage();
   const docSink = newSink();
   watch(docPage, docSink);
   let docsOk = true;
+  const allDocLinks = new Set();
   for (const [path, expectedTitle, hasCanonical] of docs) {
     const res = await docPage.goto(new URL(path, origin).href, { waitUntil: 'networkidle' });
     const info = await docPage.evaluate(() => ({
@@ -394,15 +441,57 @@ try {
       h1: document.querySelectorAll('h1').length,
       canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '',
       robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '',
+      description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
+      ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '',
+      twitterCard: document.querySelector('meta[name="twitter:card"]')?.getAttribute('content') ?? '',
+      twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') ?? '',
+      markdown: document.querySelector('link[rel="alternate"][type="text/markdown"]')?.getAttribute('href') ?? '',
+      jsonLd: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map((node) => node.textContent ?? ''),
+      missingDims: Array.from(document.querySelectorAll('main img')).filter((img) => !img.getAttribute('width') || !img.getAttribute('height')).length,
       over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       fontOk: document.fonts.check('16px Inter'),
       text: document.body.innerText,
+      links: Array.from(new Set(Array.from(document.querySelectorAll('a[href^="/"]')).map((a) => a.getAttribute('href')))),
     }));
     check(res?.status() === 200, `${path} responds 200`);
     check(info.title === expectedTitle, `${path} title is "${expectedTitle}" (got "${info.title}")`);
     check(info.h1 === 1, `${path} has one h1`);
     check(!VERSION_PATTERN.test(info.text), `${path} carries no product version string`);
-    if (hasCanonical) check(info.canonical === `https://kestrel.rajatmalik.dev${path}`, `${path} canonical is correct`);
+    check(info.missingDims === 0, `${path} images declare width and height`);
+    check(info.fontOk, `${path} loads the bundled Inter font`);
+    for (const href of info.links) allDocLinks.add(href);
+    if (hasCanonical) {
+      check(info.canonical === `https://kestrel.rajatmalik.dev${path}`, `${path} canonical is correct`);
+      check(info.description.length >= 80, `${path} has a useful meta description (${info.description.length} chars)`);
+      check(
+        ['https://kestrel.rajatmalik.dev/og-image.jpg', 'https://kestrel.rajatmalik.dev/screenshots/views-columns.webp'].includes(info.ogImage) &&
+          info.twitterImage === info.ogImage &&
+          info.twitterCard === 'summary_large_image',
+        `${path} shares a JPEG social card or its lead screenshot on Open Graph and Twitter`,
+      );
+      check(info.markdown.endsWith('index.md'), `${path} links its Markdown mirror`);
+      let docGraph = null;
+      try {
+        docGraph = JSON.parse(info.jsonLd[0] || '{}')['@graph'];
+      } catch {
+        docGraph = null;
+      }
+      const docTypes = Array.isArray(docGraph) ? docGraph.map((item) => item['@type']) : [];
+      check(Array.isArray(docGraph) && docTypes.includes('BreadcrumbList') && docTypes.some((type) => ['WebPage', 'AboutPage', 'CollectionPage', 'Article'].includes(type)), `${path} carries breadcrumb and page/article structured data`);
+      const mdRes = await fetch(new URL(info.markdown, origin));
+      check(mdRes.status === 200, `${path} Markdown mirror responds 200`);
+      const docImageCount = await docPage.evaluate(() => document.querySelectorAll('main img').length);
+      if (docImageCount > 0) {
+        const brokenDocImages = await docPage.evaluate(async () => {
+          window.scrollTo(0, document.documentElement.scrollHeight);
+          await new Promise((resolve) => setTimeout(resolve, 900));
+          return Array.from(document.querySelectorAll('main img'))
+            .filter((img) => !img.complete || img.naturalWidth === 0)
+            .map((img) => img.getAttribute('src'));
+        });
+        check(brokenDocImages.length === 0, `${path} loads all ${docImageCount} document images (broken: ${brokenDocImages.join(', ')})`);
+      }
+    }
     if (path === '/404.html') check(info.robots.includes('noindex'), '404 page is noindex');
     check(near(info.over, 0), `${path} has no desktop overflow (${info.over}px)`);
     const axeDoc = await new AxeBuilder({ page: docPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
@@ -414,13 +503,26 @@ try {
     await docPage.setViewportSize({ width: 1440, height: 900 });
     if (res?.status() !== 200) docsOk = false;
   }
-  // Internal links on documents
-  const docLinks = await docPage.evaluate(() => Array.from(new Set(Array.from(document.querySelectorAll('a[href^="/"]')).map((a) => a.getAttribute('href')))));
-  for (const href of docLinks) {
+  // Internal links across every static document
+  let docLinksOk = true;
+  for (const href of allDocLinks) {
     const res = await fetch(new URL(href, origin));
-    check(res.status === 200, `document link ${href} responds 200 (got ${res.status})`);
+    if (res.status !== 200) {
+      docLinksOk = false;
+      failures.push(`document link ${href} returned ${res.status}`);
+    }
   }
+  check(docLinksOk, `all ${allDocLinks.size} internal document links respond 200`);
   // Theme toggle on documents + persistence to the home page
+  // Press-kit copy buttons copy boilerplate and restore their label.
+  await docPage.goto(new URL('/press/', origin).href, { waitUntil: 'networkidle' });
+  const pressCopy = docPage.locator('[data-copy-target="press-short"]');
+  await pressCopy.click();
+  await docPage.waitForTimeout(180);
+  check((await pressCopy.textContent())?.includes('Copied'), 'press boilerplate copy button reports copied');
+  check((await docPage.evaluate(() => navigator.clipboard.readText().catch(() => ''))).includes('Kestrel is a swift, native file manager'), 'press boilerplate copy button copies the paragraph text');
+  await docPage.waitForTimeout(2300);
+  check((await pressCopy.textContent()) === 'Copy one-liner', 'press boilerplate copy button label restores');
   await docPage.goto(new URL('/privacy/', origin).href, { waitUntil: 'networkidle' });
   const themeBefore = await docPage.evaluate(() => document.documentElement.dataset.theme);
   await docPage.locator('[data-theme-toggle]').click();
@@ -478,10 +580,34 @@ try {
       captchaFrames: document.querySelectorAll('[data-captcha-host] iframe').length,
       captchaFallbackHidden: document.querySelector('[data-captcha-fallback]')?.hasAttribute('hidden') ?? false,
       note: document.querySelector('[data-delivery-note]')?.textContent ?? '',
+      ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '',
+      twitterImage: document.querySelector('meta[name="twitter:image"]')?.getAttribute('content') ?? '',
+      markdown: document.querySelector('link[rel="alternate"][type="text/markdown"]')?.getAttribute('href') ?? '',
+      jsonLd: document.querySelector('script[type="application/ld+json"]')?.textContent ?? '',
+      links: Array.from(new Set(Array.from(document.querySelectorAll('a[href^="/"]')).map((a) => a.getAttribute('href')))),
       over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
   check(contactMeta.title === 'Contact — Kestrel', `contact title is "Contact — Kestrel" (got "${contactMeta.title}")`);
+  check(contactMeta.ogImage === 'https://kestrel.rajatmalik.dev/og-image.jpg' && contactMeta.twitterImage === contactMeta.ogImage, 'contact page uses the shared JPEG social card');
+  check(contactMeta.markdown === '/contact/index.md', 'contact page links its Markdown mirror');
+  let contactGraph = null;
+  try {
+    contactGraph = JSON.parse(contactMeta.jsonLd)['@graph'];
+  } catch {
+    contactGraph = null;
+  }
+  check(Array.isArray(contactGraph) && contactGraph.some((item) => item['@type'] === 'ContactPage') && contactGraph.some((item) => item['@type'] === 'BreadcrumbList'), 'contact page carries ContactPage and breadcrumb structured data');
+  let contactLinksOk = true;
+  for (const href of contactMeta.links) {
+    const res = await fetch(new URL(href, origin));
+    if (res.status !== 200) {
+      contactLinksOk = false;
+      failures.push(`contact link ${href} returned ${res.status}`);
+    }
+  }
+  check(contactLinksOk, `all ${contactMeta.links.length} contact page internal links respond 200`);
+  check(contactMeta.links.includes('/press/') && contactMeta.links.includes('/guides/'), 'contact page links the press kit and guides');
   check(contactMeta.h1s === 1, 'contact page has one h1');
   check(contactMeta.canonical === 'https://kestrel.rajatmalik.dev/contact/', 'contact canonical is correct');
   check(!VERSION_PATTERN.test(contactMeta.text), 'contact page carries no product version string');
@@ -644,14 +770,25 @@ try {
     check(shaRes.status === 200 && shaText.includes(SHA), 'published .sha256 sidecar matches');
   }
   const crawlerFiles = {
-    '/robots.txt': ['Sitemap: https://kestrel.rajatmalik.dev/sitemap.xml', 'GPTBot', 'ClaudeBot', 'PerplexityBot'],
-    '/sitemap.xml': ['https://kestrel.rajatmalik.dev/', 'https://kestrel.rajatmalik.dev/privacy/', 'https://kestrel.rajatmalik.dev/about/'],
-    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha'],
-    '/llms-full.txt': ['## Seven ways to look at the same folder.', '## Big jobs. Small fuss.', 'Why does Windows warn about the installer?'],
-    '/site.webmanifest': ['"name"', '"start_url"'],
+    '/robots.txt': ['Sitemap: https://kestrel.rajatmalik.dev/sitemap.xml', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'MistralAI-User', 'DuckAssistBot', 'CCBot'],
+    '/sitemap.xml': ['https://kestrel.rajatmalik.dev/', 'https://kestrel.rajatmalik.dev/privacy/', 'https://kestrel.rajatmalik.dev/about/', 'https://kestrel.rajatmalik.dev/press/', 'https://kestrel.rajatmalik.dev/guides/', 'https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/', 'https://kestrel.rajatmalik.dev/og-image.jpg'],
+    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, SHA, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha', '## For AI agents and scripts', 'kestrel.json', '/guides/', '/press/', 'press/index.md'],
+    '/llms-full.txt': ['## Seven ways to look at the same folder.', '## Big jobs. Small fuss.', 'Why does Windows warn about the installer?', '# Privacy, in plain language.', '## Boilerplate', '# How to choose a private, offline file manager for Windows 11.', '# Everything a writer needs to cover Kestrel.', '# Talk to the person who built it.'],
+    '/site.webmanifest': ['"name"', '"start_url"', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '"screenshots"'],
     '/.well-known/security.txt': ['Contact:', 'Expires:'],
-    '/og-image.png': [],
+    '/kestrel.json': ['"sha256"', '"sizeBytes"', '"limits"', '"platforms"', '"privacy"'],
+    '/og-image.jpg': [],
     '/favicon.svg': ['<svg'],
+    '/press/index.md': ['# Everything a writer needs to cover Kestrel.', '## Quick facts', '## Boilerplate', '## Screenshots', '## Share Kestrel'],
+    '/privacy/index.md': ['# Privacy, in plain language.', '## The short version', '### The contact form'],
+    '/terms/index.md': ['# Terms, without the fine-print maze.', '## Downloads, checksums and release status'],
+    '/about/index.md': ['# A small site about a swift tool.', '## Why the water?'],
+    '/contact/index.md': ['# Talk to the person who built it.', 'contact@rajatmalik.dev', '## Other ways in'],
+    '/guides/index.md': ['# Guides for calm, private file management.', 'How to transfer files between Windows and Linux without the cloud'],
+    '/guides/private-file-manager-windows/index.md': ['# How to choose a private, offline file manager for Windows 11.', '## The seven-question checklist'],
+    '/guides/finder-style-file-manager-windows/index.md': ['# Finder-style browsing on Windows 11, without the Mac.', '## Quick Look with Space'],
+    '/guides/transfer-files-windows-linux-without-cloud/index.md': ['# Move files between Windows and Linux without the cloud.', '## How Kestrel Nearby Transfer works'],
+    '/guides/copy-folder-structure-to-markdown/index.md': ['# Copy a folder structure as Markdown or text.', '## Using it in docs and AI prompts'],
     [`/downloads/${INSTALLER}.sha256`]: [SHA],
   };
   for (const [path, needles] of Object.entries(crawlerFiles)) {
@@ -661,12 +798,60 @@ try {
     if (ok && needles.length) {
       const text = await res.text();
       check(needles.every((needle) => text.includes(needle)), `${path} contains expected content`);
-      if (path.startsWith('/llms')) check(!VERSION_PATTERN.test(text), `${path} carries no product version string`);
     }
   }
+  // No version strings anywhere in the Markdown / JSON mirrors.
+  const versionFree = ['/llms.txt', '/llms-full.txt', '/kestrel.json', '/press/index.md', '/privacy/index.md', '/terms/index.md', '/about/index.md', '/contact/index.md', '/guides/index.md', '/guides/private-file-manager-windows/index.md', '/guides/finder-style-file-manager-windows/index.md', '/guides/transfer-files-windows-linux-without-cloud/index.md', '/guides/copy-folder-structure-to-markdown/index.md'];
+  let versionFreeOk = true;
+  for (const path of versionFree) {
+    const text = await (await fetch(new URL(path, origin))).text();
+    if (VERSION_PATTERN.test(text) || text.includes('spike tiles') || text.includes('b84d4fb97d585671')) {
+      versionFreeOk = false;
+      failures.push(`${path} carries a version string or stale checksum`);
+    }
+  }
+  check(versionFreeOk, 'llms, Markdown mirrors and kestrel.json carry no product version or stale checksum');
+
+  // Machine-readable fact sheet
+  const facts = await (await fetch(new URL('/kestrel.json', origin))).json();
+  check(facts.name === 'Kestrel' && facts.license?.name === 'MIT' && facts.price?.amount === 0, 'kestrel.json names Kestrel, MIT and a zero price');
+  check(facts.download?.windows?.url === `https://kestrel.rajatmalik.dev/downloads/${INSTALLER}` && facts.download.windows.sha256 === SHA && facts.download.windows.sizeBytes === 5_602_797, 'kestrel.json download metadata matches the served installer');
+  check(Array.isArray(facts.features) && facts.features.length >= 15 && Array.isArray(facts.limits) && facts.limits.length >= 6, 'kestrel.json lists features and honest limits');
+  check(facts.privacy?.telemetry === false && facts.privacy?.accounts === false && facts.privacy?.worksOffline === true, 'kestrel.json states no telemetry, no accounts and offline operation');
+
+  // Manifest: icons, screenshots and shortcuts resolve
+  const manifest = await (await fetch(new URL('/site.webmanifest', origin))).json();
+  const iconSources = (manifest.icons || []).map((icon) => icon.src);
+  check(iconSources.includes('/icons/icon-192.png') && iconSources.includes('/icons/icon-512.png') && iconSources.some((src) => src.includes('maskable')), 'manifest ships 192, 512 and maskable icons');
+  let manifestAssetsOk = true;
+  for (const src of [...iconSources, ...(manifest.screenshots || []).map((shot) => shot.src), '/apple-touch-icon.png']) {
+    const res = await fetch(new URL(src, origin));
+    if (res.status !== 200) {
+      manifestAssetsOk = false;
+      failures.push(`manifest asset ${src} returned ${res.status}`);
+    }
+  }
+  check(manifestAssetsOk, 'every manifest icon, screenshot and touch icon responds 200');
+  check((manifest.screenshots || []).length >= 4 && (manifest.screenshots || []).every((shot) => shot.sizes === '1440x900' && shot.form_factor === 'wide'), 'manifest lists wide app screenshots');
+  check((manifest.shortcuts || []).length >= 3 && manifest.shortcuts.some((shortcut) => shortcut.url === '/press/'), 'manifest shortcuts include download, compare and press kit');
+
+  // Responsive screenshot variants referenced by srcset
+  const responsiveShots = ['hero-window', 'views-icons', 'views-tiles', 'views-list', 'views-details', 'views-columns', 'views-gallery', 'flow-quicklook', 'flow-command-palette'];
+  let responsiveOk = true;
+  for (const name of responsiveShots) {
+    const full = await fetch(new URL(`/screenshots/${name}.webp`, origin));
+    const small = await fetch(new URL(`/screenshots/${name}-720.webp`, origin));
+    if (full.status !== 200 || small.status !== 200) {
+      responsiveOk = false;
+      failures.push(`responsive screenshot ${name} full=${full.status} small=${small.status}`);
+    }
+  }
+  check(responsiveOk, 'all nine 720px responsive screenshot variants exist alongside their originals');
+
+  // Sitemap URLs and image entries
   const sitemapText = await (await fetch(new URL('/sitemap.xml', origin))).text();
   const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  let sitemapOk = sitemapUrls.length >= 5;
+  let sitemapOk = sitemapUrls.length >= 11;
   for (const url of sitemapUrls) {
     // Sitemap entries use the production domain; verify the matching local path.
     const local = new URL(new URL(url).pathname, origin);
@@ -676,7 +861,30 @@ try {
       failures.push(`sitemap URL ${url} (${local.pathname}) returned ${res.status}`);
     }
   }
-  check(sitemapOk, `all ${sitemapUrls.length} sitemap URLs respond 200`);
+  check(sitemapOk, `all ${sitemapUrls.length} sitemap URLs respond 200 (guides, press and documents included)`);
+  const sitemapImages = [...new Set([...sitemapText.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]))];
+  let sitemapImagesOk =
+    sitemapImages.length >= 14 &&
+    sitemapImages.includes('https://kestrel.rajatmalik.dev/og-image.jpg') &&
+    sitemapImages.includes('https://kestrel.rajatmalik.dev/screenshots/flow-panes.webp') &&
+    sitemapImages.includes('https://kestrel.rajatmalik.dev/screenshots/settings-light.webp');
+  for (const url of sitemapImages) {
+    const res = await fetch(new URL(new URL(url).pathname, origin));
+    if (res.status !== 200) {
+      sitemapImagesOk = false;
+      failures.push(`sitemap image ${url} returned ${res.status}`);
+    }
+  }
+  check(sitemapImagesOk, `all ${sitemapImages.length} sitemap image URLs respond 200`);
+
+  // IndexNow key file is deployed next to the site and matches its filename
+  const keyFiles = (await readdir(DIST)).filter((name) => /^[a-f0-9]{32}\.txt$/i.test(name));
+  let keyOk = keyFiles.length === 1;
+  if (keyOk) {
+    const keyText = (await readFile(join(DIST, keyFiles[0]), 'utf8')).trim();
+    keyOk = keyText === keyFiles[0].replace(/\.txt$/, '') && existsSync(join(ROOT, 'tools', 'indexnow.mjs'));
+  }
+  check(keyOk, 'IndexNow key file is deployed and matches tools/indexnow.mjs');
 
   const headersPath = join(DIST, '_headers');
   check(existsSync(headersPath), '_headers is copied into dist');
@@ -706,9 +914,53 @@ try {
     const hsts = directives.split(/\r?\n/).find((line) => line.trim().startsWith('Strict-Transport-Security:')) ?? '';
     check(hsts.includes('max-age=31536000') && !/includeSubDomains/i.test(hsts), 'HSTS present without includeSubDomains');
     check(directives.includes('X-Frame-Options: DENY') && directives.includes('X-Content-Type-Options: nosniff'), 'frame and sniffing headers present');
+    check(directives.includes('/assets/*') && directives.includes('max-age=31536000, immutable') && directives.includes('/fonts/*') && directives.includes('/screenshots/*') && directives.includes('max-age=2592000'), 'cache headers cover hashed assets, fonts and screenshots');
+    // Apply the general CSP to the built pages in Chromium and confirm the
+    // self-only policy does not break scripts, styles, fonts or inline JSON-LD.
+    const generalCspPolicy = generalCsp
+      .split(/\r?\n/)
+      .find((line) => line.trim().startsWith('Content-Security-Policy:'))
+      ?.trim()
+      .replace(/^Content-Security-Policy:\s*/, '');
+    const cspCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await cspCtx.route('**/*', async (route) => {
+      if (!route.request().url().startsWith(origin)) return route.continue();
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': generalCspPolicy } });
+    });
+    const cspErrors = [];
+    for (const path of ['/', '/press/', '/guides/private-file-manager-windows/', '/privacy/']) {
+      const cspPage = await cspCtx.newPage();
+      cspPage.on('console', (message) => {
+        if (message.type() === 'error') cspErrors.push(`${path}: ${message.text()}`);
+      });
+      cspPage.on('pageerror', (error) => cspErrors.push(`${path}: ${error.message}`));
+      await cspPage.goto(new URL(path, origin).href, { waitUntil: 'networkidle' });
+      if (path === '/') {
+        const jsonLd = await cspPage.evaluate(() => Boolean(document.querySelector('script[type="application/ld+json"]')?.textContent));
+        check(jsonLd, 'CSP self-only policy keeps structured data in the DOM');
+      }
+      await cspPage.close();
+    }
+    check(cspErrors.length === 0, `general CSP causes no console errors on home, press, guide or privacy (${cspErrors.join('; ')})`);
+    await cspCtx.close();
   }
-  const ogStat = await stat(join(DIST, 'og-image.png'));
-  check(ogStat.size > 20_000 && ogStat.size < 1_500_000, `og-image.png is a sensible size (${Math.round(ogStat.size / 1024)} KB)`);
+  const ogBytes = await readFile(join(DIST, 'og-image.jpg'));
+  check(ogBytes.length > 20_000 && ogBytes.length < 250_000, `og-image.jpg is a sensible size (${Math.round(ogBytes.length / 1024)} KB)`);
+  check(ogBytes[0] === 0xff && ogBytes[1] === 0xd8 && ogBytes[2] === 0xff, 'og-image.jpg is a real JPEG');
+  // JPEG SOF segment carries the dimensions; confirm 1200×630.
+  let jpegSize = null;
+  for (let i = 2; i < ogBytes.length - 9; ) {
+    if (ogBytes[i] !== 0xff) break;
+    const marker = ogBytes[i + 1];
+    const length = ogBytes.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      jpegSize = { height: ogBytes.readUInt16BE(i + 5), width: ogBytes.readUInt16BE(i + 7) };
+      break;
+    }
+    i += 2 + length;
+  }
+  check(jpegSize?.width === 1200 && jpegSize?.height === 630, `og-image.jpg dimensions are 1200×630 (${jpegSize?.width}×${jpegSize?.height})`);
 } finally {
   await browser.close();
   await server.stop();
