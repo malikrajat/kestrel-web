@@ -1,0 +1,20 @@
+{
+  "name": "kestrel-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The product website for Kestrel — a swift, native file manager for Windows 11 and Linux.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "audit": "node tools/audit.mjs",
+    "llms": "node tools/make-llms-full.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}

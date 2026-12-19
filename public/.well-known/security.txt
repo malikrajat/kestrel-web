@@ -1,0 +1,5 @@
+Contact: https://github.com/malikrajat/kestrel/blob/main/SECURITY.md
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://kestrel.rajatmalik.dev/.well-known/security.txt
+Policy: https://github.com/malikrajat/kestrel/blob/main/SECURITY.md

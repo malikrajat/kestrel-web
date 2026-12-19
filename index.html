@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-water="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>Kestrel — Private, offline file manager for Windows 11 &amp; Linux</title>
+    <meta
+      name="description"
+      content="A fast, completely private file manager for Windows 11 and Linux. Your data never leaves your machine — works offline, no account, no telemetry, no cloud. Free and MIT licensed."
+    />
+    <link rel="canonical" href="https://kestrel.rajatmalik.dev/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Rajat Malik" />
+    <meta name="theme-color" content="#04101f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef8ff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kestrel" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta
+      property="og:description"
+      content="A swift, native file manager for Windows 11 and Linux. Your data never leaves your machine — no account, no telemetry, no cloud. Free and MIT licensed."
+    />
+    <meta property="og:url" content="https://kestrel.rajatmalik.dev/" />
+    <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine. A swift, native file manager for Windows 11 and Linux." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta
+      name="twitter:description"
+      content="A swift, native file manager for Windows 11 and Linux. Your data never leaves your machine — no account, no telemetry, no cloud."
+    />
+    <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Kestrel — summary for language models" />
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Kestrel — the page as Markdown" />
+
+    <!-- Applies the saved theme (and water preference) before first paint. -->
+    <script src="/theme.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://kestrel.rajatmalik.dev/#website",
+            "url": "https://kestrel.rajatmalik.dev/",
+            "name": "Kestrel",
+            "alternateName": "Kestrel — file manager for Windows 11 and Linux",
+            "description": "The product site for Kestrel: a completely private, offline-first file manager for Windows 11 and Linux. Your files never leave your machine.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://kestrel.rajatmalik.dev/#author",
+            "name": "Rajat Malik",
+            "url": "https://rajatmalik.dev/",
+            "jobTitle": "Senior Lead Software Engineer",
+            "worksFor": { "@type": "Organization", "name": "Siemens" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Gurgaon", "addressCountry": "IN" },
+            "sameAs": [
+              "https://rajatmalik.dev/",
+              "https://github.com/malikrajat",
+              "https://www.linkedin.com/in/errajatmalik",
+              "https://www.npmjs.com/~rajatmalik",
+              "https://medium.com/@codewithrajat",
+              "https://dev.to/codewithrajat"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://kestrel.rajatmalik.dev/#app",
+            "name": "Kestrel",
+            "alternateName": "Kestrel file manager",
+            "applicationCategory": "UtilityApplication",
+            "applicationSubCategory": "File manager",
+            "operatingSystem": "Windows 11 and newer, Linux",
+            "isAccessibleForFree": true,
+            "description": "A swift, lightweight, completely private native file manager for Windows 11 and newer and Linux. Your data never leaves your machine: no account, no telemetry, no cloud dependency, and browsing, previews, search, archives and file operations all work offline. It pairs Windows File Explorer's file-management power with Finder-style browsing: seven virtualized views, Quick Look, tags, Smart Folders, streaming copy/move with pause and resume, archive browsing, encrypted LAN Nearby Transfer, and opt-in local search.",
+            "url": "https://kestrel.rajatmalik.dev/",
+            "downloadUrl": "https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe",
+            "softwareHelp": "https://github.com/malikrajat/kestrel",
+            "sameAs": "https://github.com/malikrajat/kestrel",
+            "license": "https://github.com/malikrajat/kestrel/blob/main/LICENSE",
+            "screenshot": [
+              "https://kestrel.rajatmalik.dev/screenshots/hero-window.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/views-columns.webp",
+              "https://kestrel.rajatmalik.dev/screenshots/flow-quicklook.webp"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
+            "featureList": [
+              "Completely private and completely offline: your files, tags, search index, logs and settings never leave your machine",
+              "Seven virtualized views: Icons with Stacks, Tiles, Content, List, Details, Columns and Gallery",
+              "Distinct Explorer-aligned fallback item icons for folders, archives, documents, PDFs, spreadsheets, presentations, code, images, video, audio, executables, shortcuts, drives, network and generic files, with native Windows Explorer icons taking precedence",
+              "Finder-style Quick Look with Space, arrow navigation, full-screen and image rotation",
+              "Tabs that tear off into new windows, session restore, dual pane and linked navigation",
+              "Command palette with fuzzy search for commands, settings, recents, tags and paths",
+              "Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center",
+              "Conflict handling with Replace, Skip, Keep Both, Merge and apply-to-all",
+              "Undo and redo across file operations, plus a crash-recovery operation journal",
+              "Archive browsing, extraction and compression for ZIP, 7z, TAR and TAR.GZ with optional AES-256",
+              "Batch rename with regex, tokens, live preview, conflict checks and undo",
+              "Quick Look previews for images, PDF, text, code, CSV, JSON, Markdown, sanitized HTML, Office text, audio, video and archives",
+              "Opt-in local SQLite FTS5 search with rich query tokens, live unindexed search and Smart Folders",
+              "Encrypted LAN-only Nearby Transfer with mutual TLS and six-digit pairing code between Windows and Linux",
+              "Windows shell context menus, Win+Shift+E global hotkey, Jump Lists and WSL discovery",
+              "Linux Wayland and X11 support, XDG launchers, portals and GVFS mounts",
+              "Quick Actions and power tools: PDFs from images, image conversion, duplicate finder, checksums, disk usage treemap, split/join and folder compare preview",
+              "Developer tools: Copy Path As (absolute, relative, parent, quoted, Unix, file URL, Markdown), Copy Folder Structure, Open in Terminal and detected editors or IDEs",
+              "Custom Actions with argument-array execution and a plugin API with a local manager",
+              "Light, dark and system themes, compact density, reduced motion, high contrast, keyboard presets and rebinding",
+              "No telemetry, no accounts, no advertising and no cloud dependency"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kestrel.rajatmalik.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Kestrel free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Kestrel is MIT-licensed open source, with no paid tier, subscription, trial, account or upsell. Download the installer here or build it from the source on GitHub."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Kestrel a fork of Windows File Explorer or macOS Finder?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Kestrel is built from scratch with Tauri 2, a Rust backend and a React and TypeScript interface. Finder ideas such as Columns, Quick Look, tags, Stacks, aliases and Smart Folders are re-implemented natively for Windows and Linux. There are no Apple frameworks and no macOS target."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which platforms does Kestrel support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Windows 11 and newer x64 is the primary platform, with Windows 11 Arm64 as best-effort. Linux is supported with Wayland first and X11 supported, targeting Ubuntu 24.04+ and Fedora current with AppImage, deb and rpm packages. Windows 10, macOS, iOS and Android are not supported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Kestrel send telemetry or upload my files?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Kestrel contains no analytics, advertising or crash-upload SDK, and no accounts. Tags, settings, logs and index data stay on your computer. Network requests happen only for optional GitHub release update checks for the repository you configure, links you click, and Nearby Transfer when you opt in on your local network."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my data ever leave my machine?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Your files, tags, comments, settings, logs and search index stay on your computer. Kestrel is completely private and completely offline: there is no cloud service, no account and no telemetry. The only network requests are the optional GitHub release update check you can switch off, links you choose to open, and Nearby Transfer when you enable it on your own local network."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my Home folder indexed automatically?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Indexing is strictly opt-in. A fresh install has no indexed locations until you add one in Settings, and content extraction is off by default. Unindexed folders can still be searched live with progress and Cancel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Nearby Transfer work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nearby Transfer is off by default. When enabled, devices on the same LAN discover each other over UDP 47823 and connect directly over TLS using ephemeral certificates. A six-digit pairing code shown on the receiving device must be entered on the sender. There is no cloud relay and no account. On Windows, allow Kestrel on private networks when the firewall asks. Interrupted transfers do not resume yet; partial files are cleaned up and you can retry."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Windows warn about the installer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The current installer is a local release-candidate build and is not yet code-signed with an Authenticode certificate, and the Microsoft Store identity is still pending. Windows SmartScreen may ask you to confirm. The SHA-256 digest published on this page matches the exact file served here, so you can verify your download before running it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Kestrel work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Browsing, previews, file operations, archives, search and settings work entirely offline. Update checks are the only online feature enabled by default, and they can be turned off or cleared in Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is not included yet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback. RAR archives can be read only when 7-Zip is installed, and RAR creation is not supported. Folder compare is a read-only preview, not a two-way sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems. Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet. The interface ships in English."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I back up or move my settings, tags and Smart Folders?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Settings, Advanced exports and imports settings as JSON; Actions and Smart Folders have their own JSON export and import. User data lives under %APPDATA%\\Kestrel and %LOCALAPPDATA%\\Kestrel on Windows, or the XDG config, data, cache and state directories on Linux. Diagnostics export creates a local zip with logs, versions and settings, never file contents."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Inline icon sprite: a dozen small strokes, no icon font and no third-party request. -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 7c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 2.4 2M2 12c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 2.4 2M2 17c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 2.4 2" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h9A1.5 1.5 0 0 1 21 9.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10Z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 10 4.1-1.8 7-5.6 7-10V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.2 10" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12L13 2Z" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 10h.01M7.5 14h9" /></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7L5 15Z" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7L7 5Z" /></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.5 11 4.5v6.8H4V5.5ZM13 4.2l7-1v7.1h-7V4.2ZM4 13.3h7v6.2l-7-1v-5.2ZM13 13.3h7v7.1l-7-1v-6.1Z" /></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="m7 9 3 3-3 3M12.5 15H17" /></symbol>
+      <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6.5A2.5 2.5 0 1 0 6.5 9H9V6.5ZM15 6.5A2.5 2.5 0 1 1 17.5 9H15V6.5ZM9 17.5A2.5 2.5 0 1 1 6.5 15H9v2.5ZM15 17.5a2.5 2.5 0 1 0 2.5-2.5H15v2.5ZM9 9h6v6H9V9Z" /></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7L21 12.3l-8.7 8.7-8.8-8.8Z" /><circle cx="8" cy="8" r="1.3" /></symbol>
+      <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16M15 4v16" /></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" /></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><circle cx="8.5" cy="9.5" r="1.5" /><path d="m4 17 4.8-4.8 4 4 2.6-2.6L20 18" /></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3" /><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" /></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13.4 13.4 0 0 1 18 0M6.2 13a8.8 8.8 0 0 1 11.6 0M9.4 16.4a4.2 4.2 0 0 1 5.2 0" /><circle cx="12" cy="20" r="1" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.8h.01" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" /></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" /></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" /><path d="M6 7v10M18 10c0 4-6 3-11.5 6.5" /></symbol>
+    </svg>
+
+    <!-- The water surface sits behind everything and is drawn by src/water.ts. -->
+    <canvas id="water-canvas" class="water-canvas" aria-hidden="true"></canvas>
+    <div class="water-fallback" aria-hidden="true"></div>
+    <div class="page-veil" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+    <header class="site-header" id="site-header">
+      <nav class="shell shell--wide header__inner" aria-label="Main">
+        <a class="brand" href="#top" aria-label="Kestrel — back to top">
+          <svg class="brand__mark" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrTile" x1="14" y1="1" x2="18" y2="31" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#164262" /><stop offset="1" stop-color="#07182c" /></linearGradient>
+              <linearGradient id="hdrFolder" x1="17" y1="11.5" x2="17" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7ed9ff" /><stop offset="1" stop-color="#1970e6" /></linearGradient>
+              <linearGradient id="hdrTab" x1="10" y1="8" x2="10" y2="13.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdb70" /><stop offset="1" stop-color="#f09c1c" /></linearGradient>
+            </defs>
+            <rect x="1.1" y="1.1" width="29.8" height="29.8" rx="6.9" fill="url(#hdrTile)" />
+            <path d="M2.6 13.6C2.6 9 5.9 5.4 10.3 4.6" stroke="#7cc4e8" stroke-opacity=".32" stroke-width="1.1" stroke-linecap="round" />
+            <rect x="4.8" y="8.2" width="12.2" height="6.2" rx="1.7" fill="url(#hdrTab)" />
+            <rect x="4.8" y="11.5" width="22.4" height="14.4" rx="2.5" fill="url(#hdrFolder)" />
+            <path d="M6.2 13.4c.3-.8 1-1.2 1.9-1.2h15.8c.9 0 1.6.4 1.9 1.2" stroke="#c7efff" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" />
+            <path d="M13 14.8v8.2M13.5 18.9l8-4.6M13.5 18.6l8 4.3" stroke="#fff" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18.1" cy="18.6" r="1.15" fill="#ffcd54" />
+          </svg>
+          <span class="brand__name">Kestrel</span>
+        </a>
+
+        <ul class="nav-links" id="primary-nav">
+          <li><a class="nav-link" href="#views">Views</a></li>
+          <li><a class="nav-link" href="#flow">Flow</a></li>
+          <li><a class="nav-link" href="#power">Power</a></li>
+          <li><a class="nav-link" href="#speed">Speed</a></li>
+          <li><a class="nav-link" href="#privacy">Privacy</a></li>
+          <li><a class="nav-link" href="#compare">Compare</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-links__cta"><a class="btn btn--primary nav-link--cta" href="#download">Download Kestrel · 5.3 MB</a></li>
+        </ul>
+
+        <div class="header__actions">
+          <button class="icon-btn" type="button" data-water-toggle aria-pressed="true" aria-label="Turn the water ripple effect off" title="Water ripples: on">
+            <svg class="icon icon--on" width="18" height="18" aria-hidden="true"><use href="#i-waves" /></svg>
+            <svg class="icon icon--off" width="18" height="18" aria-hidden="true"><use href="#i-waves" /></svg>
+          </button>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to the light theme" title="Switch theme">
+            <svg class="icon icon--sun" width="18" height="18" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="icon icon--moon" width="18" height="18" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+          <a class="btn btn--primary btn--sm header__cta" href="#download">Download</a>
+          <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+            <svg class="icon icon--menu" width="20" height="20" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="icon icon--close" width="20" height="20" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ================================================================ HERO -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="shell shell--wide hero__grid">
+          <div class="hero__copy">
+            <p class="hero__badge rise rise--1">
+              <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-shield" /></svg>
+              <strong>Completely private</strong>
+              <span class="sep" aria-hidden="true">·</span>
+              Completely offline
+            </p>
+
+            <h1 class="display hero__title rise rise--2" id="hero-title">
+              Completely <span class="hl">private.</span><br />
+              Completely <span class="hl">offline.</span><br />
+              <span class="grad grad--sweep">On your machine.</span>
+            </h1>
+
+            <p class="hero__promise rise rise--3">
+              <span class="hero__promise-icon" aria-hidden="true">
+                <svg class="icon" width="18" height="18"><use href="#i-lock" /></svg>
+              </span>
+              <span><strong>Your data never leaves your machine.</strong> Not a byte. Not ever.</span>
+            </p>
+
+            <p class="lead hero__lead rise rise--3">
+              Kestrel is a swift, native file manager for <strong>Windows 11</strong> and
+              <strong>Linux</strong> with File Explorer’s muscle and Finder’s flow — built
+              <strong>completely private</strong> and <strong>offline-first</strong>. Your files,
+              tags, search index and settings stay on your computer. No account. No telemetry.
+              No cloud. Ever.
+            </p>
+
+            <p class="hero__new rise rise--3">
+              <a href="#privacy">
+                Private by design — see exactly what stays on your machine
+                <span aria-hidden="true">→</span>
+              </a>
+            </p>
+
+            <div class="btn-row hero__actions rise rise--4">
+              <a class="btn btn--primary btn--lg btn--shine" href="#download">
+                Download for Windows
+                <span class="btn__meta">5.3 MB</span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#privacy">Why it’s private</a>
+            </div>
+
+            <button class="ripple-invite rise rise--4" type="button" data-ripple>
+              <span class="ripple-invite__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span><strong>Click the water.</strong> Make a ripple anywhere — or press this button.</span>
+            </button>
+
+            <ul class="hero__facts rise rise--4">
+              <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>100% on your machine</li>
+              <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Works fully offline</li>
+              <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>0 telemetry · 0 accounts</li>
+              <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Windows 11+ &amp; Linux</li>
+              <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Free &amp; MIT licensed</li>
+            </ul>
+          </div>
+
+          <div class="hero__media rise rise--2" data-tilt>
+            <div class="hero__halo" aria-hidden="true"></div>
+            <div class="hero__boundary" aria-hidden="true">
+              <span class="hero__boundary-label">
+                <svg class="icon" width="13" height="13"><use href="#i-lock" /></svg>
+                Your machine<span class="hero__boundary-more"> · nothing leaves</span>
+              </span>
+            </div>
+            <figure class="window window--hero" data-tilt-inner>
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title">Kestrel — Documents</span>
+                <span class="window__chip window__chip--local">
+                  <svg class="icon" width="11" height="11" aria-hidden="true"><use href="#i-lock" /></svg>
+                  Local only
+                </span>
+              </div>
+              <img
+                src="/screenshots/hero-window.webp"
+                width="1440"
+                height="900"
+                alt="Kestrel's Icons view open to Documents, with the navigation sidebar on the left and distinct file-type icons for Projects, Reports, archive.zip, budget.xlsx, notes.txt, photo2.png, setup.exe and song1.mp3."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+            <div class="float float--a" aria-hidden="true">
+              <span class="float__k"><svg class="icon" width="13" height="13"><use href="#i-shield" /></svg>Private by design</span>
+              <span class="float__v">0 <small>bytes uploaded</small></span>
+            </div>
+            <div class="float float--b float--quote" aria-hidden="true">
+              <span class="float__k">Your data never leaves</span>
+              <span class="float__v">your machine</span>
+            </div>
+            <div class="float float--c" aria-hidden="true">
+              <span class="float__k">Telemetry · accounts · cloud</span>
+              <span class="float__v">0 · 0 · 0</span>
+            </div>
+            <p class="hero__speedline">
+              Fast, too — cold start <strong>804 ms</strong> p50 · scans 100,000 entries in
+              <strong>196 ms</strong>
+            </p>
+          </div>
+        </div>
+
+        <button class="water-hint" type="button" data-ripple data-water-hint aria-label="Make ripples: click anywhere on the water, or press this hint">
+          <span class="water-hint__rings" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="water-hint__copy">
+            <strong>Click the water</strong>
+            <small>Make ripples anywhere on the page</small>
+          </span>
+          <svg class="water-hint__cursor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.2 3.2 18.6 11.4l-6 1.3-2.8 5.5L5.2 3.2Z" />
+          </svg>
+        </button>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <span>Completely private</span><i>◆</i><span>Your data never leaves your machine</span><i>◆</i><span>Works 100% offline</span><i>◆</i><span>0 telemetry</span><i>◆</i><span>0 accounts</span><i>◆</i><span>0 cloud</span><i>◆</i><span>Tauri 2 + Rust</span><i>◆</i><span>7 virtualized views</span><i>◆</i><span>Quick Look · Space</span><i>◆</i><span>Nearby Transfer · mutual TLS</span><i>◆</i><span>MIT licensed</span><i>◆</i><span>Windows 11+ · Linux</span><i>◆</i>
+            <span>Completely private</span><i>◆</i><span>Your data never leaves your machine</span><i>◆</i><span>Works 100% offline</span><i>◆</i><span>0 telemetry</span><i>◆</i><span>0 accounts</span><i>◆</i><span>0 cloud</span><i>◆</i><span>Tauri 2 + Rust</span><i>◆</i><span>7 virtualized views</span><i>◆</i><span>Quick Look · Space</span><i>◆</i><span>Nearby Transfer · mutual TLS</span><i>◆</i><span>MIT licensed</span><i>◆</i><span>Windows 11+ · Linux</span><i>◆</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== VIEWS -->
+      <section class="section" id="views" aria-labelledby="views-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Seven views</p>
+            <h2 class="h2" id="views-title">Seven ways to look at the same folder.</h2>
+            <p class="lead section-lead">
+              Every view is virtualized, keyboard-first and remembers how you like each folder —
+              sort, grouping, icon size and column widths included. Switch in a keystroke; Kestrel
+              keeps up.
+            </p>
+          </div>
+
+          <div class="views-showcase" data-reveal>
+            <div class="views-tabs" role="tablist" aria-label="Kestrel views">
+              <button class="view-tab is-active" type="button" role="tab" id="view-tab-icons" aria-controls="view-panel-icons" aria-selected="true" data-view-tab="icons">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-grid" /></svg>
+                <span><strong>Icons</strong><small>Stacks &amp; zoom</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-tiles" aria-controls="view-panel-tiles" aria-selected="false" tabindex="-1" data-view-tab="tiles">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-layers" /></svg>
+                <span><strong>Tiles</strong><small>Thumb + facts</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-content" aria-controls="view-panel-content" aria-selected="false" tabindex="-1" data-view-tab="content">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-info" /></svg>
+                <span><strong>Content</strong><small>One calm column</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-list" aria-controls="view-panel-list" aria-selected="false" tabindex="-1" data-view-tab="list">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-menu" /></svg>
+                <span><strong>List</strong><small>Compact rows</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-details" aria-controls="view-panel-details" aria-selected="false" tabindex="-1" data-view-tab="details">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-columns" /></svg>
+                <span><strong>Details</strong><small>Sortable table</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-columns" aria-controls="view-panel-columns" aria-selected="false" tabindex="-1" data-view-tab="columns">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-folder" /></svg>
+                <span><strong>Columns</strong><small>Miller drill-down</small></span>
+              </button>
+              <button class="view-tab" type="button" role="tab" id="view-tab-gallery" aria-controls="view-panel-gallery" aria-selected="false" tabindex="-1" data-view-tab="gallery">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-image" /></svg>
+                <span><strong>Gallery</strong><small>Preview + strip</small></span>
+              </button>
+            </div>
+
+            <div class="views-panels">
+              <article class="view-panel is-active" id="view-panel-icons" role="tabpanel" aria-labelledby="view-tab-icons" data-view-panel="icons">
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — Icons view</span>
+                    <span class="window__chip">Ctrl+Shift+1…4</span>
+                  </div>
+                  <img src="/screenshots/views-icons.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Icons view showing distinct icons for folders, archives, a spreadsheet, an image, a video, an executable, audio and documents in the Documents folder, with the sidebar on the left." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">01</span>
+                  <h3>Icons, with Stacks</h3>
+                  <p>
+                    Folders and files as they should be — large, legible targets with native
+                    thumbnails and a zoom range from small to extra large. Distinct
+                    Explorer-aligned glyphs keep archives, documents, spreadsheets, media and apps
+                    readable at a glance, while native Windows Explorer icons still take
+                    precedence. Turn on Stacks to gather loose items into tidy Finder-style piles.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Four icon sizes, remembered per folder</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Distinct file-type glyphs with native Explorer icons preferred</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Stacks, grouping and type-ahead selection</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>60 fps scroll on 10,000 items</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-tiles" role="tabpanel" aria-labelledby="view-tab-tiles" data-view-panel="tiles" hidden>
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — Tiles view</span>
+                    <span class="window__chip">Ctrl+Shift+7</span>
+                  </div>
+                  <img src="/screenshots/views-tiles.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Tiles view showing each Document as a thumbnail with name, type, size and media details." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">02</span>
+                  <h3>A little more context</h3>
+                  <p>
+                    Tiles is the middle ground: a thumbnail, name, kind, size and the details that
+                    matter — dimensions for images, duration for audio and video — without opening
+                    anything.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Image dimensions and media duration</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Lazy metadata, read only when visible</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Stacks supported here too</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-content" role="tabpanel" aria-labelledby="view-tab-content" data-view-panel="content" hidden>
+                <figure class="anatomy" aria-label="Schematic of a Content view row">
+                  <div class="anatomy__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Content view — row anatomy</span>
+                    <span class="window__chip">schematic</span>
+                  </div>
+                  <div class="anatomy__body">
+                    <div class="anatomy__row">
+                      <span class="anatomy__icon anatomy__icon--folder" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-folder" /></svg></span>
+                      <div class="anatomy__main"><strong>Projects</strong><small>Folder</small><small>Modified Dec 11, 2025 · 2:02 AM</small></div>
+                      <span class="anatomy__aside">Dec 11, 2025 · 2:02 AM</span>
+                    </div>
+                    <div class="anatomy__row">
+                      <span class="anatomy__icon anatomy__icon--img" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-image" /></svg></span>
+                      <div class="anatomy__main"><strong>photo2.png</strong><small>PNG Image · 1920 × 1080</small><small>2 MB</small></div>
+                      <span class="anatomy__aside">Dec 10, 2025 · 8:23 PM</span>
+                    </div>
+                    <div class="anatomy__row">
+                      <span class="anatomy__icon anatomy__icon--doc" aria-hidden="true"><svg class="icon" width="24" height="24"><use href="#i-folder" /></svg></span>
+                      <div class="anatomy__main"><strong>notes.txt</strong><small>Text Document · tagged Personal</small><small>900 bytes</small></div>
+                      <span class="anatomy__aside">Dec 11, 2025 · 1:08 AM</span>
+                    </div>
+                    <div class="anatomy__callouts" aria-hidden="true">
+                      <span>icon</span><span>title</span><span>kind · facts</span><span>size</span><span>date modified</span>
+                    </div>
+                  </div>
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">03</span>
+                  <h3>One calm column</h3>
+                  <p>
+                    The densest way to scan by name. Each item gets an icon, title, type, size and
+                    date in a single vertical rhythm that stays readable in folders with hundreds
+                    of entries.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Fastest visual scan for name-first folders</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Virtualized like every other view</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Per-folder sort, grouping and memory</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-list" role="tabpanel" aria-labelledby="view-tab-list" data-view-panel="list" hidden>
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — List view</span>
+                    <span class="window__chip">Ctrl+Shift+5</span>
+                  </div>
+                  <img src="/screenshots/views-list.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel List view showing the Documents folder as compact single-line rows." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">04</span>
+                  <h3>Compact, quick, out of the way</h3>
+                  <p>
+                    One line per item, built for folders with hundreds of files. It is the view to
+                    reach for when you know what you are looking for and just want to get there.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Dense rows, full keyboard navigation</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Type-ahead jumps to the first match</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Works with marquee and range selection</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-details" role="tabpanel" aria-labelledby="view-tab-details" data-view-panel="details" hidden>
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — Details view</span>
+                    <span class="window__chip">Ctrl+Shift+6</span>
+                  </div>
+                  <img src="/screenshots/views-details.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Details view with columns for name, date modified, type and size, and the café 日本語 file selected." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">05</span>
+                  <h3>The table that bends to you</h3>
+                  <p>
+                    A sortable table with resizable, reorderable columns and Windows-style grouping.
+                    Show the columns you care about, drag them into order and resize once — Kestrel
+                    remembers it for that folder.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Resize, reorder and show/hide columns</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Natural sort, grouping and direction control</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>10,000 rows virtualized down to ~31 in the DOM</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-columns" role="tabpanel" aria-labelledby="view-tab-columns" data-view-panel="columns" hidden>
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — Columns view</span>
+                    <span class="window__chip">Ctrl+Shift+9</span>
+                  </div>
+                  <img src="/screenshots/views-columns.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Columns view drilling from Users into Documents, Projects and plan.md, with a preview shelf on the right." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">06</span>
+                  <h3>Finder’s Miller columns, native</h3>
+                  <p>
+                    Drill through nested folders without losing your place. Arrow Left and Right
+                    move through the stack, sibling menus jump sideways and the preview shelf shows
+                    the selected file before you open it.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Arrow keys move in, out and back to your child</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Sibling-folder menus on every column header</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Preview shelf with actions and metadata</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="view-panel" id="view-panel-gallery" role="tabpanel" aria-labelledby="view-tab-gallery" data-view-panel="gallery" hidden>
+                <figure class="window window--showcase">
+                  <div class="window__bar">
+                    <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window__title">Kestrel — Gallery view</span>
+                    <span class="window__chip">Ctrl+Shift+0</span>
+                  </div>
+                  <img src="/screenshots/views-gallery.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel Gallery view showing a large photo preview, its dimensions and a filmstrip of the folder underneath." />
+                </figure>
+                <div class="view-panel__copy">
+                  <span class="view-panel__num">07</span>
+                  <h3>A big preview and a filmstrip</h3>
+                  <p>
+                    Gallery puts the selected item on the big screen with a filmstrip below. Zoom
+                    in, rotate and undo, or press Space to slide through the whole set in Quick Look.
+                  </p>
+                  <ul class="ticks">
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Zoom, fit-to-window, rotate and undo rotation</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Type-ahead and arrow keys move through the strip</li>
+                    <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Metadata card below the preview</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <p class="views-note">Captured from the Kestrel production UI using its built-in demo file set.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ FLOW -->
+      <section class="section" id="flow" aria-labelledby="flow-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Finder flow, native bones</p>
+            <h2 class="h2" id="flow-title">The calm of Finder. The muscle of Explorer.</h2>
+            <p class="lead section-lead">
+              Kestrel doesn’t glue two apps together. Every Finder habit — and every Explorer
+              shortcut — is rebuilt inside one native Tauri window, so moving through folders feels
+              like one motion.
+            </p>
+          </div>
+
+          <article class="card card--glow card--spot flow-quicklook" data-reveal data-spotlight>
+            <div class="flow-quicklook__copy">
+              <p class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-search" /></svg>Quick Look · <kbd>Space</kbd></p>
+              <h3 class="h3">Press Space. See it. Keep moving.</h3>
+              <p>
+                Select anything and tap <kbd>Space</kbd>. Quick Look opens over whatever you are
+                doing — no window to manage, no double-click, no app launch. Arrow keys move
+                through the folder underneath, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>
+                goes full screen, and <kbd>Esc</kbd> puts focus right back where it was.
+              </p>
+              <ul class="ticks ticks--two">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Images with rotate, undo and full-screen slideshow</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>PDF.js viewer, page navigation and zoom</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Markdown, sanitized HTML, SVG, code, CSV and JSON</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Office and ODF text, audio, video, fonts and metadata cards</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Optional docked Preview and Details panes (<kbd>Alt</kbd>+<kbd>P</kbd> / <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>)</span></li>
+              </ul>
+              <p class="micro">
+                Warm text previews measured p50 4 ms · p95 5 ms in the reference audit. Codec
+                support for audio and video follows the OS WebView; Office previews are best-effort
+                text extraction.
+              </p>
+            </div>
+            <figure class="window window--flow">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__title">Kestrel — Quick Look</span>
+                <span class="window__chip">Space</span>
+              </div>
+              <img src="/screenshots/flow-quicklook.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Quick Look showing a text document over the Documents folder, with actions for Open, Open With, Share, Nearby Transfer, Open in Terminal and Calculate SHA-256 in the side panel." />
+            </figure>
+          </article>
+
+          <div class="flow-grid">
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-columns" /></svg></span>
+              <h3>Columns that keep up</h3>
+              <p>
+                Miller columns with a preview shelf, keyboard drill-down, sibling-folder menus and
+                resizable widths. Press <kbd>←</kbd> and the parent column selects the child you
+                came from.
+              </p>
+            </article>
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-layers" /></svg></span>
+              <h3>Tabs with somewhere to go</h3>
+              <p>
+                Tear a tab out into a new window or drag it between windows. Reopen a closed tab
+                with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>, and start your next session
+                exactly where the last one ended.
+              </p>
+            </article>
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-tag" /></svg></span>
+              <h3>Tags, Smart Folders, Stacks</h3>
+              <p>
+                Colour tags with a dot and a real label, live saved searches that update as files
+                change, and Finder-style stacks that turn a messy folder into a few tidy piles.
+              </p>
+            </article>
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-folder" /></svg></span>
+              <h3>Spring-loaded folders</h3>
+              <p>
+                Drag a file over a folder and it opens. Keep dragging to drill deeper, then drop
+                where you actually meant to. Right-drag offers copy, move or alias.
+              </p>
+            </article>
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-swap" /></svg></span>
+              <h3>Dual pane, one shortcut</h3>
+              <p>
+                <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> splits the workspace into two
+                independent panes. Link navigation when you want it in step, or copy with
+                <kbd>F5</kbd> and move with <kbd>F6</kbd> across panes.
+              </p>
+            </article>
+            <article class="card card--glow card--spot flow-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-bolt" /></svg></span>
+              <h3>Put Back. Undo. Redo.</h3>
+              <p>
+                Delete moves to the Recycle Bin or freedesktop Trash, and Put Back restores it.
+                Undo reaches across copy, move, rename, tag and rotate actions; a journal recovers
+                jobs if the machine restarts mid-copy.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== POWER -->
+      <section class="section" id="power" aria-labelledby="power-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>File management without the babysitting</p>
+            <h2 class="h2" id="power-title">Big jobs. Small fuss.</h2>
+            <p class="lead section-lead">
+              Copying a few hundred gigabytes, untangling duplicates or fixing forty filenames
+              shouldn’t mean watching a progress bar. Kestrel keeps the work moving and keeps you in
+              charge.
+            </p>
+          </div>
+
+          <div class="power-grid">
+            <article class="card card--glow card--spot power-job" data-reveal data-spotlight>
+              <div class="power-job__copy">
+                <p class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-layers" /></svg>Job Center</p>
+                <h3 class="h3">Background jobs you can actually steer.</h3>
+                <p>
+                  Copies and moves stream through a real job engine with progress, speed and ETA.
+                  Pause for a meeting, resume where you stopped, cancel without litter, or let a
+                  small-file pool keep dozens of items moving. Large files, long paths and network
+                  drops are handled without freezing the window.
+                </p>
+              </div>
+
+              <div class="job-demo" data-job-demo aria-label="Illustration of Kestrel's Job Center">
+                <div class="job-demo__head">
+                  <div class="job-demo__title">
+                    <span class="job-demo__pulse" aria-hidden="true"></span>
+                    <strong data-job-state>Copying 3 items</strong>
+                    <span class="job-demo__sub">2.4 GB of 3.1 GB</span>
+                  </div>
+                  <button class="icon-btn icon-btn--sm" type="button" data-job-toggle aria-pressed="false" aria-label="Pause copy illustration" title="Pause / resume illustration">
+                    <svg class="icon icon--pause" width="16" height="16" aria-hidden="true"><use href="#i-pause" /></svg>
+                    <svg class="icon icon--play" width="16" height="16" aria-hidden="true"><use href="#i-play" /></svg>
+                  </button>
+                </div>
+                <div class="job-row">
+                  <span class="job-row__icon" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="#i-folder" /></svg></span>
+                  <div class="job-row__body">
+                    <div class="job-row__line"><strong>Photos 2026</strong><span>48.2 MB/s · 12 s left</span></div>
+                    <div class="job-row__track" style="--p: 72%"><i></i></div>
+                  </div>
+                  <span class="job-row__pct">72%</span>
+                </div>
+                <div class="job-row">
+                  <span class="job-row__icon" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="#i-folder" /></svg></span>
+                  <div class="job-row__body">
+                    <div class="job-row__line"><strong>Design assets</strong><span>96.4 MB/s · 4 s left</span></div>
+                    <div class="job-row__track" style="--p: 58%"><i></i></div>
+                  </div>
+                  <span class="job-row__pct">58%</span>
+                </div>
+                <div class="job-row job-row--done">
+                  <span class="job-row__icon" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="#i-check" /></svg></span>
+                  <div class="job-row__body">
+                    <div class="job-row__line"><strong>Archive.tar.gz</strong><span>Verified · 1.1 GB</span></div>
+                    <div class="job-row__track" style="--p: 100%"><i></i></div>
+                  </div>
+                  <span class="job-row__pct">100%</span>
+                </div>
+                <div class="job-demo__foot">
+                  <span>Job Center · illustration</span>
+                  <span>Pause · Resume · Cancel · Retry</span>
+                </div>
+              </div>
+
+              <ul class="ticks ticks--three power-job__ticks">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Conflicts ask once — Replace, Skip, Keep Both, Merge, apply to all</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Failed items retry individually, with elevated retry where available</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Job Center keeps every transfer, archive job and Nearby send in one place</li>
+              </ul>
+            </article>
+
+            <article class="card card--glow card--spot power-card power-conflicts" data-reveal data-spotlight>
+              <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-swap" /></svg></span>
+              <h3>Conflicts, settled once.</h3>
+              <p>
+                When two files share a name, Kestrel shows both and lets you decide: Replace, Skip,
+                Keep Both or Merge — with <em>apply to all</em> when you have forty more waiting.
+                Replaced files roll back cleanly if a job is cancelled.
+              </p>
+              <div class="mini-options" aria-hidden="true">
+                <span class="mini-opt mini-opt--primary">Replace</span>
+                <span class="mini-opt">Skip</span>
+                <span class="mini-opt">Keep Both</span>
+                <span class="mini-opt">Merge</span>
+                <span class="mini-opt mini-opt--toggle"><i></i>Apply to all</span>
+              </div>
+            </article>
+
+            <article class="card card--glow card--spot power-card power-undo" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-shield" /></svg></span>
+              <h3>Undo has a long memory.</h3>
+              <p>
+                <kbd>Ctrl</kbd>+<kbd>Z</kbd> covers real work — copies, moves, renames, trash,
+                quick rotations and tag changes — with <kbd>Ctrl</kbd>+<kbd>Y</kbd> to redo. A
+                local operation journal finds and cleans interrupted jobs after a crash.
+              </p>
+              <div class="undo-strip" aria-hidden="true">
+                <span class="undo-strip__label">Undo stack</span>
+                <span class="undo-chip">Copy</span>
+                <span class="undo-chip">Rename</span>
+                <span class="undo-chip">Tag</span>
+                <span class="undo-chip">Trash</span>
+                <span class="undo-chip undo-chip--more">+8 more</span>
+              </div>
+            </article>
+
+            <article class="card card--glow card--spot power-card power-archives" data-reveal data-spotlight>
+              <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-folder" /></svg></span>
+              <h3>Archives are just folders.</h3>
+              <p>
+                Open ZIP, 7z, TAR and TAR.GZ — including nested archives and encrypted ZIP/7z — as
+                browsable folders. Extract all, selected or here with zip-slip, bomb and symlink
+                guards. Compress with optional AES-256. RAR reads through your installed 7-Zip.
+              </p>
+            </article>
+
+            <article class="card card--glow card--spot power-card power-batch" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-sparkles" /></svg></span>
+              <h3>Batch rename with a preview.</h3>
+              <p>
+                Find and replace or regex with capture groups, templates like
+                <code>{name}</code>, <code>{ext}</code>, <code>{date}</code> and <code>{n}</code>,
+                live preview, duplicate detection and a two-phase rename. When it looks right, one
+                Undo reverts the lot. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F2</kbd>.
+              </p>
+            </article>
+
+            <article class="card card--glow card--spot power-palette" data-reveal data-spotlight>
+              <div class="power-palette__copy">
+                <p class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-command" /></svg>Command palette</p>
+                <h3 class="h3">Everything is two keystrokes away.</h3>
+                <p>
+                  Fuzzy-search commands, settings pages, recent folders, Smart Folders, tags,
+                  saved workspaces and places. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>
+                  or <kbd>Ctrl</kbd>+<kbd>K</kbd>, type what you want, hit Enter.
+                </p>
+                <ul class="ticks">
+                  <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Type a path or <code>shell:Downloads</code> to jump</span></li>
+                  <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Recent commands stay within reach</span></li>
+                </ul>
+              </div>
+              <figure class="window window--palette">
+                <div class="window__bar">
+                  <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="window__title">Kestrel — Command palette</span>
+                  <span class="window__chip">Ctrl+Shift+P</span>
+                </div>
+                <img src="/screenshots/flow-command-palette.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Kestrel's command palette open over a dark Documents view, listing commands such as New Tab, Split view, Batch rename, Power tools, PDF tools and folder color." />
+              </figure>
+            </article>
+
+            <article class="card card--glow card--spot power-tools" data-reveal data-spotlight>
+              <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-bolt" /></svg></span>
+              <h3>Power tools, one palette.</h3>
+              <ul class="tool-list">
+                <li><strong>Duplicate finder</strong><span>Size buckets, then SHA-256.</span></li>
+                <li><strong>Checksums</strong><span>Generate or verify CRC32 and SHA-256 manifests.</span></li>
+                <li><strong>Disk usage treemap</strong><span>See what is actually eating the drive.</span></li>
+                <li><strong>Split / join</strong><span>Natural-order parts with checksum checks.</span></li>
+                <li><strong>Folder compare</strong><span>Read-only preview with suggested directions.</span></li>
+                <li><strong>Quick Actions</strong><span>PDF from images, image crop/resize/convert/markup, PDF page tools, WAV trim.</span></li>
+                <li><strong>Copy Path As</strong><span>Absolute, relative, parent, quoted, Unix, file URL, Markdown — or a bounded folder tree.</span></li>
+                <li><strong>Bulk tag editor</strong><span>Add or clear tags and comments across a selection at once.</span></li>
+                <li><strong>Secure delete</strong><span>Best-effort overwrite with an explicit SSD and copy-on-write caveat.</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="fineprint" data-reveal>
+            Fine print, because it matters: folder compare is a preview, not a two-way sync. Secure
+            delete is best-effort overwrite and cannot promise erasure on SSDs or copy-on-write file
+            systems. RAR creation is not supported; RAR reading needs 7-Zip installed. Non-WAV media
+            trim and convert need <code>ffmpeg</code> on your PATH.
+          </p>
+        </div>
+      </section>
+
+      <!-- =============================================================== SPEED -->
+      <section class="section" id="speed" aria-labelledby="speed-title">
+        <div class="shell">
+          <div class="speed-panel" data-reveal>
+            <div class="section-head section-head--center">
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Measured, not marketed</p>
+              <h2 class="h2" id="speed-title">Fast is a feeling. Here’s the receipt.</h2>
+              <p class="lead section-lead">
+                These numbers come from Kestrel’s December 2026 performance audit on a Windows 11
+                reference machine — an Intel Core i7-10850H with 32 GB RAM, an SSD and 125% display
+                scaling. The folder was not a demo: it held <strong>100,000 real NTFS entries</strong>.
+              </p>
+            </div>
+
+            <div class="metrics">
+              <article class="metric">
+                <div class="metric__top"><span class="metric__label">Cold start to interactive</span><span class="metric__tag">warm launch · p50</span></div>
+                <div class="metric__value"><span data-count="804">804</span><span class="metric__unit">ms</span></div>
+                <p>Median of five launches from spawn to the Home hub. 95th percentile: 901 ms.</p>
+                <div class="metric__spark" aria-hidden="true"><i style="--m:0.89"></i><i style="--m:1"></i></div>
+                <div class="metric__legend"><span>p50 804 ms</span><span>p95 901 ms</span></div>
+              </article>
+
+              <article class="metric">
+                <div class="metric__top"><span class="metric__label">Scan 100,000 entries</span><span class="metric__tag">Rust release lister</span></div>
+                <div class="metric__value"><span data-count="196">196</span><span class="metric__unit">ms</span></div>
+                <p>Complete directory scan over NTFS. The first batch reached the UI in 11.2 ms.</p>
+                <div class="metric__spark" aria-hidden="true"><i style="--m:0.06"></i><i style="--m:1"></i></div>
+                <div class="metric__legend"><span>first batch 11.2 ms</span><span>full scan 196 ms</span></div>
+              </article>
+
+              <article class="metric">
+                <div class="metric__top"><span class="metric__label">Indexed search · 100k entries</span><span class="metric__tag">SQLite FTS5</span></div>
+                <div class="metric__value"><span data-count="166.2" data-decimals="1">166.2</span><span class="metric__unit">ms</span></div>
+                <p>Text query returning 100 matches from the local index. Filter queries: 144–166 ms.</p>
+                <div class="metric__spark" aria-hidden="true"><i style="--m:0.79"></i><i style="--m:1"></i></div>
+                <div class="metric__legend"><span>tag filter 158 ms</span><span>date filter 146 ms</span></div>
+              </article>
+
+              <article class="metric metric--gold">
+                <div class="metric__top"><span class="metric__label">Share of native copy speed</span><span class="metric__tag">256 MiB file</span></div>
+                <div class="metric__value"><span data-count="95.3" data-decimals="1">95.3</span><span class="metric__unit">%</span></div>
+                <p>2,811 MiB/s through Kestrel’s engine versus 2,951 MiB/s native. A 4 GiB+ copy passed too.</p>
+                <div class="metric__spark metric__spark--gold" aria-hidden="true"><i style="--m:0.953"></i><i style="--m:1"></i></div>
+                <div class="metric__legend"><span>Kestrel 2,811 MiB/s</span><span>native 2,951 MiB/s</span></div>
+              </article>
+            </div>
+
+            <ul class="speed-strip">
+              <li><strong>60.1 fps</strong><span>scrolling 10,000 icons</span></li>
+              <li><strong>0.0%</strong><span>idle CPU over 10 seconds</span></li>
+              <li><strong>5.3 MB</strong><span>Windows installer on this page</span></li>
+              <li><strong>263</strong><span>Vitest tests green across 45 files in the current release pass, plus the full Rust workspace suite</span></li>
+            </ul>
+
+            <details class="method">
+              <summary>How these numbers were measured</summary>
+              <div class="method__body">
+                <p>
+                  <strong>Host:</strong> Windows 11 Pro build 26300 x64, Intel Core i7-10850H
+                  (6 cores / 12 threads), 32 GB RAM, SSD, 1280×800 window at 125% scaling
+                  (1024 CSS px). Startup was measured against the release executable over WebView2
+                  CDP, so it includes automation overhead. Folder scanning and indexed search were
+                  release-build Rust benchmarks on real NTFS fixtures. Copy speed compares
+                  Kestrel’s 256 MiB copy (2,811.5 MiB/s) with native CopyFileEx (2,950.9 MiB/s).
+                </p>
+                <p>
+                  Scroll smoothness was measured on a real 10,000-item folder; the 100,000-row
+                  harness held 60.05 fps. Cold-start timing covers the app shell and Home hub, not
+                  a first-run onboarding. Performance depends on your hardware, antivirus, storage
+                  and folder contents — these are measurements from one honest reference run, not
+                  a guarantee. The full methodology lives in the repository at
+                  <code>docs/qa/performance.md</code>.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= PRIVACY -->
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Private by design</p>
+            <h2 class="h2" id="privacy-title">Your files stay yours. Full stop.</h2>
+            <p class="lead section-lead">
+              <strong>No telemetry. No analytics. No accounts. No ads. No cloud.</strong> Kestrel is
+              a local desktop app, not a service — <strong>your data never leaves your machine</strong>,
+              and the only network calls are the ones you can see and switch off.
+            </p>
+          </div>
+
+          <ul class="privacy-pillars" data-reveal>
+            <li class="privacy-pillar">
+              <span class="privacy-pillar__num">0</span>
+              <strong>Telemetry</strong>
+              <span>No analytics, no tracking, no crash-upload SDK. Ever.</span>
+            </li>
+            <li class="privacy-pillar">
+              <span class="privacy-pillar__num">0</span>
+              <strong>Accounts</strong>
+              <span>No sign-up, no login, no subscription, no upsell.</span>
+            </li>
+            <li class="privacy-pillar">
+              <span class="privacy-pillar__num">0</span>
+              <strong>Cloud</strong>
+              <span>No uploads, no sync service, no relay in the middle.</span>
+            </li>
+            <li class="privacy-pillar privacy-pillar--key">
+              <span class="privacy-pillar__num">100%</span>
+              <strong>On your machine</strong>
+              <span>Files, tags, index and settings stay local — completely offline.</span>
+            </li>
+          </ul>
+
+          <div class="privacy-grid">
+            <article class="card card--glow card--spot query-demo" data-reveal data-spotlight aria-labelledby="query-demo-title">
+              <div class="query-demo__head">
+                <span class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-search" /></svg>Search &amp; indexing</span>
+                <span class="query-demo__note">Interactive demo · not your disk</span>
+              </div>
+              <h3 class="h3" id="query-demo-title">Ask for exactly what you mean.</h3>
+              <p class="query-demo__intro">
+                Kestrel’s search combines plain words with filters. Toggle the tokens below to see
+                how they narrow a small demo folder. Every active token must match.
+              </p>
+
+              <div class="query-chips" role="group" aria-label="Demo search tokens">
+                <button class="query-chip" type="button" data-token="kind:image" aria-pressed="true">kind:image</button>
+                <button class="query-chip" type="button" data-token="ext:pdf" aria-pressed="false">ext:pdf</button>
+                <button class="query-chip" type="button" data-token="tag:Work" aria-pressed="false">tag:Work</button>
+                <button class="query-chip" type="button" data-token="size:>1MB" aria-pressed="false">size:&gt;1MB</button>
+                <button class="query-chip" type="button" data-token="modified:this-week" aria-pressed="false">modified:this-week</button>
+                <button class="query-chip" type="button" data-token="name:report" aria-pressed="false">name:report</button>
+              </div>
+
+              <div class="query-bar">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-search" /></svg>
+                <code data-query-text aria-live="polite">kind:image</code>
+                <span class="query-bar__caret" aria-hidden="true"></span>
+                <button class="query-bar__clear" type="button" data-query-clear>Clear</button>
+              </div>
+
+              <ul class="demo-files" data-demo-files aria-live="polite">
+                <li class="demo-file" data-demo-file data-tokens="kind:image size:>1MB modified:this-week">
+                  <span class="file-badge file-badge--jpg" aria-hidden="true">JPG</span>
+                  <span class="demo-file__main"><strong>photo-sunset.jpg</strong><small>3.8 MB · Tagged Travel · Modified this week</small></span>
+                  <span class="demo-file__tag">image</span>
+                </li>
+                <li class="demo-file" data-demo-file data-tokens="ext:pdf tag:Work size:>1MB modified:this-week name:report" hidden>
+                  <span class="file-badge file-badge--pdf" aria-hidden="true">PDF</span>
+                  <span class="demo-file__main"><strong>quarterly-report.pdf</strong><small>2.4 MB · Tagged Work · Modified this week</small></span>
+                  <span class="demo-file__tag">report</span>
+                </li>
+                <li class="demo-file" data-demo-file data-tokens="kind:image tag:Work">
+                  <span class="file-badge file-badge--png" aria-hidden="true">PNG</span>
+                  <span class="demo-file__main"><strong>cover-art.png</strong><small>0.9 MB · Tagged Work · Modified last month</small></span>
+                  <span class="demo-file__tag">image</span>
+                </li>
+                <li class="demo-file" data-demo-file data-tokens="ext:pdf" hidden>
+                  <span class="file-badge file-badge--pdf" aria-hidden="true">PDF</span>
+                  <span class="demo-file__main"><strong>lease-agreement.pdf</strong><small>0.6 MB · Tagged Personal · Modified in March</small></span>
+                  <span class="demo-file__tag">pdf</span>
+                </li>
+                <li class="demo-file" data-demo-file data-tokens="" hidden>
+                  <span class="file-badge file-badge--md" aria-hidden="true">MD</span>
+                  <span class="demo-file__main"><strong>roadtrip-notes.md</strong><small>14 KB · Tagged Personal · Modified in January</small></span>
+                  <span class="demo-file__tag">note</span>
+                </li>
+                <li class="demo-file" data-demo-file data-tokens="tag:Work" hidden>
+                  <span class="file-badge file-badge--doc" aria-hidden="true">DOC</span>
+                  <span class="demo-file__main"><strong>sprint-plan.docx</strong><small>88 KB · Tagged Work · Modified in February</small></span>
+                  <span class="demo-file__tag">plan</span>
+                </li>
+              </ul>
+              <p class="query-empty" data-query-empty hidden>
+                No demo file matches every token. Remove one to widen the search.
+              </p>
+              <p class="query-demo__foot">
+                <strong data-query-count>2</strong> of 6 demo files ·
+                <span>Real Kestrel searches only the locations you add, using an on-device SQLite FTS5 index that never leaves your computer. No folder is indexed until you say so, and content extraction is off by default.</span>
+              </p>
+            </article>
+
+            <div class="privacy-cards">
+              <article class="card card--glow card--spot privacy-card" data-reveal data-spotlight>
+                <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-search" /></svg></span>
+                <h3>Indexing is opt-in. Really.</h3>
+                <p>
+                  A fresh install has zero indexed folders. Add a folder in Settings → Search when
+                  you want fast FTS5 results; everywhere else searches live with progress and a
+                  Cancel button. Content search stays off until you enable it.
+                </p>
+              </article>
+              <article class="card card--glow card--spot privacy-card" data-reveal data-spotlight>
+                <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-database" /></svg></span>
+                <h3>Local data, in plain sight.</h3>
+                <p>
+                  Tags, comments, settings, session restore, logs and the index stay under
+                  <code>%APPDATA%\Kestrel</code> and <code>%LOCALAPPDATA%\Kestrel</code> — or XDG
+                  directories on Linux — and are never uploaded. Export settings as JSON; delete the
+                  folders whenever you like.
+                </p>
+              </article>
+              <article class="card card--glow card--spot privacy-card" data-reveal data-spotlight>
+                <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-wifi" /></svg></span>
+                <h3>One optional check-in.</h3>
+                <p>
+                  Update checks are the only network call enabled by default: they ask the public
+                  GitHub Releases API about the repository you configure (default
+                  <code>malikrajat/kestrel</code>). Turn them off or clear the repository in
+                  Settings → About &amp; Updates. Downloaded installers are checked by size and
+                  SHA-256 when a digest is published.
+                </p>
+              </article>
+              <article class="card card--glow card--spot privacy-card" data-reveal data-spotlight>
+                <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-shield" /></svg></span>
+                <h3>This site counts nothing.</h3>
+                <p>
+                  No analytics, no cookies, no ad scripts, no third-party fonts — this page loads
+                  only its own files. The <a href="/contact/">contact page</a> is the one exception:
+                  its form uses Web3Forms and hCaptcha only when you choose to write. Your theme
+                  and water preference are kept in <code>localStorage</code>.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <p class="privacy-more" data-reveal>
+            <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-shield" /></svg>
+            Read the full <a href="/privacy/">privacy notice</a> — every local file and every optional
+            network call, in plain language.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================== NEARBY -->
+      <section class="section" id="nearby" aria-labelledby="nearby-title">
+        <div class="shell">
+          <div class="nearby-panel" data-reveal>
+            <div class="nearby-copy">
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Nearby Transfer</p>
+              <h2 class="h2" id="nearby-title">From this PC to that one. Without the cloud in the middle.</h2>
+              <p class="lead">
+                Opt in, pick a device on your LAN, confirm the same six-digit code on both screens
+                and send files or whole folders over mutually authenticated TLS. Windows to Linux,
+                Linux to Windows, Linux to Linux — still no cloud, no account, and nothing leaves
+                your local network.
+              </p>
+              <ul class="nearby-facts">
+                <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-lock" /></svg><span><strong>Mutual TLS</strong>Ephemeral certificates, verified by a fingerprint-derived pairing code.</span></li>
+                <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-wifi" /></svg><span><strong>LAN only</strong>Discovery on UDP 47823, then a direct transfer. No relay, no account.</span></li>
+                <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-pause" /></svg><span><strong>In your control</strong>Off by default. Pause, resume or cancel from the Job Center.</span></li>
+              </ul>
+              <p class="micro">
+                Allow Kestrel on private networks when your firewall asks. Interrupted transfers do
+                not resume yet — partial files are cleaned up so a retry starts clean.
+              </p>
+            </div>
+
+            <div class="nearby-visual" aria-hidden="true">
+              <div class="nearby-visual__tag">Illustration · pairing + transfer</div>
+              <div class="device device--sender">
+                <div class="device__head">
+                  <span class="device__avatar"><svg class="icon" width="15" height="15"><use href="#i-windows" /></svg></span>
+                  <span class="device__name">DESKTOP-RM</span>
+                  <span class="device__os">Windows 11</span>
+                </div>
+                <div class="device__file">
+                  <span class="file-badge file-badge--zip">ZIP</span>
+                  <span><strong>design-handoff.zip</strong><small>248 MB · 6 files</small></span>
+                </div>
+                <div class="device__bar"><i></i></div>
+                <div class="device__meta"><span class="device__status"><span class="dot dot--live"></span>Sending over TLS…</span><span>64%</span></div>
+              </div>
+
+              <div class="pair">
+                <span class="pair__rail"></span>
+                <div class="pair__code">
+                  <small>Pairing code</small>
+                  <strong>482 913</strong>
+                </div>
+                <span class="pair__rail"></span>
+              </div>
+
+              <div class="device device--receiver">
+                <div class="device__head">
+                  <span class="device__avatar device__avatar--gold"><svg class="icon" width="15" height="15"><use href="#i-terminal" /></svg></span>
+                  <span class="device__name">ubuntu-laptop</span>
+                  <span class="device__os">Linux</span>
+                </div>
+                <div class="device__incoming">
+                  <span class="device__radar"><i></i><i></i><i></i></span>
+                  <span><strong>Receiving 6 items</strong><small>Downloads · verified after transfer</small></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ PLATFORM -->
+      <section class="section" id="platform" aria-labelledby="platform-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Native where it counts</p>
+            <h2 class="h2" id="platform-title">At home on Windows. A first-class citizen on Linux.</h2>
+            <p class="lead section-lead">
+              Kestrel is not a web page in a trench coat. The backend is Rust, the shell hooks are
+              native, and the interface is a React renderer inside Tauri 2 — no Electron, no bundled
+              Chromium, no Node runtime.
+            </p>
+          </div>
+
+          <div class="platform-grid">
+            <article class="card card--glow card--spot platform-card" data-reveal data-spotlight>
+              <div class="platform-card__head">
+                <span class="platform-card__icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-windows" /></svg></span>
+                <div><span class="chip">Windows 11 &amp; newer</span><span class="platform-card__meta">x64 · Arm64 best-effort</span></div>
+              </div>
+              <h3 class="h3">Explorer’s muscle, without the clutter.</h3>
+              <ul class="ticks">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Win+Shift+E</strong> opens or focuses Kestrel from anywhere. A lightweight helper keeps the shortcut alive after you close the window and starts with Windows.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Taskbar Jump List</strong> for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Shell context menus</strong> with Kestrel’s actions, plus a delta-only “Show more options” for classic verbs — never duplicated entries.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Drives, SMB, cloud roots and WSL:</strong> capacity bars, format/check/optimize, ISO/VHD mount, mapped network drives, detected OneDrive/Dropbox/Drive/Nextcloud sync roots and Linux distro shortcuts.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Native properties, sharing and history</strong> bridges, plus Open With and default-file-manager hooks.</span></li>
+              </ul>
+              <div class="hotkey-banner">
+                <span>Open from anywhere</span>
+                <span class="keys"><kbd>Win</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>E</kbd></span>
+              </div>
+            </article>
+
+            <article class="card card--glow card--spot platform-card" data-reveal data-spotlight>
+              <div class="platform-card__head">
+                <span class="platform-card__icon platform-card__icon--gold"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-terminal" /></svg></span>
+                <div><span class="chip">Linux</span><span class="platform-card__meta">Wayland first · X11 supported</span></div>
+              </div>
+              <h3 class="h3">The same care, on a freedesktop.</h3>
+              <ul class="ticks">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Wayland first, X11 supported</strong> — built on WebKitGTK with a Rust backend that keeps file I/O off the UI thread.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Packages:</strong> AppImage, <code>.deb</code> and <code>.rpm</code> from the release workflow. Ubuntu 24.04+ and Fedora current are the reference desktops; Debian, Arch and openSUSE are community-tested (AppImage recommended).</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Desktop integration:</strong> XDG <code>.desktop</code> launchers, portals, Open With, GVFS mounts and eject, freedesktop Trash with Put Back, and terminal launch.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Network and devices:</strong> <code>smb://</code>, <code>sftp://</code>, <code>nfs://</code> and WebDAV paths through GVFS, plus Linux distro management via WSL from the Windows build.</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span><strong>Native menus and trash</strong> configured by the same settings as Windows — switch presets at any time.</span></li>
+              </ul>
+              <div class="hotkey-banner hotkey-banner--gold">
+                <span>Build it yourself</span>
+                <code>pnpm --filter @kestrel/desktop tauri build --bundles appimage,deb,rpm</code>
+              </div>
+            </article>
+          </div>
+
+          <div class="extras-grid">
+            <article class="card card--glow card--spot extra-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-keyboard" /></svg></span>
+              <h3>Keyboard, your dialect.</h3>
+              <p>Pick a Windows or macOS-style preset on first run, then rebind anything in the keymap editor.</p>
+              <div class="preset-switch" role="group" aria-label="Keyboard preset preview">
+                <button class="preset-btn is-active" type="button" data-keymap-preset="win" aria-pressed="true">Windows preset</button>
+                <button class="preset-btn" type="button" data-keymap-preset="mac" aria-pressed="false">macOS-style</button>
+              </div>
+              <dl class="shortcut-list">
+                <div><dt>Quick Look</dt><dd><kbd data-win="Space" data-mac="Space">Space</kbd></dd></div>
+                <div><dt>Go to folder</dt><dd><kbd data-win="Ctrl+L" data-mac="Ctrl+Shift+G">Ctrl+L</kbd></dd></div>
+                <div><dt>Rename</dt><dd><kbd data-win="F2" data-mac="Enter">F2</kbd></dd></div>
+                <div><dt>Get Info</dt><dd><kbd data-win="Alt+Enter" data-mac="Ctrl+I">Alt+Enter</kbd></dd></div>
+                <div><dt>Move to Trash</dt><dd><kbd data-win="Delete" data-mac="Ctrl+Delete">Delete</kbd></dd></div>
+                <div><dt>Help cheat sheet</dt><dd><kbd data-win="F1" data-mac="F1">F1</kbd></dd></div>
+              </dl>
+            </article>
+
+            <article class="card card--glow card--spot extra-card" data-reveal data-spotlight>
+              <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-sparkles" /></svg></span>
+              <h3>Extensible by design.</h3>
+              <p>
+                <strong>Custom Actions</strong> run your tools with <code>{path}</code>,
+                <code>{paths}</code>, <code>{name}</code> and <code>{dir}</code> placeholders —
+                passed as argument arrays, never shell-interpolated unless you explicitly opt in.
+                Built-ins include Open in Terminal, Open in VS Code and Calculate SHA-256.
+              </p>
+              <p>
+                <strong>Quick Actions v2</strong> turns selected images into a PDF, converts
+                PNG/JPEG/WebP, crops, resizes, marks up, extracts or watermarks PDF pages and trims
+                WAV audio — each with Save a Copy or undoable Replace.
+              </p>
+              <p class="micro">
+                A local <strong>Plugin API v1</strong> adds out-of-process actions and providers
+                from <code>plugin.json</code> manifests, managed in Settings → Plugins. No
+                marketplace, permissions are advisory and there is no OS sandbox; automatic
+                context-menu insertion is not wired yet.
+              </p>
+            </article>
+
+            <article class="card card--glow card--spot extra-card" data-reveal data-spotlight>
+              <span class="card__icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-shield" /></svg></span>
+              <h3>Accessible from the first frame.</h3>
+              <ul class="ticks">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>0 axe-core WCAG 2.0 / 2.1 / 2.2 A &amp; AA violations across audited views, menus, Quick Look, settings and onboarding</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Keyboard focus traps, restoration, skip links and ARIA grids</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Forced-colors tokens, reduced motion and 200% layout checks</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Light, dark, system, accent colours, compact density and UI font scale</li>
+              </ul>
+              <p class="micro">Manual screen-reader and physical multi-monitor passes remain on the QA matrix.</p>
+            </article>
+
+            <article class="card card--glow card--spot extra-card" data-reveal data-spotlight>
+              <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-info" /></svg></span>
+              <h3>Recoverable by default.</h3>
+              <ul class="ticks">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Automatic settings backup and recovery banner if <code>settings.json</code> is damaged</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Export diagnostics zip with logs, versions and settings — never file contents, with optional path redaction</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Corrupt search index preserved as <code>index.corrupt-*.db</code> and rebuilt automatically</span></li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg><span>Update downloads verified by size, file signature and SHA-256 digest when published; Store builds update through Microsoft Store</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= COMPARE -->
+      <section class="section" id="compare" aria-labelledby="compare-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>The honest comparison</p>
+            <h2 class="h2" id="compare-title">Two familiar worlds. One window.</h2>
+            <p class="lead section-lead">
+              Kestrel borrows the best habits from the two file managers people already know. Here
+              is what that looks like side by side — no “better than”, just what each one includes.
+            </p>
+          </div>
+
+          <p class="compare-hint" aria-hidden="true">
+            <span>Swipe the table sideways for Finder and Kestrel</span>
+            <span>→</span>
+          </p>
+          <div class="compare-wrap card" data-reveal>
+            <table class="compare-table">
+              <caption class="sr-only">
+                Built-in features of Windows 11 File Explorer, macOS Finder and Kestrel compared in eleven everyday moments.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">The moment</th>
+                  <th scope="col">Windows File Explorer</th>
+                  <th scope="col">macOS Finder</th>
+                  <th scope="col" class="is-kestrel"><span class="compare-brand"><span class="dot dot--live" aria-hidden="true"></span>Kestrel</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Where it runs</th>
+                  <td>Windows 11</td>
+                  <td>Mac only</td>
+                  <td class="is-kestrel">Windows 11+ and Linux</td>
+                </tr>
+                <tr>
+                  <th scope="row">Quick Look with <kbd>Space</kbd></th>
+                  <td>Preview pane, no Space overlay</td>
+                  <td>Yes</td>
+                  <td class="is-kestrel">Yes — plus full screen and rotate</td>
+                </tr>
+                <tr>
+                  <th scope="row">Columns view</th>
+                  <td>No</td>
+                  <td>Yes</td>
+                  <td class="is-kestrel">Yes, with a preview shelf</td>
+                </tr>
+                <tr>
+                  <th scope="row">Views in one app</th>
+                  <td>Icons, Tiles, Content, List, Details</td>
+                  <td>Icons, List, Columns, Gallery</td>
+                  <td class="is-kestrel">All seven, remembered per folder</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dual pane</th>
+                  <td>No built-in split view</td>
+                  <td>No built-in split view</td>
+                  <td class="is-kestrel">Yes · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td>
+                </tr>
+                <tr>
+                  <th scope="row">Command palette</th>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="is-kestrel">Yes · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+                </tr>
+                <tr>
+                  <th scope="row">Local send without a cloud account</th>
+                  <td>Shared folders / device-dependent nearby sharing</td>
+                  <td>AirDrop — Apple devices only</td>
+                  <td class="is-kestrel">Nearby Transfer over LAN · Windows ↔ Linux · mutual TLS + pairing code</td>
+                </tr>
+                <tr>
+                  <th scope="row">Works fully offline</th>
+                  <td>Core browsing offline; cloud features use Microsoft services</td>
+                  <td>Core browsing offline; iCloud features use Apple services</td>
+                  <td class="is-kestrel">Yes — file operations, previews, archives, search and settings all work offline; update checks can be switched off</td>
+                </tr>
+                <tr>
+                  <th scope="row">Search indexing</th>
+                  <td>Windows Search index</td>
+                  <td>Spotlight</td>
+                  <td class="is-kestrel">Strictly opt-in folders; content extraction off by default</td>
+                </tr>
+                <tr>
+                  <th scope="row">Telemetry in the app</th>
+                  <td>OS-level services</td>
+                  <td>OS-level services</td>
+                  <td class="is-kestrel">None</td>
+                </tr>
+                <tr>
+                  <th scope="row">Price &amp; licence</th>
+                  <td>Included with Windows</td>
+                  <td>Included with macOS</td>
+                  <td class="is-kestrel">Free · MIT licensed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fineprint" data-reveal>
+            Based on the built-in features of Windows 11 File Explorer and macOS Finder at the time
+            of writing (December 2026). Both operating systems ship other tools and third-party file
+            managers exist; this table compares the two defaults Kestrel borrows from, not every
+            alternative. “Linux” here means Kestrel for Linux, not a claim that Explorer runs there.
+          </p>
+        </div>
+      </section>
+
+      <!-- =============================================================== ABOUT -->
+      <section class="section section--about" id="about" aria-labelledby="about-title">
+        <div class="shell">
+          <article class="card card--glow card--spot about-card" data-reveal data-spotlight>
+            <div class="about-card__mark" aria-hidden="true">
+              <span>RM</span>
+              <small>Gurgaon, India</small>
+            </div>
+            <div class="about-card__body">
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Built and maintained by one person</p>
+              <h2 class="h2" id="about-title">The maker behind Kestrel.</h2>
+              <p>
+                Kestrel is designed, built and tested by
+                <a href="https://rajatmalik.dev/" target="_blank" rel="noopener">Rajat Malik</a> —
+                Senior Lead Software Engineer at Siemens and a frontend architect with more than 15
+                years of building large web interfaces. He writes
+                <a href="https://www.linkedin.com/newsletters/the-angular-insider-7370329203935928320" target="_blank" rel="noopener">The Angular Insider</a>
+                and maintains open-source libraries and developer tools on npm and GitHub.
+              </p>
+              <p>
+                Kestrel started with a practical question: why should choosing between a
+                keyboard-friendly power tool and a calm, fluid browser be a trade-off at all? The
+                answer is a native app that treats speed, privacy and good manners as features — not
+                as a pricing tier.
+              </p>
+              <ul class="about-links">
+                <li><a class="btn btn--ghost btn--sm" href="https://rajatmalik.dev/" target="_blank" rel="noopener">rajatmalik.dev <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external" /></svg></a></li>
+                <li><a class="btn btn--ghost btn--sm" href="https://github.com/malikrajat" target="_blank" rel="noopener">GitHub <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external" /></svg></a></li>
+                <li><a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/errajatmalik" target="_blank" rel="noopener">LinkedIn <svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-external" /></svg></a></li>
+                <li><a class="btn btn--ghost btn--sm" href="/about/">About this site</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ DOWNLOAD -->
+      <section class="section" id="download" aria-labelledby="download-title">
+        <div class="shell">
+          <div class="section-head section-head--center" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Get started</p>
+            <h2 class="h2" id="download-title">Get Kestrel. Keep your files.</h2>
+            <p class="lead section-lead">
+              No account to create, no trial clock, no card — and your files never leave your
+              machine. Download the Windows installer here, build Linux packages from the same
+              source, or read every line first.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <article class="card card--glow card--spot download-card download-card--primary" data-reveal data-spotlight>
+              <div class="download-card__top">
+                <span class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-windows" /></svg>Windows 11 &amp; newer · x64</span>
+                <span class="chip chip--gold">Release candidate</span>
+              </div>
+              <h3 class="h3">Download Kestrel for Windows</h3>
+              <p>
+                One standalone installer. No bundleware, no browser engine to install, nothing to
+                sign up for and no telemetry. Windows 11 Arm64 is best-effort.
+              </p>
+              <div class="download-card__actions">
+                <a class="btn btn--primary btn--lg btn--shine" href="/downloads/Kestrel_x64-setup.exe" download>
+                  <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-down" /></svg>
+                  Download installer
+                  <span class="btn__meta">5.3 MB · .exe</span>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="https://github.com/malikrajat/kestrel/releases" target="_blank" rel="noopener">All releases <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-external" /></svg></a>
+              </div>
+
+              <div class="sha">
+                <div class="sha__head"><span class="sha__label">SHA-256 checksum</span><span class="sha__status" data-copy-status aria-live="polite"></span></div>
+                <div class="sha__row">
+                  <code id="sha-text">995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4</code>
+                  <button class="icon-btn icon-btn--sm" type="button" data-copy-sha="995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4" aria-label="Copy SHA-256 checksum" title="Copy checksum">
+                    <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-copy" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <p class="download-note">
+                <strong>Straight talk:</strong> the current installer is a local release-candidate
+                build and is not yet Authenticode-signed, and the Microsoft Store identity is still
+                pending. SmartScreen may ask you to confirm. The checksum above matches the exact
+                file this page serves; run <code>Get-FileHash .\Kestrel_x64-setup.exe</code>
+                in PowerShell to compare.
+              </p>
+              <ul class="download-notes">
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Free and MIT licensed — no feature gates</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Completely private — 0 telemetry, 0 accounts, 0 cloud; your data never leaves your machine</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Works fully offline; update checks can be turned off</li>
+                <li><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg>Built with Tauri 2 and Rust — no Electron runtime</li>
+              </ul>
+            </article>
+
+            <div class="download-side">
+              <article class="card card--glow card--spot download-card" data-reveal data-spotlight>
+                <div class="download-card__top">
+                  <span class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-terminal" /></svg>Linux</span>
+                  <span class="chip">AppImage · deb · rpm</span>
+                </div>
+                <h3>Linux packages</h3>
+                <p>
+                  The release workflow builds AppImage, Debian and RPM packages from the same
+                  source. Wayland comes first and X11 is supported; Ubuntu 24.04+ and Fedora current
+                  are the reference desktops. Flatpak and Snap manifests are templates, not published
+                  builds yet.
+                </p>
+                <div class="download-links">
+                  <a class="text-link" href="https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md" target="_blank" rel="noopener">Linux build guide <span aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/malikrajat/kestrel/releases" target="_blank" rel="noopener">GitHub Releases <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+
+              <article class="card card--glow card--spot download-card" data-reveal data-spotlight>
+                <div class="download-card__top">
+                  <span class="chip"><svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-code" /></svg>Source · MIT</span>
+                  <span class="chip chip--gold">Rust + React</span>
+                </div>
+                <h3>Read it. Build it. Own it.</h3>
+                <p>
+                  Every crate and component is in the open under the MIT licence. Clone it, audit
+                  it, break it and send a fix.
+                </p>
+                <pre class="code-block"><code>git clone https://github.com/malikrajat/kestrel.git
+cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
+                <div class="download-links">
+                  <a class="text-link" href="https://github.com/malikrajat/kestrel" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">→</span></a>
+                  <a class="text-link" href="https://github.com/malikrajat/kestrel/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <ul class="download-facts" data-reveal>
+            <li><span class="dot dot--live" aria-hidden="true"></span>Free forever · MIT</li>
+            <li><span class="dot" aria-hidden="true"></span>Completely private · works offline · on your machine</li>
+            <li><span class="dot" aria-hidden="true"></span>No account, no ads, no upsell</li>
+            <li><span class="dot" aria-hidden="true"></span>Windows 11+ · Ubuntu 24.04+ · Fedora current</li>
+            <li><span class="dot" aria-hidden="true"></span>macOS, Windows 10 and mobile are not supported</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================================= FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="shell">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Questions</p>
+            <h2 class="h2" id="faq-title">The things people ask before they switch.</h2>
+          </div>
+
+          <div class="faq" data-reveal>
+            <details class="faq__item">
+              <summary>Is Kestrel free?</summary>
+              <p>
+                Yes. Kestrel is MIT-licensed open source, with no paid tier, subscription, trial,
+                account or upsell. Download the installer here or build it from the source on
+                GitHub.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Is Kestrel a fork of Windows File Explorer or macOS Finder?</summary>
+              <p>
+                No. Kestrel is built from scratch with Tauri 2, a Rust backend and a React and
+                TypeScript interface. Finder ideas such as Columns, Quick Look, tags, Stacks,
+                aliases and Smart Folders are re-implemented natively for Windows and Linux. There
+                are no Apple frameworks and no macOS target.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Which platforms does Kestrel support?</summary>
+              <p>
+                Windows 11 and newer x64 is the primary platform, with Windows 11 Arm64 as
+                best-effort. Linux is supported with Wayland first and X11 supported, targeting
+                Ubuntu 24.04+ and Fedora current with AppImage, deb and rpm packages. Windows 10,
+                macOS, iOS and Android are not supported.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Does Kestrel send telemetry or upload my files?</summary>
+              <p>
+                No. Kestrel contains no analytics, advertising or crash-upload SDK, and no accounts.
+                Tags, settings, logs and index data stay on your computer. Network requests happen
+                only for optional GitHub release update checks for the repository you configure,
+                links you click, and Nearby Transfer when you opt in on your local network.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Does my data ever leave my machine?</summary>
+              <p>
+                No. Your files, tags, comments, settings, logs and search index stay on your
+                computer. Kestrel is completely private and completely offline: there is no cloud
+                service, no account and no telemetry. The only network requests are the optional
+                GitHub release update check you can switch off, links you choose to open, and
+                Nearby Transfer when you enable it on your own local network.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Is my Home folder indexed automatically?</summary>
+              <p>
+                No. Indexing is strictly opt-in. A fresh install has no indexed locations until you
+                add one in Settings, and content extraction is off by default. Unindexed folders
+                can still be searched live with progress and Cancel.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>How does Nearby Transfer work?</summary>
+              <p>
+                Nearby Transfer is off by default. When enabled, devices on the same LAN discover
+                each other over UDP 47823 and connect directly over TLS using ephemeral
+                certificates. A six-digit pairing code shown on the receiving device must be entered
+                on the sender. There is no cloud relay and no account. On Windows, allow Kestrel on
+                private networks when the firewall asks. Interrupted transfers do not resume
+                yet; partial files are cleaned up and you can retry.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Why does Windows warn about the installer?</summary>
+              <p>
+                The current installer is a local release-candidate build and is not yet
+                code-signed with an Authenticode certificate, and the Microsoft Store identity is
+                still pending. Windows SmartScreen may ask you to confirm. The SHA-256 digest
+                published on this page matches the exact file served here, so you can verify your
+                download before running it.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Does Kestrel work offline?</summary>
+              <p>
+                Yes. Browsing, previews, file operations, archives, search and settings work
+                entirely offline. Update checks are the only online feature enabled by default, and
+                they can be turned off or cleared in Settings.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>What is not included yet?</summary>
+              <p>
+                In-app MTP browsing for phones and portable devices is deferred to the system file
+                manager fallback. RAR archives can be read only when 7-Zip is installed, and RAR
+                creation is not supported. Folder compare is a read-only preview, not a two-way
+                sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or
+                copy-on-write file systems. Plugins are managed and tested from Settings and through
+                the API; automatic insertion into main context menus is not wired yet. The interface
+                ships in English.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>How do I back up or move my settings, tags and Smart Folders?</summary>
+              <p>
+                Settings → Advanced exports and imports settings as JSON; Actions and Smart Folders
+                have their own JSON export and import. User data lives under
+                <code>%APPDATA%\Kestrel</code> and <code>%LOCALAPPDATA%\Kestrel</code> on Windows,
+                or the XDG config, data, cache and state directories on Linux. Diagnostics export
+                creates a local zip with logs, versions and settings, never file contents.
+              </p>
+            </details>
+          </div>
+          <p class="faq__more" data-reveal>
+            Something not answered here? Open an issue on
+            <a href="https://github.com/malikrajat/kestrel/issues" target="_blank" rel="noopener">GitHub</a>,
+            report a vulnerability privately through the
+            <a href="https://github.com/malikrajat/kestrel/blob/main/SECURITY.md" target="_blank" rel="noopener">security policy</a>,
+            or find other ways to reach the maker on the <a href="/contact/">contact page</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="brand" href="#top" aria-label="Kestrel — back to top">
+              <svg class="brand__mark" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ftrTile" x1="14" y1="1" x2="18" y2="31" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#164262" /><stop offset="1" stop-color="#07182c" /></linearGradient>
+                  <linearGradient id="ftrFolder" x1="17" y1="11.5" x2="17" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7ed9ff" /><stop offset="1" stop-color="#1970e6" /></linearGradient>
+                  <linearGradient id="ftrTab" x1="10" y1="8" x2="10" y2="13.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffdb70" /><stop offset="1" stop-color="#f09c1c" /></linearGradient>
+                </defs>
+                <rect x="1.1" y="1.1" width="29.8" height="29.8" rx="6.9" fill="url(#ftrTile)" />
+                <rect x="4.8" y="8.2" width="12.2" height="6.2" rx="1.7" fill="url(#ftrTab)" />
+                <rect x="4.8" y="11.5" width="22.4" height="14.4" rx="2.5" fill="url(#ftrFolder)" />
+                <path d="M13 14.8v8.2M13.5 18.9l8-4.6M13.5 18.6l8 4.3" stroke="#fff" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="18.1" cy="18.6" r="1.15" fill="#ffcd54" />
+              </svg>
+              <span class="brand__name">Kestrel</span>
+            </a>
+            <p class="footer__about">
+              <strong>Completely private. Completely offline. On your machine.</strong> Your data
+              never leaves your machine. Kestrel is a swift, native file manager for Windows 11 and
+              Linux — Windows power. Finder flow. Kestrel speed.
+            </p>
+            <p class="footer__stamp">
+              <span class="dot dot--live" aria-hidden="true"></span>
+              MIT licensed · Windows 11+ &amp; Linux
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer__heading">Product</h2>
+            <ul class="footer__list">
+              <li><a href="#views">Seven views</a></li>
+              <li><a href="#flow">Finder flow</a></li>
+              <li><a href="#power">Power tools</a></li>
+              <li><a href="#speed">Performance</a></li>
+              <li><a href="#privacy">Privacy &amp; search</a></li>
+              <li><a href="#nearby">Nearby Transfer</a></li>
+              <li><a href="#platform">Windows &amp; Linux</a></li>
+              <li><a href="#compare">How it compares</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer__heading">Get started</h2>
+            <ul class="footer__list">
+              <li><a href="/downloads/Kestrel_x64-setup.exe" download>Download for Windows</a></li>
+              <li><a href="https://github.com/malikrajat/kestrel/releases" target="_blank" rel="noopener">All releases</a></li>
+              <li><a href="https://github.com/malikrajat/kestrel" target="_blank" rel="noopener">Source on GitHub</a></li>
+              <li><a href="https://github.com/malikrajat/kestrel/issues" target="_blank" rel="noopener">Report an issue</a></li>
+              <li><a href="https://github.com/malikrajat/kestrel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a></li>
+              <li><a href="/contact/">Contact the maker</a></li>
+              <li><a href="#faq">Common questions</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer__heading">Elsewhere</h2>
+            <ul class="footer__list">
+              <li><a href="https://rajatmalik.dev/" target="_blank" rel="noopener">rajatmalik.dev</a></li>
+              <li><a href="https://github.com/malikrajat" target="_blank" rel="noopener">GitHub — malikrajat</a></li>
+              <li><a href="https://www.linkedin.com/in/errajatmalik" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.linkedin.com/newsletters/the-angular-insider-7370329203935928320" target="_blank" rel="noopener">The Angular Insider</a></li>
+              <li><a href="https://www.npmjs.com/~rajatmalik" target="_blank" rel="noopener">npm packages</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© 2026 Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" target="_blank" rel="noopener">Rajat Malik</a></span>
+          <span>No analytics, no cookies, no ads. Your files never leave your machine.</span>
+        </div>
+
+        <nav class="footer__legal" aria-label="Legal and site">
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/about/">About this site</a>
+          <a href="/contact/">Contact</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
