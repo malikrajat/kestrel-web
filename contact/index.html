@@ -211,13 +211,14 @@
           <p class="field__error" id="contact-message-error" role="alert" hidden></p>
         </div>
 
-        <!-- Honeypot: hidden from people and screen readers, but a bot fills it in. -->
+        <!-- Honeypot: invisible to people, unlikely to be autofilled. A checkbox
+             cannot be tripped by browser autofill the way a hidden text field can. -->
         <div class="visually-hidden" aria-hidden="true">
-          <label for="contact-company">Company</label>
+          <label for="contact-company">Leave this box unchecked</label>
           <input
             id="contact-company"
             name="botcheck"
-            type="text"
+            type="checkbox"
             tabindex="-1"
             autocomplete="off"
           />
@@ -238,7 +239,6 @@
           </button>
         </div>
 
-        <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
         <p class="contact-form__note" data-delivery-note>
           Without JavaScript, Send opens your own email app with the message filled in, addressed to
           <a href="mailto:contact@rajatmalik.dev">contact@rajatmalik.dev</a>.
@@ -352,6 +352,37 @@
         </p>
       </footer>
     </main>
+
+    <div class="toast-region" data-toast-region>
+      <div class="toast" data-toast data-kind="success" hidden>
+        <span class="toast__icon" aria-hidden="true">
+          <svg class="toast__icon-svg toast__icon-svg--success" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <svg class="toast__icon-svg toast__icon-svg--error" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.5v5.5" />
+            <path d="M12 16.5h.01" />
+          </svg>
+          <svg class="toast__icon-svg toast__icon-svg--info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v6" />
+            <path d="M12 7.5h.01" />
+          </svg>
+        </span>
+        <div class="toast__body">
+          <p class="toast__title" data-toast-title></p>
+          <p class="toast__text" data-toast-text></p>
+        </div>
+        <button class="toast__close" type="button" data-toast-close aria-label="Dismiss notification">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <span class="toast__progress" data-toast-progress aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="visually-hidden" data-toast-live role="status" aria-live="polite" aria-atomic="true"></p>
 
     <script type="module" src="/src/contact.ts"></script>
   </body>

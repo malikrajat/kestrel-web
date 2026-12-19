@@ -21,7 +21,7 @@ npm install
 npm run dev        # local dev server at http://127.0.0.1:5173
 npm run build      # typecheck + production build -> dist/
 npm run preview    # serve dist/ at http://127.0.0.1:4174
-npm run audit      # 376 assertions against the built site in Chromium (needs build first)
+npm run audit      # 380 assertions against the built site in Chromium (needs build first)
 npm run llms       # regenerate public/llms-full.txt and every per-page index.md mirror (needs build + preview)
 npm run icons      # regenerate PWA/touch icons from public/favicon.svg (Chromium)
 npm run shots      # regenerate 720px WebP variants of the nine home screenshots (Chromium)
@@ -90,10 +90,14 @@ and typechecked:
 - With JavaScript off the form posts to `mailto:contact@rajatmalik.dev` with the browser's own
   validation. With JS and a configured key, it posts `FormData` to Web3Forms and requires
   `success === true`; a captcha failure becomes "tick the box and send again, or email ...".
+- Validation and delivery feedback is shown in a themed, accessible corner toast (personalised on
+  success, with a dismiss button, pause on hover/focus, Escape to close and an auto-dismiss timer)
+  instead of an inline status line that shifts the form.
 - The hCaptcha script is loaded only on `/contact/`, inserted explicitly, themed to match the page and
   remounted when the visitor flips the theme. A blocked or failed widget does not disable the form:
   the endpoint's refusal is translated into an actionable sentence with the direct email.
-- A hidden honeypot field answers "success" to bots without sending a request.
+- A hidden checkbox honeypot answers "success" to bots without sending a request and cannot be
+  tripped by browser autofill.
 
 ---
 
@@ -203,11 +207,11 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
   type, buttons, cards, windows), `sections.css` (per-section layout) and `responsive.css`
   (breakpoints). Static documents and the contact page share `public/legal/legal.css`, including the
   form styles. No CSS-in-JS.
-- **No third-party requests except the contact page's form.** Inter, Space Grotesk and JetBrains
-  Mono are bundled under `public/fonts/` (SIL OFL 1.1). The home page, privacy, terms, about and 404
-  load nothing from another origin. Only `/contact/` loads hCaptcha (and only posts to Web3Forms when
-  the visitor submits), disclosed in the privacy notice, the terms, the about colophon and the home
-  privacy card.
+- **No third-party requests except Cloudflare Web Analytics and the contact form.** Inter, Space
+  Grotesk and JetBrains Mono are bundled under `public/fonts/` (SIL OFL 1.1). Cloudflare injects
+  its cookieless Web Analytics beacon at the edge on every page. Only `/contact/` loads hCaptcha
+  (and only posts to Web3Forms when the visitor submits), disclosed in the privacy notice, the
+  terms, the about colophon and the home privacy card.
 - **Theme before first paint.** `public/theme.js` runs synchronously in `<head>` and sets
   `data-theme` from `localStorage` (`kestrel-theme`) or the system preference. The static documents
   share the same key.
@@ -271,10 +275,13 @@ The site is a static directory (`dist/`) intended for **Cloudflare Pages** on th
 - **Node:** 22 or newer (developed on Node 27; Vite 8 requires Node 20.19+ / 22.12+)
 - **Headers:** `public/_headers` is copied to `dist/_headers`; Pages applies it and never serves it.
   The general rule sets HSTS (host-only, no `includeSubDomains`), `X-Frame-Options: DENY`, `nosniff`,
-  `Referrer-Policy`, a closed `Permissions-Policy` and a self-only CSP (`script-src 'self'`; inline
-  styles allowed for small custom properties). A `/contact*` block detaches that policy and allows
-  only hCaptcha (`script-src`, `frame-src`, `style-src`, `connect-src`, `worker-src blob:`) plus
-  `https://api.web3forms.com` for submissions; `form-action` includes `mailto:` for the no-JS form.
+  `Referrer-Policy`, a closed `Permissions-Policy` and a CSP that allows only self plus Cloudflare
+  Web Analytics (`script-src 'self' https://static.cloudflareinsights.com`; inline styles allowed for
+  small custom properties; `connect-src 'self' https://cloudflareinsights.com`). A `/contact*` block
+  detaches that policy and adds only hCaptcha (`script-src`, `frame-src`, `style-src`, `connect-src`,
+  `worker-src blob:`) plus `https://api.web3forms.com` for submissions; `form-action` includes
+  `mailto:` for the no-JS form. Both policies allow the Cloudflare beacon, which the edge injects on
+  every page.
 - **Download headers:** `/downloads/*` is served with `Content-Disposition: attachment` and a one-day
   cache. Hashed `/assets/*` and `/fonts/*` are cached for a year as immutable; screenshots and icons
   for 30 days; `legal.js`/`legal.css`, `theme.js`, `llms*.txt`, `kestrel.json`, `sitemap.xml` and
@@ -297,15 +304,15 @@ npm run indexnow                # submit all sitemap URLs via IndexNow (key file
 The audit applies the general `_headers` CSP in Chromium to the home, press, guide and privacy
 pages and fails on any console error; verify the real headers with the curl check above after
 deploy. Only the home page, documents and contact page are loaded from this origin except on
-`/contact/`, so the general CSP stays self-only and the contact rule is the only place
-hCaptcha/Web3Forms hosts are named.
+`/contact/`, and Cloudflare injects its Web Analytics beacon at the edge on every page, so the
+general CSP names only Cloudflare Insights and the contact rule adds hCaptcha/Web3Forms.
 
 ---
 
 ## Checks
 
 `npm run build` runs `tsc --noEmit` then Vite (home + contact entries). `npm run audit` drives the
-built site in Chromium and asserts **376 checks**:
+built site in Chromium and asserts **380 checks**:
 
 - clean load: no console errors, failed requests or third-party requests on the home page;
 - one `h1`, a privacy-led hero headline, the on-machine promise, the hero "your machine" boundary
@@ -329,11 +336,12 @@ built site in Chromium and asserts **376 checks**:
   data, image dimensions and loading, axe-core WCAG A/AA in dark and light, 360px overflow, and
   every internal document link responding 200;
 - press-kit copy button copies the boilerplate and restores its label;
-- contact page: fields, mailto fallback action, hCaptcha widget mounted, theme remount, empty/invalid
-  validation with all errors, successful mocked Web3Forms submission and payload contents, reset
-  after success, captcha-refusal wording with data kept, honeypot dropped without network, no-JS
-  fallback, OG card, Markdown mirror, ContactPage structured data, allowed-hosts-only, local links,
-  no console errors, axe in dark theme and 360 px overflow;
+- contact page: fields, checkbox honeypot, mailto fallback action, hCaptcha widget mounted, theme
+  remount, empty/invalid validation with all errors and an error toast, no inline status line,
+  successful mocked Web3Forms submission and payload contents, personalised success toast and
+  reset, captcha-refusal error toast with data kept, toast dismissal and honeypot dropped without
+  network, no-JS fallback, OG card, Markdown mirror, ContactPage structured data,
+  allowed-hosts-only, local links, no console errors, axe in dark theme and 360 px overflow;
 - every in-page anchor and local link resolves (HTTP 200);
 - no horizontal overflow at ten widths from 320 px to 1920 px, on mobile and on all documents;
 - scroll reveals leave nothing hidden after a jump to the bottom;
@@ -346,9 +354,10 @@ built site in Chromium and asserts **376 checks**:
   URLs and image URLs, `llms.txt`, `llms-full.txt`, per-page Markdown mirrors, `kestrel.json`
   download/hash/size parity and feature/limit counts, `site.webmanifest` icons/screenshots/
   shortcuts, `security.txt`, responsive 720px variants, `og-image.jpg` size + real JPEG 1200×630
-  dimensions, the IndexNow key file, and `_headers` directives (general CSP self-only, contact CSP
-  detached with only hCaptcha + Web3Forms, HSTS, cache rules), plus a simulated general-CSP run
-  across home, press, a guide and privacy with zero console errors.
+  dimensions, the IndexNow key file, and `_headers` directives (general CSP self + Cloudflare
+  Insights, contact CSP detached with only hCaptcha, Web3Forms and Cloudflare Insights, HSTS, cache
+  rules), plus a simulated general-CSP run across home, press, a guide and privacy with zero console
+  errors.
 
 ---
 
@@ -376,7 +385,7 @@ public/
   robots.txt sitemap.xml llms.txt llms-full.txt kestrel.json site.webmanifest _headers CNAME
   apple-touch-icon.png 404.html og-image.jpg favicon.svg favicon.ico <32-hex-indexnow>.txt
 tools/
-  audit.mjs                Playwright + axe audit of the built site (376 checks)
+  audit.mjs                Playwright + axe audit of the built site (380 checks)
   make-llms-full.mjs       regenerates llms-full.txt + per-page Markdown mirrors
   make-icons.mjs           regenerates 180/192/512/maskable icons from favicon.svg
   make-responsive-shots.mjs  regenerates 720px WebP screenshot variants

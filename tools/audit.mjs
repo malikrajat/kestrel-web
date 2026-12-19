@@ -576,6 +576,7 @@ try {
       action: form?.getAttribute('action') ?? '',
       delivery: form?.dataset.delivery ?? '',
       fieldNames: Array.from(form?.querySelectorAll('input:not([type="hidden"]), textarea') ?? []).map((field) => field.getAttribute('name') ?? ''),
+      honeypotType: form?.querySelector('input[name="botcheck"]')?.getAttribute('type') ?? '',
       captchaReady: captchaHost?.getAttribute('data-captcha-ready') ?? '',
       captchaFrames: document.querySelectorAll('[data-captcha-host] iframe').length,
       captchaFallbackHidden: document.querySelector('[data-captcha-fallback]')?.hasAttribute('hidden') ?? false,
@@ -616,6 +617,7 @@ try {
   check(contactMeta.text.includes('I usually reply within a couple of days'), 'contact page carries the reply-time note');
   check(contactMeta.action.startsWith('mailto:contact@rajatmalik.dev'), 'contact form keeps a mailto fallback action');
   check(['name', 'email', 'phone', 'message', 'botcheck'].every((name) => contactMeta.fieldNames.includes(name)), 'contact form asks for name, email, optional phone, message and a honeypot');
+  check(contactMeta.honeypotType === 'checkbox', 'contact honeypot is a checkbox so autofill cannot silently drop messages');
   check(contactMeta.delivery === 'service', 'contact form is wired to Web3Forms in this build');
   check(contactMeta.captchaReady === 'true' && contactMeta.captchaFrames > 0, 'hCaptcha widget mounts on the contact form');
   check(contactMeta.captchaFallbackHidden, 'hCaptcha fallback note stays hidden when the widget loads');
@@ -637,7 +639,21 @@ try {
   await contact.waitForTimeout(120);
   const emptyErrors = await contact.locator('.field__error:visible').allTextContents();
   check(emptyErrors.length === 3, `empty submit marks the three required fields (got ${emptyErrors.length})`);
-  check((await contact.locator('[data-form-status]').textContent())?.includes('highlighted fields'), 'empty submit explains what to fix');
+  const emptyToast = await contact.evaluate(() => {
+    const toast = document.querySelector('[data-toast]');
+    return {
+      hidden: toast instanceof HTMLElement ? toast.hidden : true,
+      kind: toast instanceof HTMLElement ? toast.dataset.kind ?? '' : '',
+      title: document.querySelector('[data-toast-title]')?.textContent ?? '',
+      text: document.querySelector('[data-toast-text]')?.textContent ?? '',
+      inlineStatus: document.querySelectorAll('[data-form-status], .contact-form__status').length,
+    };
+  });
+  check(
+    !emptyToast.hidden && emptyToast.kind === 'error' && emptyToast.title.includes('3 fields need a look') && emptyToast.text.includes('highlighted fields'),
+    'empty submit shows a friendly error toast explaining what to fix',
+  );
+  check(emptyToast.inlineStatus === 0, 'inline form status message is removed');
   check((await contact.evaluate(() => document.activeElement?.id)) === 'contact-name', 'empty submit focuses the first invalid field');
 
   await contact.fill('#contact-name', 'A');
@@ -668,22 +684,35 @@ try {
   await contact.waitForTimeout(450);
   check(postCount === 1, `valid submit posts once to Web3Forms (posted ${postCount})`);
   check(
-    postedBody.includes('New message from Kestrel') &&
+    postedBody.includes('name="access_key"') &&
+      postedBody.includes('New message from Kestrel') &&
       postedBody.includes('Rajat Tester') &&
       postedBody.includes('rajat@example.com') &&
       postedBody.includes('+91 98765 43210') &&
       postedBody.includes('Hello from the Kestrel site audit.'),
-    'Web3Forms submission carries subject, sender, reply-to, phone and message',
+    'Web3Forms submission carries access_key, subject, sender, reply-to, phone and message',
   );
-  const successInfo = await contact.evaluate(() => ({
-    status: document.querySelector('[data-form-status]')?.textContent ?? '',
-    statusClass: document.querySelector('[data-form-status]')?.className ?? '',
-    name: document.querySelector('#contact-name')?.value ?? '',
-    message: document.querySelector('#contact-message')?.value ?? '',
-    counter: document.querySelector('[data-message-count]')?.textContent ?? '',
-  }));
-  check(successInfo.status.includes('Message sent') && successInfo.status.includes('rajat@example.com'), 'success message confirms the reply-to address');
-  check(successInfo.statusClass.includes('is-ok'), 'success status is styled as success');
+  const successInfo = await contact.evaluate(() => {
+    const toast = document.querySelector('[data-toast]');
+    return {
+      toastHidden: toast instanceof HTMLElement ? toast.hidden : true,
+      toastKind: toast instanceof HTMLElement ? toast.dataset.kind ?? '' : '',
+      toastTitle: document.querySelector('[data-toast-title]')?.textContent ?? '',
+      toastText: document.querySelector('[data-toast-text]')?.textContent ?? '',
+      live: document.querySelector('[data-toast-live]')?.textContent ?? '',
+      name: document.querySelector('#contact-name')?.value ?? '',
+      message: document.querySelector('#contact-message')?.value ?? '',
+      counter: document.querySelector('[data-message-count]')?.textContent ?? '',
+    };
+  });
+  check(!successInfo.toastHidden && successInfo.toastKind === 'success', 'successful send shows a success toast');
+  check(
+    successInfo.toastTitle.includes('Message sent') &&
+      successInfo.toastTitle.includes('Rajat') &&
+      successInfo.toastText.includes('rajat@example.com'),
+    'success toast is personal and confirms the reply-to address',
+  );
+  check(successInfo.live.includes('Message sent') && successInfo.live.includes('rajat@example.com'), 'success toast is announced politely to assistive tech');
   check(successInfo.name === '' && successInfo.message === '' && successInfo.counter === '0 / 5,000', 'form resets after a successful send');
 
   // hCaptcha refusal: friendly wording, entered text kept, no false success.
@@ -696,8 +725,23 @@ try {
   await contact.fill('#contact-message', 'Another test message kept on failure.');
   await contact.locator('[data-submit]').click();
   await contact.waitForTimeout(350);
-  const failureStatus = (await contact.locator('[data-form-status]').textContent()) ?? '';
-  check(failureStatus.includes('spam check was not completed') && failureStatus.includes('contact@rajatmalik.dev'), 'captcha refusal becomes an actionable message with the direct email');
+  const failureToast = await contact.evaluate(() => {
+    const toast = document.querySelector('[data-toast]');
+    return {
+      hidden: toast instanceof HTMLElement ? toast.hidden : true,
+      kind: toast instanceof HTMLElement ? toast.dataset.kind ?? '' : '',
+      title: document.querySelector('[data-toast-title]')?.textContent ?? '',
+      text: document.querySelector('[data-toast-text]')?.textContent ?? '',
+    };
+  });
+  check(
+    !failureToast.hidden &&
+      failureToast.kind === 'error' &&
+      failureToast.title.includes('Message not sent') &&
+      failureToast.text.includes('spam check was not completed') &&
+      failureToast.text.includes('contact@rajatmalik.dev'),
+    'captcha refusal becomes a friendly error toast with the direct email',
+  );
   check((await contact.inputValue('#contact-message')) === 'Another test message kept on failure.', 'failed send keeps the typed message');
 
   // Honeypot: pretend success and never touch the network.
@@ -709,12 +753,24 @@ try {
   });
   await contact.evaluate(() => {
     const trap = document.querySelector('#contact-company');
-    if (trap instanceof HTMLInputElement) trap.value = 'spam bot';
+    if (trap instanceof HTMLInputElement) trap.checked = true;
   });
   await contact.locator('[data-submit]').click();
   await contact.waitForTimeout(250);
   check(honeypotPosts === 0, 'honeypot submission is dropped without a network request');
-  check((await contact.locator('[data-form-status]').textContent())?.includes('Message sent'), 'honeypot answer looks like success to a bot');
+  const honeypotToast = await contact.evaluate(() => {
+    const toast = document.querySelector('[data-toast]');
+    return {
+      hidden: toast instanceof HTMLElement ? toast.hidden : true,
+      kind: toast instanceof HTMLElement ? toast.dataset.kind ?? '' : '',
+      text: toast?.textContent ?? '',
+    };
+  });
+  check(!honeypotToast.hidden && honeypotToast.kind === 'success' && honeypotToast.text.includes('Message sent'), 'honeypot answer looks like success to a bot');
+
+  // The toast can be dismissed without touching the form.
+  await contact.locator('[data-toast-close]').click();
+  check(await contact.locator('[data-toast]').isHidden(), 'toast close button dismisses the notification');
 
   // Theme flip remounts hCaptcha in the matching theme, keeping one widget.
   await contact.locator('[data-theme-toggle]').click();
@@ -898,25 +954,28 @@ try {
     check(
       generalCsp.includes('Content-Security-Policy:') &&
         generalCsp.includes("default-src 'self'") &&
-        generalCsp.includes("script-src 'self';") &&
+        generalCsp.includes("script-src 'self' https://static.cloudflareinsights.com;") &&
+        generalCsp.includes("connect-src 'self' https://cloudflareinsights.com;") &&
         !/hcaptcha|web3forms/i.test(generalCsp),
-      'general CSP stays strict and self-only',
+      'general CSP stays self-only plus the Cloudflare Insights beacon',
     );
     check(
       contactCsp.includes('! Content-Security-Policy') &&
         contactCsp.includes('https://js.hcaptcha.com') &&
         contactCsp.includes('https://*.hcaptcha.com') &&
         contactCsp.includes('https://api.web3forms.com') &&
+        contactCsp.includes('https://static.cloudflareinsights.com') &&
+        contactCsp.includes('https://cloudflareinsights.com') &&
         contactCsp.includes("frame-src https://hcaptcha.com https://*.hcaptcha.com https://*.hcaptcha.net") &&
         contactCsp.includes("form-action 'self' mailto:"),
-      'contact CSP detaches the general policy and allows only hCaptcha and Web3Forms',
+      'contact CSP detaches the general policy and allows only hCaptcha, Web3Forms and Cloudflare Insights',
     );
     const hsts = directives.split(/\r?\n/).find((line) => line.trim().startsWith('Strict-Transport-Security:')) ?? '';
     check(hsts.includes('max-age=31536000') && !/includeSubDomains/i.test(hsts), 'HSTS present without includeSubDomains');
     check(directives.includes('X-Frame-Options: DENY') && directives.includes('X-Content-Type-Options: nosniff'), 'frame and sniffing headers present');
     check(directives.includes('/assets/*') && directives.includes('max-age=31536000, immutable') && directives.includes('/fonts/*') && directives.includes('/screenshots/*') && directives.includes('max-age=2592000'), 'cache headers cover hashed assets, fonts and screenshots');
     // Apply the general CSP to the built pages in Chromium and confirm the
-    // self-only policy does not break scripts, styles, fonts or inline JSON-LD.
+    // policy does not break scripts, styles, fonts or inline JSON-LD.
     const generalCspPolicy = generalCsp
       .split(/\r?\n/)
       .find((line) => line.trim().startsWith('Content-Security-Policy:'))
@@ -938,7 +997,7 @@ try {
       await cspPage.goto(new URL(path, origin).href, { waitUntil: 'networkidle' });
       if (path === '/') {
         const jsonLd = await cspPage.evaluate(() => Boolean(document.querySelector('script[type="application/ld+json"]')?.textContent));
-        check(jsonLd, 'CSP self-only policy keeps structured data in the DOM');
+        check(jsonLd, 'general CSP keeps structured data in the DOM');
       }
       await cspPage.close();
     }

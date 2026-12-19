@@ -3,8 +3,8 @@
  *
  * Progressive enhancement for the static contact form: validation, hCaptcha,
  * delivery through Web3Forms and a mailto fallback when no access key is
- * configured or JavaScript is off. Same delivery contract as the reference
- * implementation in the Daily Milk and DeepWork sites.
+ * configured or JavaScript is off. Toast notifications report validation and
+ * delivery results without shifting the form layout.
  */
 
 const ACCESS_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '').trim();
@@ -43,7 +43,7 @@ declare global {
 }
 
 type FieldName = 'name' | 'email' | 'phone' | 'message';
-type StatusKind = '' | 'ok' | 'error';
+type ToastKind = 'success' | 'error' | 'info';
 
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
@@ -58,7 +58,6 @@ function initContactForm(contactForm: HTMLFormElement): void {
     phone: contactForm.querySelector<HTMLInputElement>('#contact-phone')!,
     message: contactForm.querySelector<HTMLTextAreaElement>('#contact-message')!,
   };
-  const statusLine = contactForm.querySelector<HTMLElement>('[data-form-status]');
   const submitButton = contactForm.querySelector<HTMLButtonElement>('[data-submit]');
   const submitLabel = contactForm.querySelector<HTMLElement>('[data-submit-label]');
   const deliveryNote = contactForm.querySelector<HTMLElement>('[data-delivery-note]');
@@ -66,8 +65,26 @@ function initContactForm(contactForm: HTMLFormElement): void {
   const captchaHost = contactForm.querySelector<HTMLElement>('[data-captcha-host]');
   const captchaFallback = contactForm.querySelector<HTMLElement>('[data-captcha-fallback]');
   const honeypot = contactForm.querySelector<HTMLInputElement>('input[name="botcheck"]');
+  const toast = document.querySelector<HTMLElement>('[data-toast]');
+  const toastTitle = document.querySelector<HTMLElement>('[data-toast-title]');
+  const toastText = document.querySelector<HTMLElement>('[data-toast-text]');
+  const toastProgress = document.querySelector<HTMLElement>('[data-toast-progress]');
+  const toastClose = document.querySelector<HTMLButtonElement>('[data-toast-close]');
+  const toastLive = document.querySelector<HTMLElement>('[data-toast-live]');
 
-  if (!statusLine || !submitButton || !submitLabel || !deliveryNote) return;
+  if (
+    !submitButton ||
+    !submitLabel ||
+    !deliveryNote ||
+    !toast ||
+    !toastTitle ||
+    !toastText ||
+    !toastProgress ||
+    !toastClose ||
+    !toastLive
+  ) {
+    return;
+  }
 
   // From here on the script owns validation and delivery; before it loads the
   // form posts to its mailto action and uses the browser's own validation.
@@ -79,6 +96,10 @@ function initContactForm(contactForm: HTMLFormElement): void {
   let captchaToken: string | null = null;
   let captchaApi: HCaptchaApi | null = null;
   let captchaWidgetId: string | null = null;
+  let toastTimer = 0;
+  let toastDeadline = 0;
+  let toastRemaining = 0;
+  let toastPaused = false;
 
   const fieldOrder: FieldName[] = ['name', 'email', 'phone', 'message'];
 
@@ -163,11 +184,81 @@ function initContactForm(contactForm: HTMLFormElement): void {
     });
   }
 
-  function setStatus(kind: StatusKind, message: string): void {
-    statusLine!.textContent = message;
-    statusLine!.classList.toggle('is-ok', kind === 'ok');
-    statusLine!.classList.toggle('is-error', kind === 'error');
+  /* ----- Toast feedback -------------------------------------------------- */
+
+  function hideToast(): void {
+    window.clearTimeout(toastTimer);
+    toastTimer = 0;
+    toastRemaining = 0;
+    toastPaused = false;
+    toast!.hidden = true;
+    toast!.classList.remove('is-visible', 'is-paused');
+    toastProgress!.classList.remove('is-running');
+    toastLive!.textContent = '';
   }
+
+  function pauseToast(): void {
+    if (!toast || toast.hidden || toastPaused) return;
+    window.clearTimeout(toastTimer);
+    toastTimer = 0;
+    toastPaused = true;
+    toastRemaining = Math.max(0, toastDeadline - Date.now());
+    toast.classList.add('is-paused');
+  }
+
+  function resumeToast(): void {
+    if (!toast || toast.hidden || !toastPaused) return;
+    toastPaused = false;
+    toast.classList.remove('is-paused');
+    if (toastRemaining <= 0) {
+      hideToast();
+      return;
+    }
+    toastDeadline = Date.now() + toastRemaining;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(hideToast, toastRemaining);
+  }
+
+  function showToast(kind: ToastKind, title: string, message: string, duration?: number): void {
+    const ms = duration ?? (kind === 'error' ? 10000 : 8000);
+    window.clearTimeout(toastTimer);
+    toastTimer = 0;
+    toastPaused = false;
+    toast!.hidden = false;
+    toast!.dataset.kind = kind;
+    toastTitle!.textContent = title;
+    toastText!.textContent = message;
+    toast!.classList.remove('is-visible', 'is-paused');
+    void toast!.offsetWidth;
+    toast!.classList.add('is-visible');
+    toastProgress!.classList.remove('is-running');
+    toastProgress!.style.setProperty('--toast-duration', `${ms}ms`);
+    void toastProgress!.offsetWidth;
+    toastProgress!.classList.add('is-running');
+    toastLive!.textContent = '';
+    window.requestAnimationFrame(() => {
+      if (toast && !toast.hidden) toastLive!.textContent = `${title}. ${message}`;
+    });
+    toastRemaining = ms;
+    toastDeadline = Date.now() + ms;
+    toastTimer = window.setTimeout(hideToast, ms);
+  }
+
+  toast.addEventListener('pointerenter', pauseToast);
+  toast.addEventListener('pointerleave', () => {
+    if (!toast.contains(document.activeElement)) resumeToast();
+  });
+  toast.addEventListener('focusin', pauseToast);
+  toast.addEventListener('focusout', (event) => {
+    const next = (event as FocusEvent).relatedTarget;
+    if ((!(next instanceof Node) || !toast.contains(next)) && !toast.matches(':hover')) {
+      resumeToast();
+    }
+  });
+  toastClose.addEventListener('click', hideToast);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !toast.hidden) hideToast();
+  });
 
   function setBusy(next: boolean): void {
     busy = next;
@@ -198,7 +289,12 @@ function initContactForm(contactForm: HTMLFormElement): void {
     ];
     const body = encodeURIComponent(bodyLines.join('\n'));
     window.location.assign(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
-    setStatus('', 'Opening your email app…');
+    showToast(
+      'info',
+      'Opening your email app…',
+      `Your message is ready in your mail app — press send there to reach ${CONTACT_EMAIL}.`,
+      6500,
+    );
   }
 
   /* ----- hCaptcha --------------------------------------------------------- */
@@ -370,24 +466,37 @@ function initContactForm(contactForm: HTMLFormElement): void {
     event.preventDefault();
     if (busy) return;
 
+    hideToast();
     const values = readValues();
 
-    // The honeypot is invisible to people but a bot fills it. Pretend success
+    // The honeypot is invisible to people but a bot ticks it. Pretend success
     // and send nothing, so the bot learns nothing from the response.
-    if (honeypot?.value) {
+    if (honeypot?.checked) {
       resetAfterSuccess();
-      setStatus('ok', 'Message sent. Thank you — I will read it.');
+      showToast(
+        'success',
+        'Message sent — thank you!',
+        'Your message is on its way. I will get back to you soon.',
+      );
       return;
     }
 
     for (const field of fieldOrder) touched.add(field);
     let firstInvalid: FieldName | undefined;
+    let errorCount = 0;
     for (const field of fieldOrder) {
-      if (!validateField(field) && !firstInvalid) firstInvalid = field;
+      if (!validateField(field)) {
+        errorCount += 1;
+        if (!firstInvalid) firstInvalid = field;
+      }
     }
     if (firstInvalid) {
       inputs[firstInvalid].focus();
-      setStatus('error', 'Please fix the highlighted fields.');
+      const title =
+        errorCount === 1
+          ? 'Almost there — 1 field needs a look'
+          : `Almost there — ${errorCount} fields need a look`;
+      showToast('error', title, 'Fix the highlighted fields and press Send message again.', 6500);
       return;
     }
 
@@ -397,19 +506,20 @@ function initContactForm(contactForm: HTMLFormElement): void {
     }
 
     setBusy(true);
-    setStatus('', 'Sending…');
 
     try {
       await sendToWeb3Forms(values);
       resetAfterSuccess();
-      setStatus(
-        'ok',
-        `Message sent. Thank you — I will reply${values.email ? ` to ${values.email}` : ''} by email.`,
+      const firstName = values.name.split(/\s+/)[0] || 'there';
+      showToast(
+        'success',
+        `Message sent — thank you, ${firstName}!`,
+        `I've got your note and will reply to ${values.email} within a couple of days. — Rajat`,
       );
     } catch (error: unknown) {
       // A captcha token is single-use, so a failed attempt leaves it spent.
       resetCaptcha();
-      setStatus('error', describeFailure(error));
+      showToast('error', 'Message not sent', describeFailure(error), 11000);
     } finally {
       setBusy(false);
     }
