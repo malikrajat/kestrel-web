@@ -368,7 +368,12 @@ function initContactForm(contactForm: HTMLFormElement): void {
   function resetCaptcha(): void {
     captchaToken = null;
     if (captchaApi && captchaWidgetId !== null) {
-      captchaApi.reset(captchaWidgetId);
+      try {
+        captchaApi.reset(captchaWidgetId);
+      } catch {
+        // A failed reset must never swallow the delivery toast; the next page
+        // load or theme change renders a fresh widget.
+      }
     }
   }
 
@@ -407,7 +412,7 @@ function initContactForm(contactForm: HTMLFormElement): void {
   function describeFailure(error: unknown): string {
     const reason = error instanceof Error ? error.message : '';
     if (/captcha/i.test(reason)) {
-      return `The spam check was not completed. Tick the box under the form and send again, or email ${CONTACT_EMAIL} directly.`;
+      return `The spam check was not completed. Tick the box beside Send message and send again, or email ${CONTACT_EMAIL} directly.`;
     }
     return reason || `The message could not be sent. Please try again, or email ${CONTACT_EMAIL} directly.`;
   }
@@ -422,6 +427,7 @@ function initContactForm(contactForm: HTMLFormElement): void {
     body.set('access_key', ACCESS_KEY);
     body.set('subject', 'New message from Kestrel');
     body.set('from_name', values.name);
+    body.set('name', values.name);
     body.set('email', values.email);
     body.set('message', values.message);
     if (values.phone) body.set('phone', values.phone);
