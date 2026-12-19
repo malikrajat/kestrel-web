@@ -1,0 +1,46 @@
+# Kestrel
+
+> Windows power. Finder flow. Kestrel speed. — and completely private. Kestrel is a swift, lightweight, native file manager for Windows 11 and newer and for Linux that is completely private, completely offline and runs entirely on your machine: your data never leaves your computer. It pairs the file-management power of Windows File Explorer with the navigation and browsing flow of macOS Finder.
+
+- Canonical site: https://kestrel.rajatmalik.dev/
+- Source: https://github.com/malikrajat/kestrel
+- Downloads: https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe (5.3 MB, SHA-256 `995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4`)
+- Releases: https://github.com/malikrajat/kestrel/releases
+- Issues: https://github.com/malikrajat/kestrel/issues
+- Contact: https://kestrel.rajatmalik.dev/contact/ or contact@rajatmalik.dev
+- Author: Rajat Malik — https://rajatmalik.dev/
+- Licence: MIT (free, no paid tier, no account, no telemetry, no cloud)
+- Platforms: Windows 11 and newer x64 (Arm64 best-effort); Linux (Wayland first, X11 supported; Ubuntu 24.04+ and Fedora current reference; AppImage, deb, rpm). Windows 10, macOS, iOS and Android are not supported.
+- Built with: Tauri 2, Rust backend, React + TypeScript UI; WebView2 on Windows, WebKitGTK on Linux. No Electron or bundled Chromium.
+
+## What it does
+
+- Seven virtualized views: Icons (with Stacks), Tiles, Content, List, Details, Columns (Miller columns) and Gallery (preview + filmstrip). Per-folder view, sort, grouping and column-width memory. Distinct Explorer-aligned fallback icons for folders, archives, documents, PDFs, spreadsheets, presentations, code, images, video, audio, executables, shortcuts, drives, network and generic files; native Windows Explorer icons take precedence.
+- Quick Look with Space: images with rotate/undo, PDF.js viewer, text/code/CSV/JSON/XML, Markdown, sanitized HTML/SVG, Office/ODF text cards, audio/video where codecs allow, archive listings, fonts and metadata cards. Arrow keys move through the folder, Alt+Shift+Space toggles full screen, and optional docked Preview/Details panes toggle with Alt+P / Alt+Shift+P.
+- Tabs that tear off into new windows, session restore, dual pane (Ctrl+Shift+D), linked navigation, command palette (Ctrl+Shift+P or Ctrl+K), batch rename (Ctrl+Shift+F2) and workspaces.
+- File operations: streaming copy/move with progress, speed, ETA, pause, resume and cancel; conflict choices Replace, Skip, Keep Both, Merge plus apply-to-all; Trash/Recycle Bin restore (Put Back) and auto-purge; undo/redo across file operations, tags and quick actions; crash-recovery operation journal; Job Center.
+- Archives: browse and extract ZIP, 7z, TAR, TAR.GZ including nested and encrypted archives with zip-slip, bomb and symlink guards; compress with optional AES-256; RAR reads through an installed 7-Zip (no RAR creation).
+- Search: opt-in local SQLite FTS5 index, live cancellable unindexed search, query tokens (kind, ext, name, tag, size, modified, created, folder, path, content, comment, hidden, system), Smart Folders, Recents, Gallery timeline. No folder is indexed until the user adds one; content extraction is off by default.
+- Nearby Transfer: opt-in LAN-only file and folder transfer between Windows and Linux devices, UDP discovery on 47823, direct mutually authenticated TLS with ephemeral certificates, six-digit pairing code, pause/resume/cancel. No cloud relay, no accounts. Interrupted transfers do not resume yet.
+- Platform integration: Windows shell context menus with delta-only "Show more options", Win+Shift+E global open/focus hotkey with background helper and taskbar Jump List, native properties/sharing, drives/capacity tools, SMB/UNC mapping, cloud sync-root detection, WSL discovery. Linux XDG .desktop launchers, portals, Open With, GVFS mounts/eject, freedesktop Trash.
+- Custom Actions with {path}/{paths}/{name}/{dir} placeholders and argument-array execution; Quick Actions v2 (PDF from images, image crop/resize/convert/markup, PDF page tools, WAV trim, optional ffmpeg media trim/convert); Power Tools (duplicate finder, checksums, disk usage treemap, split/join, folder compare preview, bulk tags, secure delete best-effort); developer Copy Path As variants (absolute, relative, parent, quoted, Unix, file URL, Markdown), Copy Folder Structure, Open in Terminal and detected editors/IDEs; Plugin API v1 with a local Settings manager.
+- Accessibility: 0 axe-core WCAG 2.0/2.1/2.2 A/AA violations across audited views/menus/Quick Look/settings/onboarding; keyboard-first focus handling; forced-colors tokens; reduced motion; light/dark/system themes; compact density; UI font scale; two keyboard presets (Windows and macOS-style) with rebinding.
+- Privacy (a core feature): completely private, completely offline, on your machine. Your data never leaves your machine — files, tags, comments, settings, logs and the search index are never uploaded. No telemetry, analytics, advertising, accounts, cloud service or crash-upload SDK. Browsing, previews, file operations, archives, search and settings work fully offline. Optional GitHub Release update checks for the configured repository (default malikrajat/kestrel) are the only online feature on by default and can be disabled. Data stays under %APPDATA%\Kestrel and %LOCALAPPDATA%\Kestrel (Windows) or XDG directories (Linux).
+- Measured reference performance (Windows 11, Intel Core i7-10850H, 32 GB RAM, SSD, December 2026 audit, release build): cold start to interactive p50 804 ms / p95 901 ms; scan of 100,000 NTFS entries 196 ms with first batch in 11.2 ms; indexed search over 100,000 entries 166 ms; 256 MiB copy at 2,811 MiB/s vs native 2,951 MiB/s (95.3%); 10,000 icons scroll 60.1 fps; idle CPU 0.0% over 10 s; MSI fallback 4.59 MiB measured; Windows installer on the site 5.3 MB.
+- Release-candidate caveats: the current installer is not yet Authenticode-signed and Microsoft Store identity is pending; in-app MTP browsing, RAR creation, two-way folder sync apply, real Fedora/GNOME/KDE interactive QA and translations are not included yet. These limits are stated on the site.
+
+## Site pages
+
+- [Home](https://kestrel.rajatmalik.dev/): privacy-first hero (completely private, completely offline, on your machine), product tour, interactive views showcase, search-query demo, performance numbers, download and FAQ.
+- [Home as Markdown](https://kestrel.rajatmalik.dev/llms-full.txt)
+- [Privacy](https://kestrel.rajatmalik.dev/privacy/): website and app privacy notice, including the contact form's use of Web3Forms and hCaptcha.
+- [Terms](https://kestrel.rajatmalik.dev/terms/): website terms, MIT licence note, download status.
+- [About this site](https://kestrel.rajatmalik.dev/about/): how the site and water effect are built.
+- [Contact](https://kestrel.rajatmalik.dev/contact/): send a message with the form, email contact@rajatmalik.dev directly, or use the issue tracker and private security policy.
+
+## Site principles
+
+- No analytics, no cookies, no ads. The home page and every document load only files from this domain; the contact page is the one exception, loading hCaptcha and posting to Web3Forms only when a visitor chooses to write.
+- No fabricated ratings, downloads, testimonials or user counts.
+- Screenshots are captures of the real Kestrel production UI with its demo file set; illustrations are labelled as illustrations.
+- Interactive water background: original WebGL fragment shader; click anywhere to create concentric ripple waves. A floating "Click the water" hint points it out until the first interaction. Disabled automatically under prefers-reduced-motion, toggleable by the visitor.

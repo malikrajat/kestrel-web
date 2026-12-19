@@ -1,0 +1,350 @@
+# Kestrel — the home page as Markdown
+
+> Windows power. Finder flow. Kestrel speed.
+> A swift, native file manager for Windows 11 and Linux. Free, MIT licensed, no telemetry.
+
+- Canonical URL: https://kestrel.rajatmalik.dev/
+- Source: https://github.com/malikrajat/kestrel
+- Generated from the rendered home page on 2026-12-19.
+- Curated index for language models: https://kestrel.rajatmalik.dev/llms.txt
+
+---
+
+Completely private · Completely offline
+Your data never leaves your machine. Not a byte. Not ever.
+Kestrel is a swift, native file manager for Windows 11 and Linux with File Explorer’s muscle and Finder’s flow — built completely private and offline-first. Your files, tags, search index and settings stay on your computer. No account. No telemetry. No cloud. Ever.
+Private by design — see exactly what stays on your machine →
+- 100% on your machine
+- Works fully offline
+- 0 telemetry · 0 accounts
+- Windows 11+ & Linux
+- Free & MIT licensed
+
+*SEVEN VIEWS*
+
+## Seven ways to look at the same folder.
+Every view is virtualized, keyboard-first and remembers how you like each folder — sort, grouping, icon size and column widths included. Switch in a keystroke; Kestrel keeps up.
+
+### Icons, with Stacks
+Folders and files as they should be — large, legible targets with native thumbnails and a zoom range from small to extra large. Distinct Explorer-aligned glyphs keep archives, documents, spreadsheets, media and apps readable at a glance, while native Windows Explorer icons still take precedence. Turn on Stacks to gather loose items into tidy Finder-style piles.
+- Four icon sizes, remembered per folder
+- Distinct file-type glyphs with native Explorer icons preferred
+- Stacks, grouping and type-ahead selection
+- 60 fps scroll on 10,000 items
+
+### A little more context
+Tiles is the middle ground: a thumbnail, name, kind, size and the details that matter — dimensions for images, duration for audio and video — without opening anything.
+- Image dimensions and media duration
+- Lazy metadata, read only when visible
+- Stacks supported here too
+
+### One calm column
+The densest way to scan by name. Each item gets an icon, title, type, size and date in a single vertical rhythm that stays readable in folders with hundreds of entries.
+- Fastest visual scan for name-first folders
+- Virtualized like every other view
+- Per-folder sort, grouping and memory
+
+### Compact, quick, out of the way
+One line per item, built for folders with hundreds of files. It is the view to reach for when you know what you are looking for and just want to get there.
+- Dense rows, full keyboard navigation
+- Type-ahead jumps to the first match
+- Works with marquee and range selection
+
+### The table that bends to you
+A sortable table with resizable, reorderable columns and Windows-style grouping. Show the columns you care about, drag them into order and resize once — Kestrel remembers it for that folder.
+- Resize, reorder and show/hide columns
+- Natural sort, grouping and direction control
+- 10,000 rows virtualized down to ~31 in the DOM
+
+### Finder’s Miller columns, native
+Drill through nested folders without losing your place. Arrow Left and Right move through the stack, sibling menus jump sideways and the preview shelf shows the selected file before you open it.
+- Arrow keys move in, out and back to your child
+- Sibling-folder menus on every column header
+- Preview shelf with actions and metadata
+
+### A big preview and a filmstrip
+Gallery puts the selected item on the big screen with a filmstrip below. Zoom in, rotate and undo, or press Space to slide through the whole set in Quick Look.
+- Zoom, fit-to-window, rotate and undo rotation
+- Type-ahead and arrow keys move through the strip
+- Metadata card below the preview
+
+*FINDER FLOW, NATIVE BONES*
+
+## The calm of Finder. The muscle of Explorer.
+Kestrel doesn’t glue two apps together. Every Finder habit — and every Explorer shortcut — is rebuilt inside one native Tauri window, so moving through folders feels like one motion.
+Quick Look · Space
+
+### Press Space. See it. Keep moving.
+Select anything and tap Space. Quick Look opens over whatever you are doing — no window to manage, no double-click, no app launch. Arrow keys move through the folder underneath, Alt+Shift+Space goes full screen, and Esc puts focus right back where it was.
+- Images with rotate, undo and full-screen slideshow
+- PDF.js viewer, page navigation and zoom
+- Markdown, sanitized HTML, SVG, code, CSV and JSON
+- Office and ODF text, audio, video, fonts and metadata cards
+- Optional docked Preview and Details panes (Alt+P / Alt+Shift+P)
+Warm text previews measured p50 4 ms · p95 5 ms in the reference audit. Codec support for audio and video follows the OS WebView; Office previews are best-effort text extraction.
+
+### Columns that keep up
+Miller columns with a preview shelf, keyboard drill-down, sibling-folder menus and resizable widths. Press ← and the parent column selects the child you came from.
+
+### Tabs with somewhere to go
+Tear a tab out into a new window or drag it between windows. Reopen a closed tab with Ctrl+Shift+T, and start your next session exactly where the last one ended.
+
+### Tags, Smart Folders, Stacks
+Colour tags with a dot and a real label, live saved searches that update as files change, and Finder-style stacks that turn a messy folder into a few tidy piles.
+
+### Spring-loaded folders
+Drag a file over a folder and it opens. Keep dragging to drill deeper, then drop where you actually meant to. Right-drag offers copy, move or alias.
+
+### Dual pane, one shortcut
+Ctrl+Shift+D splits the workspace into two independent panes. Link navigation when you want it in step, or copy with F5 and move with F6 across panes.
+
+### Put Back. Undo. Redo.
+Delete moves to the Recycle Bin or freedesktop Trash, and Put Back restores it. Undo reaches across copy, move, rename, tag and rotate actions; a journal recovers jobs if the machine restarts mid-copy.
+
+*FILE MANAGEMENT WITHOUT THE BABYSITTING*
+
+## Big jobs. Small fuss.
+Copying a few hundred gigabytes, untangling duplicates or fixing forty filenames shouldn’t mean watching a progress bar. Kestrel keeps the work moving and keeps you in charge.
+Job Center
+
+### Background jobs you can actually steer.
+Copies and moves stream through a real job engine with progress, speed and ETA. Pause for a meeting, resume where you stopped, cancel without litter, or let a small-file pool keep dozens of items moving. Large files, long paths and network drops are handled without freezing the window.
+- Conflicts ask once — Replace, Skip, Keep Both, Merge, apply to all
+- Failed items retry individually, with elevated retry where available
+- Job Center keeps every transfer, archive job and Nearby send in one place
+
+### Conflicts, settled once.
+When two files share a name, Kestrel shows both and lets you decide: Replace, Skip, Keep Both or Merge — with apply to all when you have forty more waiting. Replaced files roll back cleanly if a job is cancelled.
+
+### Undo has a long memory.
+Ctrl+Z covers real work — copies, moves, renames, trash, quick rotations and tag changes — with Ctrl+Y to redo. A local operation journal finds and cleans interrupted jobs after a crash.
+
+### Archives are just folders.
+Open ZIP, 7z, TAR and TAR.GZ — including nested archives and encrypted ZIP/7z — as browsable folders. Extract all, selected or here with zip-slip, bomb and symlink guards. Compress with optional AES-256. RAR reads through your installed 7-Zip.
+
+### Batch rename with a preview.
+Find and replace or regex with capture groups, templates like {name}, {ext}, {date} and {n}, live preview, duplicate detection and a two-phase rename. When it looks right, one Undo reverts the lot. Ctrl+Shift+F2.
+Command palette
+
+### Everything is two keystrokes away.
+Fuzzy-search commands, settings pages, recent folders, Smart Folders, tags, saved workspaces and places. Press Ctrl+Shift+P or Ctrl+K, type what you want, hit Enter.
+- Type a path or shell:Downloads to jump
+- Recent commands stay within reach
+
+### Power tools, one palette.
+- Duplicate finderSize buckets, then SHA-256.
+- ChecksumsGenerate or verify CRC32 and SHA-256 manifests.
+- Disk usage treemapSee what is actually eating the drive.
+- Split / joinNatural-order parts with checksum checks.
+- Folder compareRead-only preview with suggested directions.
+- Quick ActionsPDF from images, image crop/resize/convert/markup, PDF page tools, WAV trim.
+- Copy Path AsAbsolute, relative, parent, quoted, Unix, file URL, Markdown — or a bounded folder tree.
+- Bulk tag editorAdd or clear tags and comments across a selection at once.
+- Secure deleteBest-effort overwrite with an explicit SSD and copy-on-write caveat.
+Fine print, because it matters: folder compare is a preview, not a two-way sync. Secure delete is best-effort overwrite and cannot promise erasure on SSDs or copy-on-write file systems. RAR creation is not supported; RAR reading needs 7-Zip installed. Non-WAV media trim and convert need ffmpeg on your PATH.
+
+*MEASURED, NOT MARKETED*
+
+## Fast is a feeling. Here’s the receipt.
+These numbers come from Kestrel’s December 2026 performance audit on a Windows 11 reference machine — an Intel Core i7-10850H with 32 GB RAM, an SSD and 125% display scaling. The folder was not a demo: it held 100,000 real NTFS entries.
+Median of five launches from spawn to the Home hub. 95th percentile: 901 ms.
+Complete directory scan over NTFS. The first batch reached the UI in 11.2 ms.
+Text query returning 100 matches from the local index. Filter queries: 144–166 ms.
+2,811 MiB/s through Kestrel’s engine versus 2,951 MiB/s native. A 4 GiB+ copy passed too.
+- 60.1 fpsscrolling 10,000 icons
+- 0.0%idle CPU over 10 seconds
+- 5.3 MBWindows installer on this page
+- 263Vitest tests green across 45 files in the current release pass, plus the full Rust workspace suite
+
+**How these numbers were measured**
+Host: Windows 11 Pro build 26300 x64, Intel Core i7-10850H (6 cores / 12 threads), 32 GB RAM, SSD, 1280×800 window at 125% scaling (1024 CSS px). Startup was measured against the release executable over WebView2 CDP, so it includes automation overhead. Folder scanning and indexed search were release-build Rust benchmarks on real NTFS fixtures. Copy speed compares Kestrel’s 256 MiB copy (2,811.5 MiB/s) with native CopyFileEx (2,950.9 MiB/s).
+Scroll smoothness was measured on a real 10,000-item folder; the 100,000-row harness held 60.05 fps. Cold-start timing covers the app shell and Home hub, not a first-run onboarding. Performance depends on your hardware, antivirus, storage and folder contents — these are measurements from one honest reference run, not a guarantee. The full methodology lives in the repository at docs/qa/performance.md.
+
+*PRIVATE BY DESIGN*
+
+## Your files stay yours. Full stop.
+No telemetry. No analytics. No accounts. No ads. No cloud. Kestrel is a local desktop app, not a service — your data never leaves your machine, and the only network calls are the ones you can see and switch off.
+- 0 Telemetry No analytics, no tracking, no crash-upload SDK. Ever.
+- 0 Accounts No sign-up, no login, no subscription, no upsell.
+- 0 Cloud No uploads, no sync service, no relay in the middle.
+- 100% On your machine Files, tags, index and settings stay local — completely offline.
+
+### Ask for exactly what you mean.
+Kestrel’s search combines plain words with filters. Toggle the tokens below to see how they narrow a small demo folder. Every active token must match.
+- JPG photo-sunset.jpg3.8 MB · Tagged Travel · Modified this week image
+- PDF quarterly-report.pdf2.4 MB · Tagged Work · Modified this week report
+- PNG cover-art.png0.9 MB · Tagged Work · Modified last month image
+- PDF lease-agreement.pdf0.6 MB · Tagged Personal · Modified in March pdf
+- MD roadtrip-notes.md14 KB · Tagged Personal · Modified in January note
+- DOC sprint-plan.docx88 KB · Tagged Work · Modified in February plan
+No demo file matches every token. Remove one to widen the search.
+2 of 6 demo files · Real Kestrel searches only the locations you add, using an on-device SQLite FTS5 index that never leaves your computer. No folder is indexed until you say so, and content extraction is off by default.
+
+### Indexing is opt-in. Really.
+A fresh install has zero indexed folders. Add a folder in Settings → Search when you want fast FTS5 results; everywhere else searches live with progress and a Cancel button. Content search stays off until you enable it.
+
+### Local data, in plain sight.
+Tags, comments, settings, session restore, logs and the index stay under %APPDATA%\Kestrel and %LOCALAPPDATA%\Kestrel — or XDG directories on Linux — and are never uploaded. Export settings as JSON; delete the folders whenever you like.
+
+### One optional check-in.
+Update checks are the only network call enabled by default: they ask the public GitHub Releases API about the repository you configure (default malikrajat/kestrel). Turn them off or clear the repository in Settings → About & Updates. Downloaded installers are checked by size and SHA-256 when a digest is published.
+
+### This site counts nothing.
+No analytics, no cookies, no ad scripts, no third-party fonts — this page loads only its own files. The contact page is the one exception: its form uses Web3Forms and hCaptcha only when you choose to write. Your theme and water preference are kept in localStorage.
+Read the full privacy notice — every local file and every optional network call, in plain language.
+
+*NEARBY TRANSFER*
+
+## From this PC to that one. Without the cloud in the middle.
+Opt in, pick a device on your LAN, confirm the same six-digit code on both screens and send files or whole folders over mutually authenticated TLS. Windows to Linux, Linux to Windows, Linux to Linux — still no cloud, no account, and nothing leaves your local network.
+- Mutual TLSEphemeral certificates, verified by a fingerprint-derived pairing code.
+- LAN onlyDiscovery on UDP 47823, then a direct transfer. No relay, no account.
+- In your controlOff by default. Pause, resume or cancel from the Job Center.
+Allow Kestrel on private networks when your firewall asks. Interrupted transfers do not resume yet — partial files are cleaned up so a retry starts clean.
+
+*NATIVE WHERE IT COUNTS*
+
+## At home on Windows. A first-class citizen on Linux.
+Kestrel is not a web page in a trench coat. The backend is Rust, the shell hooks are native, and the interface is a React renderer inside Tauri 2 — no Electron, no bundled Chromium, no Node runtime.
+
+### Explorer’s muscle, without the clutter.
+- Win+Shift+E opens or focuses Kestrel from anywhere. A lightweight helper keeps the shortcut alive after you close the window and starts with Windows.
+- Taskbar Jump List for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.
+- Shell context menus with Kestrel’s actions, plus a delta-only “Show more options” for classic verbs — never duplicated entries.
+- Drives, SMB, cloud roots and WSL: capacity bars, format/check/optimize, ISO/VHD mount, mapped network drives, detected OneDrive/Dropbox/Drive/Nextcloud sync roots and Linux distro shortcuts.
+- Native properties, sharing and history bridges, plus Open With and default-file-manager hooks.
+
+### The same care, on a freedesktop.
+- Wayland first, X11 supported — built on WebKitGTK with a Rust backend that keeps file I/O off the UI thread.
+- Packages: AppImage, .deb and .rpm from the release workflow. Ubuntu 24.04+ and Fedora current are the reference desktops; Debian, Arch and openSUSE are community-tested (AppImage recommended).
+- Desktop integration: XDG .desktop launchers, portals, Open With, GVFS mounts and eject, freedesktop Trash with Put Back, and terminal launch.
+- Network and devices: smb://, sftp://, nfs:// and WebDAV paths through GVFS, plus Linux distro management via WSL from the Windows build.
+- Native menus and trash configured by the same settings as Windows — switch presets at any time.
+
+### Keyboard, your dialect.
+Pick a Windows or macOS-style preset on first run, then rebind anything in the keymap editor.
+- **Quick Look**
+  Space
+- **Go to folder**
+  Ctrl+L
+- **Rename**
+  F2
+- **Get Info**
+  Alt+Enter
+- **Move to Trash**
+  Delete
+- **Help cheat sheet**
+  F1
+
+### Extensible by design.
+Custom Actions run your tools with {path}, {paths}, {name} and {dir} placeholders — passed as argument arrays, never shell-interpolated unless you explicitly opt in. Built-ins include Open in Terminal, Open in VS Code and Calculate SHA-256.
+Quick Actions v2 turns selected images into a PDF, converts PNG/JPEG/WebP, crops, resizes, marks up, extracts or watermarks PDF pages and trims WAV audio — each with Save a Copy or undoable Replace.
+A local Plugin API v1 adds out-of-process actions and providers from plugin.json manifests, managed in Settings → Plugins. No marketplace, permissions are advisory and there is no OS sandbox; automatic context-menu insertion is not wired yet.
+
+### Accessible from the first frame.
+- 0 axe-core WCAG 2.0 / 2.1 / 2.2 A & AA violations across audited views, menus, Quick Look, settings and onboarding
+- Keyboard focus traps, restoration, skip links and ARIA grids
+- Forced-colors tokens, reduced motion and 200% layout checks
+- Light, dark, system, accent colours, compact density and UI font scale
+Manual screen-reader and physical multi-monitor passes remain on the QA matrix.
+
+### Recoverable by default.
+- Automatic settings backup and recovery banner if settings.json is damaged
+- Export diagnostics zip with logs, versions and settings — never file contents, with optional path redaction
+- Corrupt search index preserved as index.corrupt-*.db and rebuilt automatically
+- Update downloads verified by size, file signature and SHA-256 digest when published; Store builds update through Microsoft Store
+
+*THE HONEST COMPARISON*
+
+## Two familiar worlds. One window.
+Kestrel borrows the best habits from the two file managers people already know. Here is what that looks like side by side — no “better than”, just what each one includes.
+| The moment | Windows File Explorer | macOS Finder | Kestrel |
+| --- | --- | --- | --- |
+| Where it runs | Windows 11 | Mac only | Windows 11+ and Linux |
+| Quick Look with Space | Preview pane, no Space overlay | Yes | Yes — plus full screen and rotate |
+| Columns view | No | Yes | Yes, with a preview shelf |
+| Views in one app | Icons, Tiles, Content, List, Details | Icons, List, Columns, Gallery | All seven, remembered per folder |
+| Dual pane | No built-in split view | No built-in split view | Yes · Ctrl+Shift+D |
+| Command palette | No | No | Yes · Ctrl+Shift+P |
+| Local send without a cloud account | Shared folders / device-dependent nearby sharing | AirDrop — Apple devices only | Nearby Transfer over LAN · Windows ↔ Linux · mutual TLS + pairing code |
+| Works fully offline | Core browsing offline; cloud features use Microsoft services | Core browsing offline; iCloud features use Apple services | Yes — file operations, previews, archives, search and settings all work offline; update checks can be switched off |
+| Search indexing | Windows Search index | Spotlight | Strictly opt-in folders; content extraction off by default |
+| Telemetry in the app | OS-level services | OS-level services | None |
+| Price & licence | Included with Windows | Included with macOS | Free · MIT licensed |
+Based on the built-in features of Windows 11 File Explorer and macOS Finder at the time of writing (December 2026). Both operating systems ship other tools and third-party file managers exist; this table compares the two defaults Kestrel borrows from, not every alternative. “Linux” here means Kestrel for Linux, not a claim that Explorer runs there.
+
+*BUILT AND MAINTAINED BY ONE PERSON*
+
+## The maker behind Kestrel.
+Kestrel is designed, built and tested by Rajat Malik — Senior Lead Software Engineer at Siemens and a frontend architect with more than 15 years of building large web interfaces. He writes The Angular Insider and maintains open-source libraries and developer tools on npm and GitHub.
+Kestrel started with a practical question: why should choosing between a keyboard-friendly power tool and a calm, fluid browser be a trade-off at all? The answer is a native app that treats speed, privacy and good manners as features — not as a pricing tier.
+- rajatmalik.dev
+- GitHub
+- LinkedIn
+- About this site
+
+*GET STARTED*
+
+## Get Kestrel. Keep your files.
+No account to create, no trial clock, no card — and your files never leave your machine. Download the Windows installer here, build Linux packages from the same source, or read every line first.
+
+### Download Kestrel for Windows
+One standalone installer. No bundleware, no browser engine to install, nothing to sign up for and no telemetry. Windows 11 Arm64 is best-effort.
+Straight talk: the current installer is a local release-candidate build and is not yet Authenticode-signed, and the Microsoft Store identity is still pending. SmartScreen may ask you to confirm. The checksum above matches the exact file this page serves; run Get-FileHash .\Kestrel_x64-setup.exe in PowerShell to compare.
+- Free and MIT licensed — no feature gates
+- Completely private — 0 telemetry, 0 accounts, 0 cloud; your data never leaves your machine
+- Works fully offline; update checks can be turned off
+- Built with Tauri 2 and Rust — no Electron runtime
+
+### Linux packages
+The release workflow builds AppImage, Debian and RPM packages from the same source. Wayland comes first and X11 is supported; Ubuntu 24.04+ and Fedora current are the reference desktops. Flatpak and Snap manifests are templates, not published builds yet.
+
+### Read it. Build it. Own it.
+Every crate and component is in the open under the MIT licence. Clone it, audit it, break it and send a fix.
+```
+git clone https://github.com/malikrajat/kestrel.git
+cd kestrel && pnpm install && pnpm tauri:build
+```
+- Free forever · MIT
+- Completely private · works offline · on your machine
+- No account, no ads, no upsell
+- Windows 11+ · Ubuntu 24.04+ · Fedora current
+- macOS, Windows 10 and mobile are not supported
+
+*QUESTIONS*
+
+## The things people ask before they switch.
+
+**Is Kestrel free?**
+Yes. Kestrel is MIT-licensed open source, with no paid tier, subscription, trial, account or upsell. Download the installer here or build it from the source on GitHub.
+
+**Is Kestrel a fork of Windows File Explorer or macOS Finder?**
+No. Kestrel is built from scratch with Tauri 2, a Rust backend and a React and TypeScript interface. Finder ideas such as Columns, Quick Look, tags, Stacks, aliases and Smart Folders are re-implemented natively for Windows and Linux. There are no Apple frameworks and no macOS target.
+
+**Which platforms does Kestrel support?**
+Windows 11 and newer x64 is the primary platform, with Windows 11 Arm64 as best-effort. Linux is supported with Wayland first and X11 supported, targeting Ubuntu 24.04+ and Fedora current with AppImage, deb and rpm packages. Windows 10, macOS, iOS and Android are not supported.
+
+**Does Kestrel send telemetry or upload my files?**
+No. Kestrel contains no analytics, advertising or crash-upload SDK, and no accounts. Tags, settings, logs and index data stay on your computer. Network requests happen only for optional GitHub release update checks for the repository you configure, links you click, and Nearby Transfer when you opt in on your local network.
+
+**Does my data ever leave my machine?**
+No. Your files, tags, comments, settings, logs and search index stay on your computer. Kestrel is completely private and completely offline: there is no cloud service, no account and no telemetry. The only network requests are the optional GitHub release update check you can switch off, links you choose to open, and Nearby Transfer when you enable it on your own local network.
+
+**Is my Home folder indexed automatically?**
+No. Indexing is strictly opt-in. A fresh install has no indexed locations until you add one in Settings, and content extraction is off by default. Unindexed folders can still be searched live with progress and Cancel.
+
+**How does Nearby Transfer work?**
+Nearby Transfer is off by default. When enabled, devices on the same LAN discover each other over UDP 47823 and connect directly over TLS using ephemeral certificates. A six-digit pairing code shown on the receiving device must be entered on the sender. There is no cloud relay and no account. On Windows, allow Kestrel on private networks when the firewall asks. Interrupted transfers do not resume yet; partial files are cleaned up and you can retry.
+
+**Why does Windows warn about the installer?**
+The current installer is a local release-candidate build and is not yet code-signed with an Authenticode certificate, and the Microsoft Store identity is still pending. Windows SmartScreen may ask you to confirm. The SHA-256 digest published on this page matches the exact file served here, so you can verify your download before running it.
+
+**Does Kestrel work offline?**
+Yes. Browsing, previews, file operations, archives, search and settings work entirely offline. Update checks are the only online feature enabled by default, and they can be turned off or cleared in Settings.
+
+**What is not included yet?**
+In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback. RAR archives can be read only when 7-Zip is installed, and RAR creation is not supported. Folder compare is a read-only preview, not a two-way sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems. Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet. The interface ships in English.
+
+**How do I back up or move my settings, tags and Smart Folders?**
+Settings → Advanced exports and imports settings as JSON; Actions and Smart Folders have their own JSON export and import. User data lives under %APPDATA%\Kestrel and %LOCALAPPDATA%\Kestrel on Windows, or the XDG config, data, cache and state directories on Linux. Diagnostics export creates a local zip with logs, versions and settings, never file contents.
+Something not answered here? Open an issue on GitHub, report a vulnerability privately through the security policy, or find other ways to reach the maker on the contact page.
