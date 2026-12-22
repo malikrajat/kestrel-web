@@ -1,7 +1,7 @@
 {
   "name": "Kestrel",
   "tagline": "Completely private. Completely offline. On your machine.",
-  "description": "A swift, native, completely private file manager for Windows 11 and Linux. Your data never leaves your machine: no account, no telemetry, no cloud, and browsing, previews, archives, search and file operations all work offline.",
+  "description": "A swift, native, completely private file manager for Windows 11 and Linux. Your data never leaves your machine: no account, no credit card, no tracking, no telemetry, no remote logging and no cloud, and browsing, previews, archives, search, volume inspection and file operations all work offline.",
   "url": "https://kestrel.rajatmalik.dev/",
   "source": "https://github.com/malikrajat/kestrel",
   "issues": "https://github.com/malikrajat/kestrel/issues",
@@ -12,7 +12,7 @@
   "price": {
     "amount": 0,
     "currency": "USD",
-    "note": "Free and open source. No paid tier, subscription, trial, account or upsell. No ads."
+    "note": "Free and open source. No credit card, payment details, account, sign-up, trial, subscription, paid tier or upsell. No ads."
   },
   "platforms": {
     "supported": [
@@ -48,15 +48,37 @@
     "telemetry": false,
     "analytics": false,
     "accounts": false,
+    "tracking": false,
+    "remoteLogging": false,
+    "creditCard": false,
+    "paymentData": false,
     "cloudDependency": false,
     "advertising": false,
     "crashUpload": false,
     "worksOffline": true,
+    "localLogsOnly": true,
     "indexing": "Strictly opt-in per folder; content extraction off by default; local SQLite FTS5 index.",
     "nearbyTransfer": "Off by default; LAN-only UDP discovery on 47823 and direct mutually authenticated TLS with ephemeral certificates and a six-digit pairing code; no cloud relay.",
-    "updateChecks": "Optional GitHub Releases update checks for the configured repository are the only online feature on by default; they can be turned off or the repository cleared.",
+    "updateChecks": "Optional GitHub Releases update checks for the configured repository are the only online feature on by default; they send no identifiers, file names or usage data and can be turned off or the repository cleared.",
+    "volumeDiscovery": "Read-only partition and filesystem discovery plus disk-image inspection. No writes to drives, no kernel driver, no FUSE, no mounting. Optional elevated scan uses the normal UAC/pkexec prompt; its temporary result file is read and deleted, and nothing is uploaded.",
     "localData": ["%APPDATA%\\Kestrel", "%LOCALAPPDATA%\\Kestrel (Windows)", "XDG config, data, cache and state directories (Linux)"],
     "privacyNotice": "https://kestrel.rajatmalik.dev/privacy/"
+  },
+  "performance": {
+    "referenceHost": "Windows 11 Pro build 26300 x64, Intel Core i7-10850H (6 cores / 12 threads), 32 GB RAM, SSD, 125% display scaling",
+    "measuredOn": "2026-12-17",
+    "coldStartMs": { "p50": 804, "p95": 901 },
+    "scan100kEntriesMs": { "firstBatch": 11.2, "full": 196 },
+    "indexedSearch100kMs": { "text": 166.2, "tagFilter": 158.4, "range": "144-166" },
+    "copy256MiB": { "kestrelMiBs": 2811.5, "nativeMiBs": 2950.9, "percentOfNative": 95.3 },
+    "iconsScroll10kFps": 60.1,
+    "quickLookWarmTextMs": { "p50": 4, "p95": 5 },
+    "idleCpuPercent": 0.0,
+    "installer": { "standaloneBytes": 5602797, "standaloneLabel": "5.3 MB", "msiFallbackMiB": 4.59, "msixMiB": 3.74 },
+    "idleMemory": { "appProcessWsMb": 41.4, "appProcessPrivateMb": 12.9, "webviewTreeWsMb": 465.8, "webviewTreePrivateMb": 193.0, "processes": 7 },
+    "cacheCaps": { "previewMiB": 32, "previewEntries": 96, "thumbnails": 600, "icons": 2000 },
+    "comparisonNote": "Architectural, not benchmarks of other file managers: no Electron, no bundled Chromium, no Node runtime. WebView2 is the shared Windows runtime; total tree memory is disclosed in full.",
+    "methodology": "https://github.com/malikrajat/kestrel/blob/main/docs/qa/performance.md"
   },
   "features": [
     "Seven virtualized views: Icons with Stacks, Tiles, Content, List, Details, Columns and Gallery",
@@ -68,8 +90,13 @@
     "Undo and redo across file operations, plus a crash-recovery operation journal",
     "Archive browsing, extraction and compression for ZIP, 7z, TAR and TAR.GZ with optional AES-256",
     "Batch rename with regex, tokens, live preview, conflict checks and undo",
+    "Built-in New menu templates without an office suite: Bitmap, Word, PowerPoint, Excel and ZIP alongside Folder, Shortcut and Text Document",
+    "Sort menu, View sort/group submenus and per-column header menus for sorting, grouping, selection, fitting, resetting widths and hiding columns",
+    "Columns Item Info metadata column with item counts in column headers and the status bar",
+    "Expanded keyboard shortcuts for tabs, panes, selection, sorting, navigation and Settings",
     "Opt-in local SQLite FTS5 search with query tokens, live unindexed search and Smart Folders",
     "Encrypted LAN-only Nearby Transfer between Windows and Linux",
+    "This PC Volumes on this PC: read-only discovery of physical disks and partitions including OS-unmounted volumes, filesystem badges, optional elevated read-only scan and disk-image inspection (in-app browsing and writes are not included yet)",
     "Windows shell context menus, Win+Shift+E global hotkey, Taskbar Jump List and WSL discovery",
     "Linux Wayland and X11 support, XDG launchers, portals and GVFS mounts",
     "Quick Actions and power tools: PDFs from images, image conversion, duplicate finder, checksums, disk usage treemap, split/join and folder compare preview",
@@ -78,6 +105,8 @@
     "Light, dark and system themes, compact density, reduced motion, high contrast, keyboard presets and rebinding"
   ],
   "limits": [
+    "Volume Hub currently discovers disks and partitions and inspects disk images read-only; browsing files inside an unmounted volume, copying files out and writing to drives are not available yet.",
+    "Optional elevated raw volume scanning requires Administrator/root; without it Kestrel falls back to OS mount metadata. No kernel driver or FUSE layer is installed.",
     "In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback.",
     "RAR archives can be read only when 7-Zip is installed; RAR creation is not supported.",
     "Folder compare is a read-only preview, not a two-way sync.",
@@ -111,5 +140,5 @@
     "security": "https://kestrel.rajatmalik.dev/.well-known/security.txt",
     "contact": "mailto:contact@rajatmalik.dev"
   },
-  "lastUpdated": "2026-12-19"
+  "lastUpdated": "2026-12-22"
 }

@@ -5,16 +5,16 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-19.
+- Generated from the rendered page on 2026-12-22.
 
 ---
 
 Guides
-Four practical guides for people who want their file manager to stay out of the way — and out of the cloud. Each guide explains the problem, gives steps you can actually follow, and is honest about where Kestrel fits and where it does not.
+Four practical guides for people who want their file manager to stay out of the way — and out of the cloud. Each guide explains the problem, gives steps you can actually follow, and is honest about where Kestrel fits and where it does not. No account, credit card, tracking or remote logging is needed to read any of them.
 Privacy checklist
 
 ## How to choose a private, offline file manager for Windows 11
-Ten questions that separate a genuinely local file manager from one with a privacy page: offline operation, telemetry, local indexing, source code and checksum verification.
+Seven questions that separate a genuinely local file manager from one with a privacy page: offline operation, telemetry, local indexing, source code and checksum verification.
 Browsing & views
 
 ## Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks

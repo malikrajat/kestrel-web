@@ -1,23 +1,24 @@
 # Privacy, in plain language.
 
-> Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. Your data never leaves your computer — no telemetry, no accounts, no analytics, local-only app data, and the few optional network and contact-form services explained.
+> Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. No account, no credit card, no tracking, no telemetry, no remote logging — local-only app data, and the few optional network and contact-form services explained.
 
 - Canonical URL: https://kestrel.rajatmalik.dev/privacy/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-19.
+- Generated from the rendered page on 2026-12-22.
 
 ---
 
 Privacy
-There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, logs and index on your own computer.
+There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** There is no account, no credit card, no sign-up, no tracking and no remote logging. The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, local diagnostic logs and index on your own computer.
 
 ## The short version
-- **No telemetry, analytics, advertising, accounts or tracking** in Kestrel.
+- **No telemetry, analytics, advertising, tracking, remote logging, accounts or credit card** in Kestrel. There is no sign-up, login, payment detail, subscription or paid tier.
 - **Completely private, completely offline: your data never leaves your machine.** Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.
 - **No cookies, no analytics. Third parties only on the contact page.** Fonts, styles, scripts, screenshots and the installer are served from this domain. The contact form loads hCaptcha and submits through Web3Forms only when you open and use it.
-- **Local logs only.** Diagnostics stay on your PC unless you choose to export and share them.
-- **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them.
+- **Local logs only, never uploaded.** Kestrel writes rotating diagnostic logs on your PC so problems can be diagnosed; nothing is sent automatically and diagnostics stay on your PC unless you choose to export and share them.
+- **Your data is your data.** It stays under your user profile under your control; you can export settings or delete the local folders at any time.
+- **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery asks for elevation only when you press the scan button.
 - **One online feature is on by default:** optional update checks against the public GitHub Releases API for the repository you configure. You can turn it off or clear the repository.
 
 ## This website
@@ -43,7 +44,8 @@ The form asks you not to send passwords, licence keys or private files. hCaptcha
 Like any website, the hosting provider that serves these static files may process standard request information — such as your IP address, user agent, requested URL, timestamp and referring page — to deliver the site and protect it from abuse. That information is handled under the hosting provider's own policy; the site owner does not use it to identify you and does not combine it with any other data. Downloading the Windows installer is a direct file download from this domain; the SHA-256 checksum printed on the home page lets you verify that the file you received is the file that was published.
 
 ## The Kestrel app
-Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account or a connection, and it contains no third-party analytics, advertising, session-recording or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
+Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account, credit card or a connection, and it contains no third-party analytics, advertising, tracking, session-recording, remote-logging or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
+**Volume discovery is read-only.** The Volume Hub lists partitions and fingerprints filesystems by reading partition tables and filesystem metadata; it never writes to a drive and installs no kernel driver or FUSE layer. Raw discovery of a physical disk can request Administrator or root through the normal operating-system prompt (Windows UAC or Linux `pkexec`). The elevated helper writes its scan result to a private temporary file with restricted permissions, the app reads and deletes it, and nothing is uploaded. Without elevation, Kestrel falls back to the mount metadata the operating system already provides.
 
 ## What Kestrel stores locally
 Everything below stays in your local user profile. Kestrel does not upload any of it.
@@ -68,11 +70,12 @@ Kestrel makes network requests only in the following cases:
 
 ## Diagnostics and indexing
 **Search indexing is opt-in.** A fresh install has no indexed locations. You choose folders in **Settings → Search**, and content extraction is off by default. Extracted text, when enabled, is stored only in the local index database. If `index.db` is corrupted it is preserved as `index.corrupt-*.db` and rebuilt automatically. Network, UNC and disabled folders are searched live and never indexed.
-**Logs stay local.** When an error occurs, Kestrel writes a local entry to its rotating logs and/or `ui-errors.log`. Entries include the app version, operating system, error message or stack and developer contact details; they never include file contents. Nothing is uploaded automatically. **Export diagnostics** creates a local zip that you may choose to share with the developer. If you enable **Redact paths**, configured path-like fields and log file paths are replaced in the export.
+**Logs stay local and are never uploaded.** When an error occurs, Kestrel writes a local entry to its rotating logs and/or `ui-errors.log`. Entries include the app version, operating system, error message or stack and developer contact details; they never include file contents. Nothing is sent automatically; there is no remote logging service. **Export diagnostics** creates a local zip that you may choose to share with the developer. If you enable **Redact paths**, configured path-like fields and log file paths are replaced in the export.
 
 ## Permissions
 - **Internet (`internetClient`):** used only for optional GitHub update checks and links you open.
 - **Full trust (`runFullTrust`) on Windows/MSIX:** Kestrel is a desktop file manager and needs normal access to the files and folders you browse, copy, move, tag or move to the Recycle Bin, and to local storage for its metadata database.
+- **Administrator / root elevation (optional, on demand, read-only):** only when you press the Volume Hub scan button, the system UAC or `pkexec` prompt opens a one-shot helper that reads raw partition metadata to list devices. It writes nothing to any drive, leaves no background service and exits before the result is displayed.
 - Kestrel does not request camera, microphone, location, contacts, calendar, phone-call or background-task permissions.
 
 ## Your choices and deleting data

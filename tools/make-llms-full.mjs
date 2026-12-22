@@ -13,7 +13,7 @@ import { ensurePreview } from './server.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const SITE_DATE = '2026-12-19';
+const SITE_DATE = '2026-12-22';
 const SITE = 'https://kestrel.rajatmalik.dev';
 
 const PAGES = [
@@ -224,7 +224,7 @@ try {
   const header = `# Kestrel — the site as Markdown
 
 > Windows power. Finder flow. Kestrel speed.
-> A swift, native file manager for Windows 11 and Linux. Free, MIT licensed, no telemetry.
+> A swift, native file manager for Windows 11 and Linux. Free, MIT licensed, no account, no credit card, no tracking, no telemetry, no remote logging, no cloud.
 
 - Canonical URL: https://kestrel.rajatmalik.dev/
 - Source: https://github.com/malikrajat/kestrel

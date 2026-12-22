@@ -4,13 +4,16 @@ The product site for **Kestrel**, a swift, native file manager for Windows 11 an
 
 - **Site:** https://kestrel.rajatmalik.dev/
 - **Source:** https://github.com/malikrajat/kestrel
-- **App repository (read-only from here):** `D:\project\explorer-2`
+- **App repository (read-only from here):** `D:\project\kestrel`
 
 This repository contains the website only. It reads the application, captures its production UI and
 describes it; it never modifies the app. All product facts, performance figures and limits come from
-the Kestrel application's docs, source and audits (December 2026). The site deliberately carries no
-product version number; the download URL is a stable, unversioned filename so a new build does not
-leave version strings scattered across the copy, metadata and social card.
+the Kestrel application's docs, source and audits (December 2026), refreshed on 22 December 2026
+against the current app pass (New-menu templates without Office, sort/column-header menus, Item Info
+and live counts, expanded shortcuts, and the read-only Volume Hub with disk-image inspection). The
+site deliberately carries no product version number; the download URL is a stable, unversioned
+filename so a new build does not leave version strings scattered across the copy, metadata and social
+card.
 
 ---
 
@@ -21,7 +24,7 @@ npm install
 npm run dev        # local dev server at http://127.0.0.1:5173
 npm run build      # typecheck + production build -> dist/
 npm run preview    # serve dist/ at http://127.0.0.1:4174
-npm run audit      # 380 assertions against the built site in Chromium (needs build first)
+npm run audit      # 387 assertions against the built site in Chromium (needs build first)
 npm run llms       # regenerate public/llms-full.txt and every per-page index.md mirror (needs build + preview)
 npm run icons      # regenerate PWA/touch icons from public/favicon.svg (Chromium)
 npm run shots      # regenerate 720px WebP variants of the nine home screenshots (Chromium)
@@ -42,18 +45,18 @@ to override it in `.env.local` or CI. Without a key the contact form falls back 
 
 | Section | `id` | What it does |
 | --- | --- | --- |
-| Hero | `top` | Privacy-first positioning — "Completely private. Completely offline. On your machine." — with highlighted keywords, the on-machine promise, two CTAs, a real capture framed in a dashed "your machine" boundary with privacy chips, live water background with click ripples and a floating "Click the water" hint |
-| Seven views | `views` | Interactive tabs with real current captures (Icons, Tiles, List, Details, Columns, Gallery) and a Content row schematic |
+| Hero | `top` | Privacy-first positioning — "Completely private. Completely offline. On your machine." — with highlighted keywords, no account/credit card/tracking/remote logging, the on-machine promise, two CTAs, a real capture framed in a dashed "your machine" boundary with privacy chips, live water background with click ripples and a floating "Click the water" hint |
+| Seven views | `views` | Interactive tabs with real current captures (Icons, Tiles, List, Details, Columns, Gallery) and a Content row schematic; Details column header menus and Columns Item Info/counts called out |
 | Finder flow | `flow` | Quick Look with docked Preview/Details panes, columns, tabs, tags/Smart Folders/Stacks, spring-loading, dual pane, undo |
-| Power | `power` | An interactive Job Center illustration, conflicts, undo stack, archives, batch rename, command palette, power tools (including Copy Path As and Copy Folder Structure) |
-| Speed | `speed` | Animated counters from the December 2026 reference audit plus a transparent methodology panel |
-| Privacy & search | `privacy` | Four privacy pillars (0 telemetry, 0 accounts, 0 cloud, 100% on your machine), a working query-token demo over six sample files, four privacy cards and a link to the full privacy notice |
+| Power | `power` | An interactive Job Center illustration, conflicts, undo stack, archives, batch rename, command palette, power tools (including Copy Path As and Copy Folder Structure), plus a "Fresh in Kestrel" grid: New-menu templates without Office, sort/column-header menus, Item Info/counts, and read-only Volume Hub discovery + disk-image inspection |
+| Speed | `speed` | Animated counters from the December 2026 reference audit, a measured footprint panel (installer size, app-process memory, full seven-process WebView2 total, cache caps, idle CPU), and a transparent methodology panel |
+| Privacy & search | `privacy` | Four privacy pillars (0 telemetry/no tracking/no remote logging, 0 accounts/no credit card, 0 cloud, 100% on your machine), a working query-token demo over six sample files, four privacy cards and a link to the full privacy notice |
 | Nearby Transfer | `nearby` | Labelled illustration of LAN pairing + TLS transfer, with honest limits |
-| Platform | `platform` | Windows and Linux integration, an interactive keyboard-preset preview, extensibility, accessibility, recovery |
-| Compare | `compare` | File Explorer vs Finder vs Kestrel table, with a sticky first column on narrow screens |
+| Platform | `platform` | Windows and Linux integration, expanded keyboard shortcuts with preset preview, read-only Volumes on this PC note, extensibility, accessibility, recovery |
+| Compare | `compare` | File Explorer vs Finder vs Kestrel table (13 moment rows, including unmounted drives, measured footprint and price/no card), with a sticky first column on narrow screens |
 | About | `about` | The maker, Rajat Malik |
-| Download | `download` | Direct Windows installer, SHA-256 copy button, Linux/source routes and straight-talk caveats |
-| FAQ | `faq` | Ten native `<details>` questions matching the FAQPage structured data |
+| Download | `download` | Direct Windows installer, SHA-256 copy button, Linux/source routes, no-card/no-account/no-tracking copy and straight-talk caveats |
+| FAQ | `faq` | Thirteen native `<details>` questions matching the FAQPage structured data |
 
 Static documents live in `public/` as self-contained HTML sharing `public/legal/legal.css` and
 `public/legal/legal.js`:
@@ -70,7 +73,9 @@ Static documents live in `public/` as self-contained HTML sharing `public/legal/
     Nearby Transfer, with step-by-step LAN pairing and troubleshooting.
   - `/guides/copy-folder-structure-to-markdown/` — copying path variants and a bounded folder
     tree for docs, issue reports and AI prompts.
-- `/privacy/` — combined website + app privacy notice, including the contact form's two services
+- `/privacy/` — combined website + app privacy notice, including local-only diagnostic logs,
+  read-only elevated volume scanning and the contact form's two services; explicitly no account,
+  no credit card, no tracking and no remote logging
 - `/terms/` — MIT licence note, download status, site terms and press-asset permission
 - `/about/` — colophon: how the site, the water effect and the contact form are built
 - `/404.html` — branded not-found page with `noindex`
@@ -140,12 +145,14 @@ and typechecked:
   hero is preloaded with its responsive candidates and the two critical fonts are preloaded.
   The manifest carries purpose-built 192/512/maskable icons and wide screenshots.
 - **Machine-readable facts for agents.** `/kestrel.json` carries the download URL, byte size,
-  SHA-256, platforms, feature list, limits, privacy flags and links. `/llms.txt` adds a
-  "For AI agents and scripts" section with the verify command and install caveat.
-  `/llms-full.txt` now contains the home page, privacy, terms, about, press kit, guides hub, all
-  four guides and contact. Each of those pages also has a Markdown mirror at `<path>/index.md`,
-  advertised with `<link rel="alternate" type="text/markdown">` and generated from the rendered
-  HTML so the two cannot drift.
+  SHA-256, platforms, feature list, limits, privacy flags (now including `tracking`,
+  `remoteLogging`, `creditCard`, `paymentData` and `localLogsOnly`), measured `performance` and
+  footprint figures with methodology link, and links. `/llms.txt` adds a "For AI agents and scripts"
+  section with the verify command and install caveat. `/llms-full.txt` now contains the home page,
+  privacy, terms, about, press kit, guides hub, all four guides and contact. Each of those pages also
+  has a Markdown mirror at `<path>/index.md`, advertised with
+  `<link rel="alternate" type="text/markdown">` and generated from the rendered HTML so the two
+  cannot drift.
 - **Structured data everywhere.** The home graph connects `WebSite`, `WebPage`, `Person`,
   `SoftwareApplication`, `SoftwareSourceCode`, `HowTo` (download → verify checksum → install) and
   `FAQPage`. Press, privacy, terms, about, contact, the guides hub and each article carry their
@@ -231,8 +238,13 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
   hero's dashed "your machine" boundary, privacy chips and "Local only" bar label are CSS/SVG
   decoration around the real capture — a visual metaphor, labelled as such in the About page.
 - **No fabricated proof.** No user counts, download numbers, star counts, testimonials, ratings or
-  `aggregateRating`. Performance numbers are reference measurements with a methodology note; limits
-  (unsigned build, pending Store identity, English-only UI, deferred features) are stated in place.
+  `aggregateRating`. Performance and footprint numbers are reference measurements with a methodology
+  note; the full seven-process WebView2 memory total is disclosed alongside Kestrel's own-process
+  footprint, and comparisons are described as architectural (no Electron/Chromium/Node bundle) rather
+  than third-party benchmarks. Limits (unsigned build, pending Store identity, English-only UI,
+  read-only Volume Hub discovery without in-app browsing/writes yet, deferred features) are stated in
+  place. Copy states no account, no credit card, no tracking and no remote logging, while local
+  diagnostic logs are described honestly as local-only and never uploaded.
 - **No product version in the copy.** The installer is served as
   `public/downloads/Kestrel_x64-setup.exe` (5,602,797 bytes) with its `.sha256` sidecar. The hash is
   repeated in the page, structured data, `llms.txt` and checked by the audit. Structured data carries
@@ -246,9 +258,9 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
 | --- | --- |
 | `public/robots.txt` | Allows everything and names search + AI crawlers explicitly |
 | `public/sitemap.xml` | All 11 indexable pages (home, press, guides hub + 4 guides, about, privacy, terms, contact) with `lastmod` and image entries with captions |
-| `public/llms.txt` | Curated summary for language models, including a "For AI agents and scripts" section |
+| `public/llms.txt` | Curated summary for language models, including a "For AI agents and scripts" section, new features and no-card/no-account/no-tracking framing |
 | `public/llms-full.txt` | Generated from every rendered page by `npm run llms` (home, docs, press, guides, contact) |
-| `public/kestrel.json` | Machine-readable fact sheet: download URL, size, SHA-256, platforms, features, limits, privacy, links |
+| `public/kestrel.json` | Machine-readable fact sheet: download URL, size, SHA-256, platforms, features, limits, privacy flags, measured performance/footprint data, methodology and links |
 | `public/*/index.md`, `public/guides/*/index.md` | Generated Markdown mirrors of privacy, terms, about, press, guides hub + four guides, and contact |
 | `public/site.webmanifest` | Install metadata, 192/512/maskable icons, wide screenshots and shortcuts |
 | `public/og-image.jpg` | 1200×630 JPEG social card (~128 KB; water rings, real Columns capture, measured stats, no version) |
@@ -257,11 +269,12 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
 | `public/.well-known/security.txt` | RFC 9116 pointer to the app's security policy |
 
 Structured data: the home page is one connected graph of `WebSite`, `WebPage`, `Person`,
-`SoftwareApplication` (MIT, download URL, nine screenshots, feature list, no version),
-`SoftwareSourceCode`, `HowTo` (download → checksum → install) and `FAQPage` whose ten answers
-mirror the ten visible questions. Static documents add `BreadcrumbList` plus `WebPage`/`AboutPage`/
-`ContactPage`/`CollectionPage`, and each guide is an `Article`. There is no `aggregateRating`,
-no invented `review`, and no version field.
+`SoftwareApplication` (MIT, download URL, nine screenshots, feature list including the new templates,
+menus, Item Info and read-only Volume Hub, no version),
+`SoftwareSourceCode`, `HowTo` (download → checksum → install) and `FAQPage` whose thirteen answers
+mirror the thirteen visible questions. Static documents add `BreadcrumbList` plus
+`WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, and each guide is an `Article`. There is no
+`aggregateRating`, no invented `review`, and no version field.
 
 ---
 
@@ -312,16 +325,19 @@ general CSP names only Cloudflare Insights and the contact rule adds hCaptcha/We
 ## Checks
 
 `npm run build` runs `tsc --noEmit` then Vite (home + contact entries). `npm run audit` drives the
-built site in Chromium and asserts **380 checks**:
+built site in Chromium and asserts **387 checks**:
 
 - clean load: no console errors, failed requests or third-party requests on the home page;
 - one `h1`, a privacy-led hero headline, the on-machine promise, the hero "your machine" boundary
-  label, four privacy pillars, canonical, a search-sized meta description, the JPEG Open Graph and
-  Twitter card, the responsive-hero preload, manifest link, llms/JSON alternates, 720w/1440w
-  srcsets on all nine screenshots, image dimensions, the three install steps and the share strip;
+  label, no-credit-card/no-account/no-tracking/no-remote-logging copy, the new feature cards
+  (New-menu templates, menus, Item Info, read-only Volume Hub), the measured footprint panel
+  (5.3 MB / 41.4 MB / 32 MiB / 0.0% and disclosed WebView2 totals), four privacy pillars, canonical,
+  a search-sized meta description, the JPEG Open Graph and Twitter card, the responsive-hero
+  preload, manifest link, llms/JSON alternates, 720w/1440w srcsets on all nine screenshots, image
+  dimensions, the three install steps and the share strip;
 - complete JSON-LD graph (`WebSite`, `WebPage`, `Person`, `SoftwareApplication`,
-  `SoftwareSourceCode`, `HowTo`, `FAQPage`) and matching FAQ count (including the data-never-leaves
-  question), with no version, stale checksum or invented ratings;
+  `SoftwareSourceCode`, `HowTo`, `FAQPage`) and matching FAQ count of 13 (including the no-card/no-
+  account and read-only volume questions), with no version, stale checksum or invented ratings;
 - no product version string in home copy, structured data, documents, new guides/press pages,
   contact, Markdown mirrors, structured data, `llms*.txt` or `kestrel.json`;
 - WebGL water initialised, floating "Click the water" hint visible and dismissed after first
@@ -351,8 +367,10 @@ built site in Chromium and asserts **380 checks**:
 - JavaScript-disabled home and contact fallbacks, reduced-motion and mobile-menu/mobile-touch flows;
 - documents serve 200, share the theme key with the home page and keep their links alive;
 - installer size + SHA-256 (unversioned filename), `robots.txt` (search + AI agents), `sitemap.xml`
-  URLs and image URLs, `llms.txt`, `llms-full.txt`, per-page Markdown mirrors, `kestrel.json`
-  download/hash/size parity and feature/limit counts, `site.webmanifest` icons/screenshots/
+  URLs and image URLs, `llms.txt` (including new-feature and no-card/no-account framing),
+  `llms-full.txt`, per-page Markdown mirrors, `kestrel.json`
+  download/hash/size parity, feature/limit counts, no-card/no-account/no-tracking/no-remote-logging
+  privacy flags and measured performance/footprint facts, `site.webmanifest` icons/screenshots/
   shortcuts, `security.txt`, responsive 720px variants, `og-image.jpg` size + real JPEG 1200×630
   dimensions, the IndexNow key file, and `_headers` directives (general CSP self + Cloudflare
   Insights, contact CSP detached with only hCaptcha, Web3Forms and Cloudflare Insights, HSTS, cache
@@ -385,7 +403,7 @@ public/
   robots.txt sitemap.xml llms.txt llms-full.txt kestrel.json site.webmanifest _headers CNAME
   apple-touch-icon.png 404.html og-image.jpg favicon.svg favicon.ico <32-hex-indexnow>.txt
 tools/
-  audit.mjs                Playwright + axe audit of the built site (380 checks)
+  audit.mjs                Playwright + axe audit of the built site (387 checks)
   make-llms-full.mjs       regenerates llms-full.txt + per-page Markdown mirrors
   make-icons.mjs           regenerates 180/192/512/maskable icons from favicon.svg
   make-responsive-shots.mjs  regenerates 720px WebP screenshot variants
@@ -398,13 +416,17 @@ tools/
 
 ## Notes for the next edit
 
-- If a product fact, measurement or limit changes in the app repository, update **all** the places
-  that repeat it: `index.html` (visible copy + JSON-LD), the FAQ, `public/press/index.html`,
-  `public/llms.txt`, `public/kestrel.json`, the static privacy/terms/about pages and guides where
-  relevant, and the installer/hash if a new build is published.
-- Then run `npm run build && npm run llms && npm run build && npm run audit`. Markdown mirrors and
-  `llms-full.txt` are generated; never hand-edit them. In CI, the `llms` step must leave
-  `public/llms-full.txt` and every `index.md` mirror unchanged.
+- If a product fact, measurement or limit changes in the app repository (`D:\project\kestrel`),
+  update **all** the places that repeat it: `index.html` (visible copy + JSON-LD), the FAQ,
+  `public/press/index.html`, `public/llms.txt`, `public/kestrel.json` (including `performance`,
+  `privacy`, `features` and `limits`), the static privacy/terms/about pages and guides where
+  relevant, and the installer/hash if a new build is published. The site copy, metadata and
+  structured data must stay version-free.
+- To refresh the generated Markdown after editing pages, run `npm run build && npm run llms &&
+  npm run build && npm run audit`. `tools/make-llms-full.mjs` carries `SITE_DATE` (currently
+  `2026-12-22`); bump it when content changes. Markdown mirrors and `llms-full.txt` are generated;
+  never hand-edit them. In CI, the `llms` step must leave `public/llms-full.txt` and every
+  `index.md` mirror unchanged.
 - When adding a page: add it to `PAGES` in `tools/make-llms-full.mjs`, `public/sitemap.xml`, the
   footer/nav links, `public/llms.txt`, and the `docs` list (or the contact/crawler checks) in
   `tools/audit.mjs`; give it complete head meta/OG/Twitter/JSON-LD, a Markdown alternate link and a

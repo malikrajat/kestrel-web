@@ -1222,6 +1222,15 @@ html[data-theme='light'] .view-tab.is-active > .icon {
 .power-card .card__icon {
   margin-bottom: 0.55rem;
 }
+.power-fresh {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: clamp(1.6rem, 3.2vw, 2.4rem);
+  margin-bottom: 0.15rem;
+}
+.power-fresh .eyebrow {
+  margin-bottom: 0;
+}
 .power-job__copy {
   display: grid;
   gap: 0.85rem;
@@ -1693,6 +1702,45 @@ html[data-theme='light'] .metric__spark i {
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.01em;
+  color: var(--text-3);
+}
+.footprint {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.footprint li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: 1rem 1.05rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+.footprint__k {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+html[data-theme='light'] .footprint__k {
+  color: var(--accent);
+}
+.footprint strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.footprint span:last-child {
+  font-size: 0.76rem;
+  line-height: 1.55;
   color: var(--text-3);
 }
 .speed-strip {

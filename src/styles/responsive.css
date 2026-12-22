@@ -107,6 +107,9 @@
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .footprint {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .metric p {
     min-height: 0;
   }
@@ -381,6 +384,9 @@
     grid-template-columns: 1fr;
   }
   .metrics {
+    grid-template-columns: 1fr;
+  }
+  .footprint {
     grid-template-columns: 1fr;
   }
   .metric {

@@ -1,13 +1,13 @@
 # Kestrel — the site as Markdown
 
 > Windows power. Finder flow. Kestrel speed.
-> A swift, native file manager for Windows 11 and Linux. Free, MIT licensed, no telemetry.
+> A swift, native file manager for Windows 11 and Linux. Free, MIT licensed, no account, no credit card, no tracking, no telemetry, no remote logging, no cloud.
 
 - Canonical URL: https://kestrel.rajatmalik.dev/
 - Source: https://github.com/malikrajat/kestrel
 - Download: https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe (5,602,797 bytes)
 - SHA-256: `995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4`
-- Generated from the rendered pages on 2026-12-19.
+- Generated from the rendered pages on 2026-12-22.
 - Curated index for language models: https://kestrel.rajatmalik.dev/llms.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
 
@@ -31,11 +31,13 @@
 
 **Completely private** · Completely offline
 **Your data never leaves your machine.** Not a byte. Not ever.
-Kestrel is a swift, native file manager for **Windows 11** and **Linux** with File Explorer’s muscle and Finder’s flow — built **completely private** and **offline-first**. Your files, tags, search index and settings stay on your computer. No account. No telemetry. No cloud. Ever.
+Kestrel is a swift, native file manager for **Windows 11** and **Linux** with File Explorer’s muscle and Finder’s flow — built **completely private** and **offline-first**. No account. No credit card. No tracking. No remote logging. No telemetry. No cloud. Ever. Your files, tags, search index and settings stay on your computer.
 [Private by design — see exactly what stays on your machine →](https://kestrel.rajatmalik.dev/#privacy)
 - 100% on your machine
 - Works fully offline
-- 0 telemetry · 0 accounts
+- 0 telemetry · 0 accounts · 0 cards
+- No tracking · no remote logging
+- 5.3 MB installer · 41.4 MB app process
 - Windows 11+ & Linux
 - Free & MIT licensed
 
@@ -70,16 +72,16 @@ One line per item, built for folders with hundreds of files. It is the view to r
 - Works with marquee and range selection
 
 ### The table that bends to you
-A sortable table with resizable, reorderable columns and Windows-style grouping. Show the columns you care about, drag them into order and resize once — Kestrel remembers it for that folder.
-- Resize, reorder and show/hide columns
-- Natural sort, grouping and direction control
+A sortable table with resizable, reorderable columns and Windows-style grouping. Open any column header’s menu to sort, group, fit, reset widths or hide it, and the status bar keeps an honest “X selected of Y” count. Kestrel remembers it all for that folder.
+- Column header menus: sort, group, select all / none / invert, fit, reset, hide
+- Natural sort, grouping and direction control; date sorts default newest first
 - 10,000 rows virtualized down to ~31 in the DOM
 
 ### Finder’s Miller columns, native
-Drill through nested folders without losing your place. Arrow Left and Right move through the stack, sibling menus jump sideways and the preview shelf shows the selected file before you open it.
+Drill through nested folders without losing your place. Arrow Left and Right move through the stack, sibling menus jump sideways and the preview shelf shows the selected file before you open it. The final column is **Item Info**: kind, size, dates, author, dimensions, tags, comments, path and folder counts, with selected/total counts in every column header.
 - Arrow keys move in, out and back to your child
 - Sibling-folder menus on every column header
-- Preview shelf with actions and metadata
+- Item Info column with rich metadata and item counts
 
 ### A big preview and a filmstrip
 Gallery puts the selected item on the big screen with a filmstrip below. Zoom in, rotate and undo, or press Space to slide through the whole set in Quick Look.
@@ -160,33 +162,54 @@ Fuzzy-search commands, settings pages, recent folders, Smart Folders, tags, save
 - **Copy Path As**Absolute, relative, parent, quoted, Unix, file URL, Markdown — or a bounded folder tree.
 - **Bulk tag editor**Add or clear tags and comments across a selection at once.
 - **Secure delete**Best-effort overwrite with an explicit SSD and copy-on-write caveat.
-Fine print, because it matters: folder compare is a preview, not a two-way sync. Secure delete is best-effort overwrite and cannot promise erasure on SSDs or copy-on-write file systems. RAR creation is not supported; RAR reading needs 7-Zip installed. Non-WAV media trim and convert need `ffmpeg` on your PATH.
+
+*FRESH IN KESTREL*
+
+### New moves, lighter footprint.
+
+### New menu, no office suite needed.
+Create a Bitmap image, Word document (`.docx`), PowerPoint presentation (`.pptx`), Excel worksheet (`.xlsx`) or Compressed Folder (`.zip`) straight from the New menu — alongside Folder, Shortcut and Text Document. The Rust engine writes valid minimal files locally, so templates work completely offline without Microsoft Office or any cloud service installed.
+
+### Menus that answer back.
+The **Sort** menu now covers Name, Date modified, Type, every other key, Ascending / Descending and Group by; the View menu exposes Sort by and Group by too. Every Details column header has its own options menu — sort, group, select all / none / invert, fit column, reset widths or hide — and right-click adds selection commands. Switching to a date sort starts newest first.
+
+### Item Info, counts and richer metadata.
+Columns view ends with an **Item Info** column showing kind, size, modified / created / accessed, title, author, artist, album, dimensions, duration, tags, comments, path and folder contents. Column headers and the status bar show live item counts (including selected/total), and Preview and Details cards add the same metadata rows. Single-clicking a folder updates both panes immediately.
+
+### Volumes on this PC. Read-only discovery.
+This PC now lists physical disks and partitions — including drives the host OS has not mounted or mounts read-only — with filesystem, bootable, dirty, encrypted and R/W–R/O badges. It identifies FAT, exFAT, NTFS, APFS, HFS+, ext2/3/4, btrfs, XFS, ReFS, ISO 9660, UDF, BitLocker, LUKS, LVM2 and swap; an optional Administrator/root scan reads the raw disk through the normal system prompt, and you can inspect `.img` / `.iso` images without mounting them. No kernel driver, no FUSE, no writes to any drive. In-app browsing and copy-out of unmounted volumes are the next planned step, not part of this release.
+Fine print, because it matters: Volume Hub currently discovers partitions and inspects disk images read-only — in-app browsing, copy-out and writes for unmounted volumes are not available yet. Folder compare is a preview, not a two-way sync. Secure delete is best-effort overwrite and cannot promise erasure on SSDs or copy-on-write file systems. RAR creation is not supported; RAR reading needs 7-Zip installed. Non-WAV media trim and convert need `ffmpeg` on your PATH.
 
 *MEASURED, NOT MARKETED*
 
 ## Fast is a feeling. Here’s the receipt.
-These numbers come from Kestrel’s December 2026 performance audit on a Windows 11 reference machine — an Intel Core i7-10850H with 32 GB RAM, an SSD and 125% display scaling. The folder was not a demo: it held **100,000 real NTFS entries**.
+These numbers come from Kestrel’s December 2026 performance and footprint audit on a Windows 11 reference machine — an Intel Core i7-10850H with 32 GB RAM, an SSD and 125% display scaling. The folder was not a demo: it held **100,000 real NTFS entries**. And because Kestrel ships no Electron or bundled Chromium, the whole installer is smaller than most app icons.
 Median of five launches from spawn to the Home hub. 95th percentile: 901 ms.
 Complete directory scan over NTFS. The first batch reached the UI in 11.2 ms.
 Text query returning 100 matches from the local index. Filter queries: 144–166 ms.
 2,811 MiB/s through Kestrel’s engine versus 2,951 MiB/s native. A 4 GiB+ copy passed too.
+- On disk **5.3 MB** One Windows installer (measured MSI fallback 4.59 MiB, MSIX 3.74 MiB). No Electron, no bundled Chromium, no Node runtime — no second browser shipped inside.
+- In memory **41.4 MB** Kestrel’s own process at idle working set (12.9 MB private). The full seven-process WebView2 tree measured 465.8 MB WS / 193.0 MB private — disclosed in full below.
+- Disk & RAM caps **32 MiB** Preview cache ceiling (96 entries); thumbnails capped at 600 and icons at 2,000. Hidden windows pause prefetch, and automatic maintenance prunes stale caches, logs and backups.
+- At rest **0.0%** Idle CPU over 10 seconds, with no background crawl unless you opt in to indexing. Memory stays flat across navigation and Quick Look cycles.
 - **60.1 fps**scrolling 10,000 icons
-- **0.0%**idle CPU over 10 seconds
+- **4 ms**warm text Quick Look p50 (p95 5 ms)
 - **5.3 MB**Windows installer on this page
-- **263**Vitest tests green across 45 files in the current release pass, plus the full Rust workspace suite
+- **279 tests**Vitest across 49 files in the latest release pass, plus 411 Rust tests on Windows / 426 on WSL2 Ubuntu
 
 **How these numbers were measured**
 **Host:** Windows 11 Pro build 26300 x64, Intel Core i7-10850H (6 cores / 12 threads), 32 GB RAM, SSD, 1280×800 window at 125% scaling (1024 CSS px). Startup was measured against the release executable over WebView2 CDP, so it includes automation overhead. Folder scanning and indexed search were release-build Rust benchmarks on real NTFS fixtures. Copy speed compares Kestrel’s 256 MiB copy (2,811.5 MiB/s) with native CopyFileEx (2,950.9 MiB/s).
+**Footprint:** installer downloads measured 17 December 2026 — MSIX staged payload 3.74 MiB and MSI fallback 4.59 MiB, with the standalone installer on this page at 5.3 MB. Idle memory was 465.8 MB working set / 193.0 MB private for the full seven-process tree; Kestrel’s own process accounted for 41.4 MB working set / 12.9 MB private, and six WebView2 child processes accounted for the rest because WebView2 is the shared Windows runtime. Cache limits (preview LRU 96 entries / 32 MiB, thumbnails 600, icons 2,000, hidden-window prefetch pause and automatic maintenance) are from the 19 December 2026 hardening pass. Comparisons here are architectural, not benchmarks of other file managers: no Electron, no bundled Chromium and no Node runtime are shipped.
 Scroll smoothness was measured on a real 10,000-item folder; the 100,000-row harness held 60.05 fps. Cold-start timing covers the app shell and Home hub, not a first-run onboarding. Performance depends on your hardware, antivirus, storage and folder contents — these are measurements from one honest reference run, not a guarantee. The full methodology lives in the repository at `docs/qa/performance.md`.
 
 *PRIVATE BY DESIGN*
 
 ## Your files stay yours. Full stop.
-**No telemetry. No analytics. No accounts. No ads. No cloud.** Kestrel is a local desktop app, not a service — **your data never leaves your machine**, and the only network calls are the ones you can see and switch off.
-- 0 **Telemetry** No analytics, no tracking, no crash-upload SDK. Ever.
-- 0 **Accounts** No sign-up, no login, no subscription, no upsell.
+**No telemetry. No analytics. No accounts. No credit card. No tracking. No remote logging. No ads. No cloud.** Kestrel is a local desktop app, not a service — **your data never leaves your machine**, local diagnostic logs stay on your disk, and the only network calls are the ones you can see and switch off.
+- 0 **Telemetry** No analytics, no tracking, no remote logging, no crash-upload SDK. Ever.
+- 0 **Accounts** No sign-up, no login, no credit card, no subscription, no upsell.
 - 0 **Cloud** No uploads, no sync service, no relay in the middle.
-- 100% **On your machine** Files, tags, index and settings stay local — completely offline.
+- 100% **On your machine** Files, tags, index, local logs and settings stay local — completely offline.
 
 ### Ask for exactly what you mean.
 Kestrel’s search combines plain words with filters. Toggle the tokens below to see how they narrow a small demo folder. Every active token must match.
@@ -203,10 +226,10 @@ No demo file matches every token. Remove one to widen the search.
 A fresh install has zero indexed folders. Add a folder in Settings → Search when you want fast FTS5 results; everywhere else searches live with progress and a Cancel button. Content search stays off until you enable it.
 
 ### Local data, in plain sight.
-Tags, comments, settings, session restore, logs and the index stay under `%APPDATA%\Kestrel` and `%LOCALAPPDATA%\Kestrel` — or XDG directories on Linux — and are never uploaded. Export settings as JSON; delete the folders whenever you like.
+Tags, comments, settings, session restore, local diagnostic logs and the index stay under `%APPDATA%\Kestrel` and `%LOCALAPPDATA%\Kestrel` — or XDG directories on Linux — and are never uploaded. Your data is your data: export settings as JSON, or delete the folders whenever you like.
 
 ### One optional check-in.
-Update checks are the only network call enabled by default: they ask the public GitHub Releases API about the repository you configure (default `malikrajat/kestrel`). Turn them off or clear the repository in Settings → About & Updates. Downloaded installers are checked by size and SHA-256 when a digest is published.
+Update checks are the only network call enabled by default: they ask the public GitHub Releases API about the repository you configure (default `malikrajat/kestrel`). They send no identifiers, file names or usage data. Turn them off or clear the repository in Settings → About & Updates. Downloaded installers are checked by size and SHA-256 when a digest is published.
 
 ### This site counts nothing.
 No analytics, no cookies, no ad scripts, no third-party fonts — this page loads only its own files. The [contact page](https://kestrel.rajatmalik.dev/contact/) is the one exception: its form uses Web3Forms and hCaptcha only when you choose to write. Your theme and water preference are kept in `localStorage`.
@@ -231,6 +254,7 @@ Kestrel is not a web page in a trench coat. The backend is Rust, the shell hooks
 - **Taskbar Jump List** for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.
 - **Shell context menus** with Kestrel’s actions, plus a delta-only “Show more options” for classic verbs — never duplicated entries.
 - **Drives, SMB, cloud roots and WSL:** capacity bars, format/check/optimize, ISO/VHD mount, mapped network drives, detected OneDrive/Dropbox/Drive/Nextcloud sync roots and Linux distro shortcuts.
+- **Volumes on this PC:** read-only discovery of physical disks, partitions and disk images — including volumes the OS has not mounted — with filesystem, dirty, encrypted and R/W–R/O badges and an optional elevated read-only scan. No kernel drivers, no FUSE, no writes.
 - **Native properties, sharing and history** bridges, plus Open With and default-file-manager hooks.
 
 ### The same care, on a freedesktop.
@@ -248,6 +272,16 @@ Pick a Windows or macOS-style preset on first run, then rebind anything in the k
   `Ctrl+L`
 - **Rename**
   `F2`
+- **Open in new tab**
+  `Ctrl+Enter`
+- **Select none**
+  `Ctrl+Shift+A`
+- **Sort ascending / descending**
+  `Alt+Shift+↑/↓`
+- **Home · Recents · Gallery**
+  `Alt+Home / R / G`
+- **Preview / Details pane**
+  `Alt+P / Alt+Shift+P`
 - **Get Info**
   `Alt+Enter`
 - **Move to Trash**
@@ -288,8 +322,10 @@ Kestrel borrows the best habits from the two file managers people already know. 
 | Local send without a cloud account | Shared folders / device-dependent nearby sharing | AirDrop — Apple devices only | Nearby Transfer over LAN · Windows ↔ Linux · mutual TLS + pairing code |
 | Works fully offline | Core browsing offline; cloud features use Microsoft services | Core browsing offline; iCloud features use Apple services | Yes — file operations, previews, archives, search and settings all work offline; update checks can be switched off |
 | Search indexing | Windows Search index | Spotlight | Strictly opt-in folders; content extraction off by default |
-| Telemetry in the app | OS-level services | OS-level services | None |
-| Price & licence | Included with Windows | Included with macOS | Free · MIT licensed |
+| Telemetry in the app | OS-level services | OS-level services | None — no tracking or remote logging; local diagnostic logs stay on disk |
+| Unmounted drives & disk images | Format prompt; no read-only inspection of unmounted partitions | Disk Utility handles images separately | Volume Hub: read-only discovery of disks/partitions and .img/.iso inspection (in-app browsing and writes are next, not yet) |
+| Footprint & speed | Built into Windows; system services vary | Built into macOS; system services vary | 5.3 MB installer · 41.4 MB app process at idle · 0.0% idle CPU · 804 ms cold start · 196 ms to scan 100,000 entries |
+| Price & licence | Included with Windows | Included with macOS | Free · MIT licensed · no card, no account |
 Based on the built-in features of Windows 11 File Explorer and macOS Finder at the time of writing (December 2026). Both operating systems ship other tools and third-party file managers exist; this table compares the two defaults Kestrel borrows from, not every alternative. “Linux” here means Kestrel for Linux, not a claim that Explorer runs there.
 
 *BUILT AND MAINTAINED BY ONE PERSON*
@@ -306,19 +342,19 @@ Kestrel started with a practical question: why should choosing between a keyboar
 *GET STARTED*
 
 ## Get Kestrel. Keep your files.
-No account to create, no trial clock, no card — and your files never leave your machine. Download the Windows installer here, build Linux packages from the same source, or read every line first.
+No credit card. No account creation. No trial clock. No tracking. No remote logging. Your data is your data — and your files never leave your machine. Download the Windows installer here, build Linux packages from the same source, or read every line first.
 
 ### Download Kestrel for Windows
-One standalone installer. No bundleware, no browser engine to install, nothing to sign up for and no telemetry. Windows 11 Arm64 is best-effort.
+One standalone installer. No bundleware, no browser engine to install, no account or credit card, nothing to sign up for, no tracking and no remote logging. Windows 11 Arm64 is best-effort.
 - [Download installer 5.3 MB · .exe](https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe)
 - **Download** Kestrel_x64-setup.exe (5.3 MB · 5,602,797 bytes).
 - **Verify** in PowerShell: `(Get-FileHash .\Kestrel_x64-setup.exe -Algorithm SHA256).Hash` should match the checksum above.
 - **Install** by opening the file. If Windows SmartScreen appears, choose **More info**, then **Run anyway**.
 **Straight talk:** the current installer is a local release-candidate build and is not yet Authenticode-signed, and the Microsoft Store identity is still pending. SmartScreen may ask you to confirm. The checksum above matches the exact file this page serves.
 - Free and MIT licensed — no feature gates
-- Completely private — 0 telemetry, 0 accounts, 0 cloud; your data never leaves your machine
+- Completely private — 0 telemetry, 0 accounts, 0 cards, 0 cloud; no tracking or remote logging
 - Works fully offline; update checks can be turned off
-- Built with Tauri 2 and Rust — no Electron runtime
+- 5.3 MB installer · 41.4 MB app process at idle · 0.0% idle CPU — built with Tauri 2 and Rust, no Electron runtime
 
 ### Linux packages
 The release workflow builds AppImage, Debian and RPM packages from the same source. Wayland comes first and X11 is supported; Ubuntu 24.04+ and Fedora current are the reference desktops. Flatpak and Snap manifests are templates, not published builds yet.
@@ -330,8 +366,9 @@ git clone https://github.com/malikrajat/kestrel.git
 cd kestrel && pnpm install && pnpm tauri:build
 ```
 - Free forever · MIT
+- No credit card · no account · no trial · no tracking · no remote logging
 - Completely private · works offline · on your machine
-- No account, no ads, no upsell
+- 5.3 MB installer · 41.4 MB app process · 0.0% idle CPU
 - Windows 11+ · Ubuntu 24.04+ · Fedora current
 - macOS, Windows 10 and mobile are not supported
 
@@ -340,7 +377,10 @@ cd kestrel && pnpm install && pnpm tauri:build
 ## The things people ask before they switch.
 
 **Is Kestrel free?**
-Yes. Kestrel is MIT-licensed open source, with no paid tier, subscription, trial, account or upsell. Download the installer here or build it from the source on GitHub.
+Yes. Kestrel is MIT-licensed open source, with no paid tier, subscription, trial, account, credit card or upsell. Download the installer here or build it from the source on GitHub.
+
+**Do I need an account, a credit card or a subscription?**
+No. There is no account, sign-up, login, credit card, payment detail, trial clock, subscription or paid tier. Kestrel is free and MIT licensed. Download it, verify the SHA-256 and run it.
 
 **Is Kestrel a fork of Windows File Explorer or macOS Finder?**
 No. Kestrel is built from scratch with Tauri 2, a Rust backend and a React and TypeScript interface. Finder ideas such as Columns, Quick Look, tags, Stacks, aliases and Smart Folders are re-implemented natively for Windows and Linux. There are no Apple frameworks and no macOS target.
@@ -349,10 +389,10 @@ No. Kestrel is built from scratch with Tauri 2, a Rust backend and a React and T
 Windows 11 and newer x64 is the primary platform, with Windows 11 Arm64 as best-effort. Linux is supported with Wayland first and X11 supported, targeting Ubuntu 24.04+ and Fedora current with AppImage, deb and rpm packages. Windows 10, macOS, iOS and Android are not supported.
 
 **Does Kestrel send telemetry or upload my files?**
-No. Kestrel contains no analytics, advertising or crash-upload SDK, and no accounts. Tags, settings, logs and index data stay on your computer. Network requests happen only for optional GitHub release update checks for the repository you configure, links you click, and Nearby Transfer when you opt in on your local network.
+No. Kestrel contains no analytics, advertising, tracking or crash-upload SDK, no remote logging and no accounts. Tags, settings, local diagnostic logs and index data stay on your computer. Network requests happen only for optional GitHub release update checks for the repository you configure, links you click, and Nearby Transfer when you opt in on your local network.
 
 **Does my data ever leave my machine?**
-No. Your files, tags, comments, settings, logs and search index stay on your computer. Kestrel is completely private and completely offline: there is no cloud service, no account and no telemetry. The only network requests are the optional GitHub release update check you can switch off, links you choose to open, and Nearby Transfer when you enable it on your own local network.
+No. Your files, tags, comments, settings, local logs and search index stay on your computer. Kestrel is completely private and completely offline: there is no cloud service, no account, no credit card, no tracking and no telemetry. The only network requests are the optional GitHub release update check you can switch off, links you choose to open, and Nearby Transfer when you enable it on your own local network.
 
 **Is my Home folder indexed automatically?**
 No. Indexing is strictly opt-in. A fresh install has no indexed locations until you add one in Settings, and content extraction is off by default. Unindexed folders can still be searched live with progress and Cancel.
@@ -367,7 +407,10 @@ The current installer is a local release-candidate build and is not yet code-sig
 Yes. Browsing, previews, file operations, archives, search and settings work entirely offline. Update checks are the only online feature enabled by default, and they can be turned off or cleared in Settings.
 
 **What is not included yet?**
-In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback. RAR archives can be read only when 7-Zip is installed, and RAR creation is not supported. Folder compare is a read-only preview, not a two-way sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems. Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet. The interface ships in English.
+In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback. Volume Hub currently discovers and inspects drives and disk images read-only; browsing files inside an unmounted partition, copying files out and writing to drives are planned but not available yet. RAR archives can be read only when 7-Zip is installed, and RAR creation is not supported. Folder compare is a read-only preview, not a two-way sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems. Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet. The interface ships in English.
+
+**Can Kestrel inspect drives Windows or Linux has not mounted?**
+Kestrel’s read-only Volume Hub (This PC, then Volumes on this PC) lists physical disks and partitions, including volumes the host OS has not mounted or mounts read-only. It shows filesystem type and bootable, dirty, encrypted and read/write or read-only badges for FAT, exFAT, NTFS, APFS, HFS+, ext2/3/4, btrfs, XFS, ReFS, ISO 9660, UDF, BitLocker, LUKS, LVM2 and swap, and can inspect disk images such as `.img` and `.iso`. Raw discovery can request Administrator or root through the normal system prompt; without elevation it falls back to OS mount metadata. This release is discovery and inspection only: it does not browse files inside an unmounted volume, copy files out or write to drives, and it installs no kernel driver or FUSE layer. Those steps are planned.
 
 **How do I back up or move my settings, tags and Smart Folders?**
 Settings → Advanced exports and imports settings as JSON; Actions and Smart Folders have their own JSON export and import. User data lives under `%APPDATA%\Kestrel` and `%LOCALAPPDATA%\Kestrel` on Windows, or the XDG config, data, cache and state directories on Linux. Diagnostics export creates a local zip with logs, versions and settings, never file contents.
@@ -382,14 +425,15 @@ Something not answered here? Open an issue on [GitHub](https://github.com/malikr
 - Markdown mirror: https://kestrel.rajatmalik.dev/privacy/index.md
 
 Privacy
-There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, logs and index on your own computer.
+There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** There is no account, no credit card, no sign-up, no tracking and no remote logging. The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, local diagnostic logs and index on your own computer.
 
 ## The short version
-- **No telemetry, analytics, advertising, accounts or tracking** in Kestrel.
+- **No telemetry, analytics, advertising, tracking, remote logging, accounts or credit card** in Kestrel. There is no sign-up, login, payment detail, subscription or paid tier.
 - **Completely private, completely offline: your data never leaves your machine.** Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.
 - **No cookies, no analytics. Third parties only on the contact page.** Fonts, styles, scripts, screenshots and the installer are served from this domain. The contact form loads hCaptcha and submits through Web3Forms only when you open and use it.
-- **Local logs only.** Diagnostics stay on your PC unless you choose to export and share them.
-- **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them.
+- **Local logs only, never uploaded.** Kestrel writes rotating diagnostic logs on your PC so problems can be diagnosed; nothing is sent automatically and diagnostics stay on your PC unless you choose to export and share them.
+- **Your data is your data.** It stays under your user profile under your control; you can export settings or delete the local folders at any time.
+- **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery asks for elevation only when you press the scan button.
 - **One online feature is on by default:** optional update checks against the public GitHub Releases API for the repository you configure. You can turn it off or clear the repository.
 
 ## This website
@@ -415,7 +459,8 @@ The form asks you not to send passwords, licence keys or private files. hCaptcha
 Like any website, the hosting provider that serves these static files may process standard request information — such as your IP address, user agent, requested URL, timestamp and referring page — to deliver the site and protect it from abuse. That information is handled under the hosting provider's own policy; the site owner does not use it to identify you and does not combine it with any other data. Downloading the Windows installer is a direct file download from this domain; the SHA-256 checksum printed on the home page lets you verify that the file you received is the file that was published.
 
 ## The Kestrel app
-Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account or a connection, and it contains no third-party analytics, advertising, session-recording or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
+Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account, credit card or a connection, and it contains no third-party analytics, advertising, tracking, session-recording, remote-logging or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
+**Volume discovery is read-only.** The Volume Hub lists partitions and fingerprints filesystems by reading partition tables and filesystem metadata; it never writes to a drive and installs no kernel driver or FUSE layer. Raw discovery of a physical disk can request Administrator or root through the normal operating-system prompt (Windows UAC or Linux `pkexec`). The elevated helper writes its scan result to a private temporary file with restricted permissions, the app reads and deletes it, and nothing is uploaded. Without elevation, Kestrel falls back to the mount metadata the operating system already provides.
 
 ## What Kestrel stores locally
 Everything below stays in your local user profile. Kestrel does not upload any of it.
@@ -440,11 +485,12 @@ Kestrel makes network requests only in the following cases:
 
 ## Diagnostics and indexing
 **Search indexing is opt-in.** A fresh install has no indexed locations. You choose folders in **Settings → Search**, and content extraction is off by default. Extracted text, when enabled, is stored only in the local index database. If `index.db` is corrupted it is preserved as `index.corrupt-*.db` and rebuilt automatically. Network, UNC and disabled folders are searched live and never indexed.
-**Logs stay local.** When an error occurs, Kestrel writes a local entry to its rotating logs and/or `ui-errors.log`. Entries include the app version, operating system, error message or stack and developer contact details; they never include file contents. Nothing is uploaded automatically. **Export diagnostics** creates a local zip that you may choose to share with the developer. If you enable **Redact paths**, configured path-like fields and log file paths are replaced in the export.
+**Logs stay local and are never uploaded.** When an error occurs, Kestrel writes a local entry to its rotating logs and/or `ui-errors.log`. Entries include the app version, operating system, error message or stack and developer contact details; they never include file contents. Nothing is sent automatically; there is no remote logging service. **Export diagnostics** creates a local zip that you may choose to share with the developer. If you enable **Redact paths**, configured path-like fields and log file paths are replaced in the export.
 
 ## Permissions
 - **Internet (`internetClient`):** used only for optional GitHub update checks and links you open.
 - **Full trust (`runFullTrust`) on Windows/MSIX:** Kestrel is a desktop file manager and needs normal access to the files and folders you browse, copy, move, tag or move to the Recycle Bin, and to local storage for its metadata database.
+- **Administrator / root elevation (optional, on demand, read-only):** only when you press the Volume Hub scan button, the system UAC or `pkexec` prompt opens a one-shot helper that reads raw partition metadata to list devices. It writes nothing to any drive, leaves no background service and exits before the result is displayed.
 - Kestrel does not request camera, microphone, location, contacts, calendar, phone-call or background-task permissions.
 
 ## Your choices and deleting data
@@ -477,7 +523,7 @@ Terms
 This page covers two separate things: the Kestrel desktop application (open source under the MIT License) and this website (an informational product site). Using either means you have read these notes; if you do not agree, please do not use them.
 
 ## The Kestrel application
-Kestrel is free and open-source software released under the **MIT License**. The licence text is the one that governs your rights to use, copy, modify and distribute the application; it ships in the repository as [LICENSE](https://github.com/malikrajat/kestrel/blob/main/LICENSE). In short, the software is provided “as is”, without warranty of any kind, express or implied, and the authors are not liable for any claim, damages or other liability arising from the software or its use. You are responsible for keeping your own backups of important files.
+Kestrel is free and open-source software released under the **MIT License**. The licence text is the one that governs your rights to use, copy, modify and distribute the application; it ships in the repository as [LICENSE](https://github.com/malikrajat/kestrel/blob/main/LICENSE). There is no account, credit card, payment, trial, subscription or paid tier. In short, the software is provided “as is”, without warranty of any kind, express or implied, and the authors are not liable for any claim, damages or other liability arising from the software or its use. You are responsible for keeping your own backups of important files.
 The application is a file manager: it can copy, move, rename, replace and delete files when you ask it to. Undo, Trash, conflict prompts and recovery journals are there to reduce the chance of mistakes, but no software can make file operations risk-free. Review confirmations, especially for permanent deletion and hard undo, before you approve them.
 
 ## Downloads, checksums and release status
@@ -490,7 +536,7 @@ This website is provided for information about Kestrel: what it does, where to d
 The site is provided “as is” and “as available”, without warranties of any kind. It may be unavailable, change or be updated at any time. The interactive search demo runs entirely in your browser on a fixed set of sample file names; it is an illustration of Kestrel's query language, not a live search of your computer.
 
 ## Accuracy and performance figures
-Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, deferred features — the site says so.
+Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance and footprint numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Comparisons against other file managers are architectural (no Electron, no bundled Chromium, no Node runtime), not third-party benchmarks. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, read-only volume discovery without in-app browsing yet, deferred features — the site says so.
 
 ## Third-party links and services
 Links to GitHub, rajatmalik.dev, LinkedIn, npm and other sites are offered for convenience. Those sites are operated by other people and have their own terms and privacy policies; the Kestrel project does not control them and is not responsible for their content or availability. When you download from GitHub Releases, use GitHub's service under GitHub's terms.
@@ -503,7 +549,7 @@ The Kestrel name, the Kestrel folder-and-wing logo, the site design and the site
 - **Trademarks:** Windows, File Explorer, Microsoft Store, macOS, Finder, AirDrop, Linux, GitHub, npm and LinkedIn are names or trademarks of their respective owners. Kestrel is an independent project and is not affiliated with, sponsored by or endorsed by any of them.
 
 ## Privacy
-How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site sets no cookies and runs no analytics; only the contact page's form uses third-party services (hCaptcha and Web3Forms); and the app sends no telemetry, has no accounts and keeps your files on your computer.
+How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site sets no cookies and runs no analytics; only the contact page's form uses third-party services (hCaptcha and Web3Forms); and the app sends no telemetry, has no accounts, no credit card and no tracking or remote logging, and keeps your files on your computer.
 
 ## Changes and contact
 These terms may be updated as the site and the app evolve; the effective date at the top will change when they do. Nothing in these terms limits rights you have under mandatory consumer law where you live. Questions can go through the [contact page](https://kestrel.rajatmalik.dev/contact/) or the public [issue tracker](https://github.com/malikrajat/kestrel/issues).
@@ -527,8 +573,8 @@ The effect is decorative and optional. A floating hint over the open water says 
 - **Stack**: Vite, TypeScript and plain HTML and CSS — no UI framework. The home page uses one small module for interactions and one for the water shader; the contact page is a second Vite entry with its own small script for validation, mail delivery and the hCaptcha widget. Both pages are static HTML, so crawlers and visitors without JavaScript still get every word and a working mail fallback.
 - **Typefaces**: Inter for reading, Space Grotesk for display and JetBrains Mono for labels and keys. All three are bundled from this domain under the SIL Open Font License 1.1; their licence texts ship in `/fonts/`.
 - **Screenshots**: Every product image in `/screenshots/` is a capture of the Kestrel production interface using its built-in demo file set, exported as WebP. The Content-view row anatomy, the Job Center and the Nearby Transfer pairing panel are labelled illustrations or schematics, not screenshots. The hero wraps the real capture in a decorative “your machine” boundary, privacy chips and a “Local only” bar label drawn in CSS and inline SVG — a visual metaphor, not an extra app feature.
-- **Performance numbers**: Taken from the December 2026 Kestrel performance audit on a Windows 11 reference machine. The home page's “How these numbers were measured” panel explains the host and the limits; the full methodology lives in the repository at `docs/qa/performance.md`.
-- **Privacy**: Completely private by design: no analytics, no cookies, no ads. The home page and static documents load no third-party fonts, scripts or iframes; the [contact page](https://kestrel.rajatmalik.dev/contact/) uses Web3Forms and hCaptcha only when you open and use its form. The only browser storage is three local preferences (theme, water on/off, and keyboard preset preview), described in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/) — your data never leaves your machine.
+- **Performance numbers**: Taken from the December 2026 Kestrel performance and footprint audit on a Windows 11 reference machine. The home page's “How these numbers were measured” panel explains the host, the full seven-process WebView2 memory total and the limits; the full methodology lives in the repository at `docs/qa/performance.md`.
+- **Privacy**: Completely private by design: no analytics, no cookies, no ads, no tracking, no remote logging. The home page and static documents load no third-party fonts, scripts or iframes; the [contact page](https://kestrel.rajatmalik.dev/contact/) uses Web3Forms and hCaptcha only when you open and use its form. The only browser storage is three local preferences (theme, water on/off, and keyboard preset preview), described in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/) — your data never leaves your machine.
 - **Crawlers & agents**: The site is static HTML readable without JavaScript, with a [sitemap](https://kestrel.rajatmalik.dev/sitemap.xml) (including image captions), [robots.txt](https://kestrel.rajatmalik.dev/robots.txt) that welcomes search and AI crawlers, [llms.txt](https://kestrel.rajatmalik.dev/llms.txt), a full plain-Markdown copy in [llms-full.txt](https://kestrel.rajatmalik.dev/llms-full.txt), Markdown mirrors of each document, and a machine-readable [kestrel.json](https://kestrel.rajatmalik.dev/kestrel.json) fact sheet with the installer URL, byte size and SHA-256 digest. Structured data covers the app, author, FAQ, install steps, articles and press assets. An IndexNow key and script help search engines pick up new pages after deployment. There are no invented ratings, user counts or testimonials anywhere on this site.
 - **Media & sharing**: Social cards use one optimised 1200×630 JPEG with complete Open Graph and Twitter metadata on every indexable page. Screenshots are real WebP captures with responsive 720 px variants and dimensions on every `<img>`. The [press & media kit](https://kestrel.rajatmalik.dev/press/) collects boilerplate, honest caveats, logos, all captures and plain share links; [guides](https://kestrel.rajatmalik.dev/guides/) cover private file management, Finder-style browsing, cloud-free Windows↔Linux transfer and developer copy tools.
 
@@ -546,16 +592,16 @@ Kestrel is designed, built and tested by him. Find more work at [rajatmalik.dev]
 - Markdown mirror: https://kestrel.rajatmalik.dev/press/index.md
 
 Press & media kit
-**Kestrel** is a swift, native file manager for Windows 11 and Linux that is completely private, completely offline and runs entirely on your own machine. This page has the facts, plain-language boilerplate, real captures, logos and direct links to everything else. For interviews or comment, email [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev?subject=Kestrel%20press) or use the [contact page](https://kestrel.rajatmalik.dev/contact/).
+**Kestrel** is a swift, native file manager for Windows 11 and Linux that is completely private, completely offline and runs entirely on your own machine — with no account creation, no credit card, no tracking and no remote logging. This page has the facts, plain-language boilerplate, real captures, logos and direct links to everything else. For interviews or comment, email [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev?subject=Kestrel%20press) or use the [contact page](https://kestrel.rajatmalik.dev/contact/).
 
 ## Quick facts
 - **Name**: Kestrel (never “Kestrel File Manager” as a product name; “Kestrel file manager” in running text is fine).
 - **One line**: Completely private. Completely offline. On your machine.
-- **What it is**: A native desktop file manager that pairs Windows File Explorer’s file-management power with Finder-style browsing: seven views, Quick Look, tabs, dual pane, tags, Smart Folders, archives, streaming copy/move, opt-in local search and encrypted LAN Nearby Transfer.
+- **What it is**: A native desktop file manager that pairs Windows File Explorer’s file-management power with Finder-style browsing: seven views, Quick Look, tabs, dual pane, tags, Smart Folders, archives, streaming copy/move, opt-in local search, encrypted LAN Nearby Transfer, built-in New-menu templates without Office, rich Item Info metadata and a read-only Volume Hub that lists physical disks, partitions and disk images.
 - **Platforms**: Windows 11 and newer x64 (Arm64 best-effort); Linux with Wayland first and X11 supported (Ubuntu 24.04+ and Fedora current are the reference desktops; AppImage, .deb and .rpm). Windows 10, macOS, iOS and Android are not supported.
-- **Price & licence**: Free and open source under the MIT License. No paid tier, subscription, trial, account or upsell. No ads.
-- **Tech**: Tauri 2, Rust backend, React and TypeScript interface; WebView2 on Windows, WebKitGTK on Linux. No Electron, no bundled Chromium, no Node runtime.
-- **Privacy**: No telemetry, analytics, advertising, accounts or cloud service. Files, tags, comments, settings, logs and search index never leave the machine. Optional update checks are the only online feature on by default and can be turned off; indexing and Nearby Transfer are off by default.
+- **Price & licence**: Free and open source under the MIT License. No paid tier, subscription, trial, credit card, payment detail, account, sign-up or upsell. No ads.
+- **Tech & footprint**: Tauri 2, Rust backend, React and TypeScript interface; WebView2 on Windows, WebKitGTK on Linux. No Electron, no bundled Chromium, no Node runtime. Measured: 5.3 MB standalone installer (MSI fallback 4.59 MiB, MSIX 3.74 MiB), 41.4 MB working set / 12.9 MB private for Kestrel’s own process at idle, 0.0% idle CPU, 804 ms cold start p50, 196 ms to scan 100,000 NTFS entries.
+- **Privacy**: No telemetry, analytics, advertising, tracking, remote logging, accounts, credit card or cloud service. Files, tags, comments, settings, local diagnostic logs and search index never leave the machine. Optional update checks are the only online feature on by default and can be turned off; indexing and Nearby Transfer are off by default. Volume Hub discovery is read-only and writes nothing to drives.
 - **Maker**: Designed, built and tested by [Rajat Malik](https://rajatmalik.dev/), Senior Lead Software Engineer at Siemens, in Gurgaon, India.
 - **Download**: [Kestrel_x64-setup.exe](https://kestrel.rajatmalik.dev/downloads/Kestrel_x64-setup.exe) — 5.3 MB (5,602,797 bytes), one standalone Windows installer.
 - **SHA-256**: `995bfdc57ae13dc9886311a04e688e354e64ab6aea0d6ae55ff1c278edd9eda4`
@@ -565,18 +611,19 @@ Press & media kit
 
 ## Boilerplate
 Copy whichever length fits. Each block is plain text; the buttons copy it for you.
-Kestrel is a swift, native file manager for Windows 11 and Linux that is completely private, completely offline and runs entirely on your own machine — free, MIT-licensed, with no account, no telemetry and no cloud.
-Kestrel is a swift, native file manager for Windows 11 and Linux that pairs the file-management power of Windows File Explorer with the browsing flow of macOS Finder. It is completely private and offline by design: no account, no telemetry and no cloud, so files, tags, search index and settings never leave your machine. It is free, open source under the MIT licence, and built with Tauri 2, Rust and React.
-Kestrel is a swift, native file manager for Windows 11 and Linux built and maintained by Rajat Malik. It pairs familiar Windows File Explorer file operations — tabs, dual pane, streaming copy and move with pause and resume, archive browsing, undo and the Taskbar Jump List — with Finder-style browsing such as Columns, Quick Look, tags, Stacks and Smart Folders. Privacy is the product, not a setting: Kestrel has no accounts, no telemetry, no cloud service and no advertising, and browsing, previews, archives, search and file operations all work offline. It is free and open source under the MIT licence, built on Tauri 2 with a Rust backend and a React and TypeScript interface, and the Windows installer is a 5.3 MB download with a published SHA-256 checksum.
+Kestrel is a swift, native file manager for Windows 11 and Linux that is completely private, completely offline and runs entirely on your own machine — free, MIT-licensed, with no account, no credit card, no tracking, no remote logging, no telemetry and no cloud.
+Kestrel is a swift, native file manager for Windows 11 and Linux that pairs the file-management power of Windows File Explorer with the browsing flow of macOS Finder. It is completely private and offline by design: no account or credit card, no tracking, no remote logging, no telemetry and no cloud, so files, tags, search index, settings and local logs never leave your machine. It is free, open source under the MIT licence, and built with Tauri 2, Rust and React.
+Kestrel is a swift, native file manager for Windows 11 and Linux built and maintained by Rajat Malik. It pairs familiar Windows File Explorer file operations — tabs, dual pane, streaming copy and move with pause and resume, archive browsing, undo, the Taskbar Jump List and built-in New-menu templates for Word, Excel, PowerPoint, ZIP and Bitmap without an office suite — with Finder-style browsing such as Columns with Item Info, Quick Look, tags, Stacks and Smart Folders. Privacy is the product, not a setting: Kestrel has no accounts, no credit card, no tracking, no remote logging, no telemetry, no cloud service and no advertising, and browsing, previews, archives, search and file operations all work offline. Your data is your data, and nothing leaves your machine. It is free and open source under the MIT licence, built on Tauri 2 with a Rust backend and a React and TypeScript interface; the Windows installer is a 5.3 MB download with a published SHA-256 checksum, its own process uses 41.4 MB working set at idle with 0.0% idle CPU, and a 100,000-entry folder scans in 196 ms on the reference machine.
 
 ## The honest angle
 If you are writing about tools, privacy or the desktop, these are the points that are actually true and easy to verify from the site and the source:
-- **Privacy is architectural, not a policy page.** There is no account system, no telemetry SDK and no cloud dependency. Browsing, previews, archives, search and file operations work with the network off; optional GitHub release update checks are the only online feature enabled by default and can be disabled.
+- **Privacy is architectural, not a policy page.** There is no account system, no credit card, no telemetry SDK, no tracking and no remote logging. Browsing, previews, archives, search, New-menu templates and file operations work with the network off; optional GitHub release update checks are the only online feature enabled by default and can be disabled. Local diagnostic logs stay on disk.
+- **Fresh features, genuinely local.** Recent additions include built-in New-menu templates for Bitmap, Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and ZIP without an office suite; Sort and View menus plus per-column header menus; an Item Info column with rich metadata and live item counts; expanded keyboard shortcuts (Ctrl+Enter, Ctrl+Shift+A, Alt+Shift+↑/↓, Alt+P, Alt+Shift+P, Ctrl+B and more); and the read-only Volume Hub (This PC → Volumes on this PC) that lists disks, partitions and filesystems — including OS-unmounted volumes — and inspects disk images without mounting them or installing drivers.
 - **Local search is opt-in twice.** No folder is indexed until the user adds one, and content extraction is off by default. Indexed data lives in a local SQLite FTS5 database.
 - **Familiar ideas, rebuilt natively.** Kestrel is not a fork of Windows File Explorer or macOS Finder. It is built from scratch with a Rust backend and a React renderer inside Tauri 2; Finder concepts such as Columns, Quick Look, tags, Stacks and Smart Folders are re-implemented for Windows and Linux.
 - **Nearby Transfer never touches a cloud.** When both devices opt in on the same LAN, they discover each other over UDP 47823 and connect directly over mutually authenticated TLS with a six-digit pairing code. There is no relay and no account.
-- **Numbers have names attached.** Performance figures come from the December 2026 reference audit on a Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD): cold start p50 804 ms, 100,000 NTFS entries scanned in 196 ms, indexed search over 100,000 entries in 166 ms, 256 MiB copy at 2,811 MiB/s (95.3% of the native baseline). The home page includes a methodology note.
-**Please be precise about what is not there yet:** the installer is unsigned and the Microsoft Store identity is pending; in-app MTP browsing for phones is deferred to the system file manager fallback; RAR can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort on SSDs and copy-on-write file systems; plugins are managed from Settings and automatic context-menu insertion is not wired yet; the interface ships in English. There are no user counts, download counts, ratings or testimonials on the site — please do not attribute invented ones to it.
+- **Numbers have names attached.** Performance and footprint figures come from the December 2026 reference audit on a Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD): cold start p50 804 ms, 100,000 NTFS entries scanned in 196 ms, indexed search over 100,000 entries in 166 ms, 256 MiB copy at 2,811 MiB/s (95.3% of the native baseline), 5.3 MB installer (MSI fallback 4.59 MiB, MSIX 3.74 MiB), Kestrel’s own process 41.4 MB working set / 12.9 MB private at idle (full seven-process WebView2 tree 465.8 MB WS / 193.0 MB private), 0.0% idle CPU, and cache ceilings of 32 MiB previews / 600 thumbnails / 2,000 icons. The home page includes a methodology note.
+**Please be precise about what is not there yet:** the installer is unsigned and the Microsoft Store identity is pending; Volume Hub currently discovers partitions, filesystems and disk images read-only — in-app browsing of unmounted volumes, copy-out and writing to drives are not available yet and no kernel driver or FUSE is installed; the optional elevated scan uses the normal Administrator/root prompt and falls back to OS mount metadata without it; in-app MTP browsing for phones is deferred to the system file manager fallback; RAR can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort on SSDs and copy-on-write file systems; plugins are managed from Settings and automatic context-menu insertion is not wired yet; the interface ships in English. There are no user counts, download counts, ratings or testimonials on the site — please do not attribute invented ones to it.
 
 ## Brand assets
 Use the icon and card unaltered to refer to Kestrel. Credit “Kestrel — kestrel.rajatmalik.dev” where practical.
@@ -643,11 +690,11 @@ Email [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev?subject=Kestrel%20p
 - Markdown mirror: https://kestrel.rajatmalik.dev/guides/index.md
 
 Guides
-Four practical guides for people who want their file manager to stay out of the way — and out of the cloud. Each guide explains the problem, gives steps you can actually follow, and is honest about where Kestrel fits and where it does not.
+Four practical guides for people who want their file manager to stay out of the way — and out of the cloud. Each guide explains the problem, gives steps you can actually follow, and is honest about where Kestrel fits and where it does not. No account, credit card, tracking or remote logging is needed to read any of them.
 Privacy checklist
 
 ## How to choose a private, offline file manager for Windows 11
-Ten questions that separate a genuinely local file manager from one with a privacy page: offline operation, telemetry, local indexing, source code and checksum verification.
+Seven questions that separate a genuinely local file manager from one with a privacy page: offline operation, telemetry, local indexing, source code and checksum verification.
 Browsing & views
 
 ## Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks
@@ -683,7 +730,7 @@ Ask these of any file manager before you trust it with your folder tree.
 | Question | Green flag | Red flag |
 | --- | --- | --- |
 | Does it work with the network off? | Browsing, previews, copy/move, archives, search and settings work offline. | Core browsing asks you to sign in, or search only works through a server. |
-| What does it send automatically? | No analytics, telemetry, crash uploads or ad SDKs; update checks are optional and can be cleared. | An account, “anonymous usage statistics” you cannot turn off, or an embedded browser/analytics SDK. |
+| What does it send automatically? | No analytics, telemetry, tracking, remote logging, crash uploads or ad SDKs; update checks are optional and can be cleared. | An account, credit card, “anonymous usage statistics” you cannot turn off, or an embedded browser/analytics SDK. |
 | Where is the search index? | Local file; no folder indexed until you choose one; content extraction off by default. | An index built into your Home folder on first launch without asking. |
 | What do cloud features do? | Reads only sync roots the OS already manages; no provider API calls and no stored accounts. | Asks you to connect Google Drive, OneDrive or Dropbox with OAuth to browse local files. |
 | Is it open source? | Source code and licence are public; you can build it yourself. | Closed binaries only, with claims that cannot be checked. |
@@ -703,8 +750,9 @@ Ask these of any file manager before you trust it with your folder tree.
 
 ## How Kestrel answers the checklist
 Kestrel is a native file manager for Windows 11 and Linux built by one developer and released under the MIT licence. Here is how it maps to the same questions — with limits stated plainly.
-- **Offline by default.** Browsing, previews, file operations, archive browsing, search and settings work with no network connection. The only online feature enabled by default is an optional GitHub Releases update check for the repository you configure; you can turn it off or clear the repository in Settings.
-- **No telemetry or accounts.** No analytics, advertising or crash-upload SDK, and no sign-in. Files, tags, comments, settings, logs and the search index stay on your computer under `%APPDATA%\Kestrel` and `%LOCALAPPDATA%\Kestrel` (or the XDG directories on Linux).
+- **Offline by default.** Browsing, previews, file operations, archive browsing, search, New-menu templates and settings work with no network connection. The only online feature enabled by default is an optional GitHub Releases update check for the repository you configure; you can turn it off or clear the repository in Settings.
+- **No telemetry, accounts, credit card or remote logging.** No analytics, advertising, tracking, remote-logging or crash-upload SDK, no sign-in and no payment details. Files, tags, comments, settings, local diagnostic logs and the search index stay on your computer under `%APPDATA%\Kestrel` and `%LOCALAPPDATA%\Kestrel` (or the XDG directories on Linux). Your data is your data.
+- **Lightweight where it counts.** With no Electron, no bundled Chromium and no Node runtime, the standalone installer is 5.3 MB (MSI fallback 4.59 MiB, MSIX 3.74 MiB), Kestrel’s own process uses 41.4 MB working set / 12.9 MB private at idle, idle CPU is 0.0%, and cold start to interactive is 804 ms p50 on the reference machine. The full seven-process WebView2 memory total (465.8 MB WS / 193.0 MB private) is disclosed in the methodology note.
 - **Opt-in local search.** A fresh install has no indexed locations until you add one in Settings. Content extraction is off by default. Indexed search uses a local SQLite FTS5 database; unindexed folders can be searched live with progress and Cancel.
 - **Cloud roots without cloud APIs.** Kestrel detects sync roots the operating system already manages (OneDrive, Dropbox, Google Drive, Nextcloud and similar) and makes no provider API calls or stored cloud accounts. OS-mediated SMB/cloud operations go through the OS and its providers.
 - **Nearby Transfer is opt-in and LAN-only.** Off by default. When enabled on both devices, it discovers peers over UDP 47823 and transfers directly over mutually authenticated TLS using ephemeral certificates and a six-digit pairing code. There is no cloud relay.
@@ -715,7 +763,7 @@ Kestrel is a native file manager for Windows 11 and Linux built by one developer
 **One honest caveat:** no third-party file manager can switch off Windows’ own operating-system telemetry or Microsoft account services. Kestrel keeps its own behaviour local; your OS settings remain yours to manage. Read the [full privacy notice](https://kestrel.rajatmalik.dev/privacy/) for every stored file and optional network request.
 
 ## What to still watch for
-Privacy is not the only axis. Kestrel’s current beta-stage limits are documented on the site: the installer is unsigned, in-app MTP browsing for phones is deferred to the system file manager fallback, RAR archives can be read only when 7-Zip is installed (creation is not supported), folder compare is a read-only preview rather than a two-way sync, secure delete is best-effort on SSDs and copy-on-write file systems, plugins are managed from Settings with automatic context-menu insertion not wired yet, and the interface ships in English. Judge the app on those too.
+Privacy is not the only axis. Kestrel’s current beta-stage limits are documented on the site: the installer is unsigned, Volume Hub volume discovery and disk-image inspection are read-only (in-app browsing of unmounted volumes, copy-out and writes are not available yet), in-app MTP browsing for phones is deferred to the system file manager fallback, RAR archives can be read only when 7-Zip is installed (creation is not supported), folder compare is a read-only preview rather than a two-way sync, secure delete is best-effort on SSDs and copy-on-write file systems, plugins are managed from Settings with automatic context-menu insertion not wired yet, and the interface ships in English. Judge the app on those too.
 
 ### Keep reading
 - [Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks](https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/)
@@ -746,7 +794,7 @@ Kestrel is a native file manager for Windows 11 and Linux built from scratch wit
 | Tabs & split view | Tear a tab into a new window, reopen closed tabs, restore a session, or split two independent panes. | `Ctrl`+`T` · `Ctrl`+`Shift`+`D` |
 
 ## Columns you can drill through
-In Columns view, each folder opens the next column to the right. Press `←` and the parent column selects the child you came from, so moving back and forth never loses your place. A preview shelf on the right shows the selected item with actions and metadata. Folder headers offer sibling-folder menus for sideways jumps, and column widths are remembered per folder.
+In Columns view, each folder opens the next column to the right. Press `←` and the parent column selects the child you came from, so moving back and forth never loses your place. A preview shelf on the right shows the selected item with actions and metadata, and the final **Item Info** column gathers kind, size, dates, title, author, artist, album, dimensions, duration, tags, comments, path and folder contents. Column headers show item counts (including selected/total) and offer sibling-folder menus for sideways jumps; column widths are remembered per folder, and a single click immediately refreshes Preview and Details.
 ![Kestrel Columns view drilling from Users into Documents, Projects and plan.md, with a preview shelf on the right.](https://kestrel.rajatmalik.dev/screenshots/views-columns.webp)
 *Columns view in Kestrel with the preview shelf open on plan.md. Real capture of the production UI using the built-in demo file set.*
 
@@ -767,13 +815,15 @@ Previews cover images (with rotate/undo), PDFs through the bundled PDF.js viewer
 Finder flow is only half the story. Kestrel keeps the Windows file-management muscle:
 - `Win`+`Shift`+`E` opens or focuses Kestrel from anywhere; `Win`+`E` still opens File Explorer. A lightweight helper keeps the shortcut alive after you close the window and starts with Windows.
 - Taskbar Jump List entries for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.
+- New-menu templates that work offline without an office suite: Bitmap, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`), ZIP, Folder, Shortcut and Text Document.
+- Sort and View menus with Sort by / Group by submenus, plus per-column header menus in Details for sorting, grouping, selection, fitting, resetting widths and hiding columns.
 - Shell context menus with Kestrel’s actions plus a delta-only “Show more options” for classic verbs, so commands are never duplicated.
 - Drives with capacity bars and native drive tools, mapped SMB drives, detected cloud sync roots, WSL distro shortcuts, native properties/sharing/history bridges, and a default-file-manager hook.
 - Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict choices Replace, Skip, Keep Both, Merge and apply-to-all; undo/redo and a crash-recovery journal.
 - Linux is a first-class target too: Wayland first with X11 supported, XDG launchers, portals, GVFS mounts/eject and freedesktop Trash with Put Back. AppImage, .deb and .rpm packages come from the same release workflow.
 
 ## Where File Explorer still fits
-Kestrel is honest about gaps. In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
+Kestrel is honest about gaps. Volume Hub volume discovery and disk-image inspection are read-only — browsing files inside an OS-unmounted volume, copying files out and writing to drives are not available yet; in-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
 
 ### Keep reading
 - [How to choose a private, offline file manager for Windows 11](https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/)

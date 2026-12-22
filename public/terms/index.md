@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/terms/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-19.
+- Generated from the rendered page on 2026-12-22.
 
 ---
 
@@ -13,7 +13,7 @@ Terms
 This page covers two separate things: the Kestrel desktop application (open source under the MIT License) and this website (an informational product site). Using either means you have read these notes; if you do not agree, please do not use them.
 
 ## The Kestrel application
-Kestrel is free and open-source software released under the **MIT License**. The licence text is the one that governs your rights to use, copy, modify and distribute the application; it ships in the repository as [LICENSE](https://github.com/malikrajat/kestrel/blob/main/LICENSE). In short, the software is provided “as is”, without warranty of any kind, express or implied, and the authors are not liable for any claim, damages or other liability arising from the software or its use. You are responsible for keeping your own backups of important files.
+Kestrel is free and open-source software released under the **MIT License**. The licence text is the one that governs your rights to use, copy, modify and distribute the application; it ships in the repository as [LICENSE](https://github.com/malikrajat/kestrel/blob/main/LICENSE). There is no account, credit card, payment, trial, subscription or paid tier. In short, the software is provided “as is”, without warranty of any kind, express or implied, and the authors are not liable for any claim, damages or other liability arising from the software or its use. You are responsible for keeping your own backups of important files.
 The application is a file manager: it can copy, move, rename, replace and delete files when you ask it to. Undo, Trash, conflict prompts and recovery journals are there to reduce the chance of mistakes, but no software can make file operations risk-free. Review confirmations, especially for permanent deletion and hard undo, before you approve them.
 
 ## Downloads, checksums and release status
@@ -26,7 +26,7 @@ This website is provided for information about Kestrel: what it does, where to d
 The site is provided “as is” and “as available”, without warranties of any kind. It may be unavailable, change or be updated at any time. The interactive search demo runs entirely in your browser on a fixed set of sample file names; it is an illustration of Kestrel's query language, not a live search of your computer.
 
 ## Accuracy and performance figures
-Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, deferred features — the site says so.
+Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance and footprint numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Comparisons against other file managers are architectural (no Electron, no bundled Chromium, no Node runtime), not third-party benchmarks. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, read-only volume discovery without in-app browsing yet, deferred features — the site says so.
 
 ## Third-party links and services
 Links to GitHub, rajatmalik.dev, LinkedIn, npm and other sites are offered for convenience. Those sites are operated by other people and have their own terms and privacy policies; the Kestrel project does not control them and is not responsible for their content or availability. When you download from GitHub Releases, use GitHub's service under GitHub's terms.
@@ -39,7 +39,7 @@ The Kestrel name, the Kestrel folder-and-wing logo, the site design and the site
 - **Trademarks:** Windows, File Explorer, Microsoft Store, macOS, Finder, AirDrop, Linux, GitHub, npm and LinkedIn are names or trademarks of their respective owners. Kestrel is an independent project and is not affiliated with, sponsored by or endorsed by any of them.
 
 ## Privacy
-How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site sets no cookies and runs no analytics; only the contact page's form uses third-party services (hCaptcha and Web3Forms); and the app sends no telemetry, has no accounts and keeps your files on your computer.
+How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site sets no cookies and runs no analytics; only the contact page's form uses third-party services (hCaptcha and Web3Forms); and the app sends no telemetry, has no accounts, no credit card and no tracking or remote logging, and keeps your files on your computer.
 
 ## Changes and contact
 These terms may be updated as the site and the app evolve; the effective date at the top will change when they do. Nothing in these terms limits rights you have under mandatory consumer law where you live. Questions can go through the [contact page](https://kestrel.rajatmalik.dev/contact/) or the public [issue tracker](https://github.com/malikrajat/kestrel/issues).

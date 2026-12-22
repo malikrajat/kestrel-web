@@ -74,7 +74,7 @@
             "headline": "How to choose a private, offline file manager for Windows 11",
             "description": "A practical checklist for choosing a file manager that does not phone home: offline operation, telemetry, local indexing, network calls, open-source code and checksum verification.",
             "datePublished": "2026-12-19",
-            "dateModified": "2026-12-19",
+            "dateModified": "2026-12-22",
             "inLanguage": "en",
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
             "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" },
@@ -116,7 +116,7 @@
       <p class="doc__eyebrow">Guide · Privacy</p>
       <h1>How to choose a private, offline file manager for Windows 11.</h1>
       <div class="doc__meta">
-        <span>Updated 19 December 2026</span>
+        <span>Updated 22 December 2026</span>
         <span>9 min read</span>
         <span>Checklist · Kestrel comparison included</span>
       </div>
@@ -172,8 +172,8 @@
             </tr>
             <tr>
               <th scope="row">What does it send automatically?</th>
-              <td>No analytics, telemetry, crash uploads or ad SDKs; update checks are optional and can be cleared.</td>
-              <td>An account, “anonymous usage statistics” you cannot turn off, or an embedded browser/analytics SDK.</td>
+              <td>No analytics, telemetry, tracking, remote logging, crash uploads or ad SDKs; update checks are optional and can be cleared.</td>
+              <td>An account, credit card, “anonymous usage statistics” you cannot turn off, or an embedded browser/analytics SDK.</td>
             </tr>
             <tr>
               <th scope="row">Where is the search index?</th>
@@ -223,8 +223,9 @@
         stated plainly.
       </p>
       <ul>
-        <li><strong>Offline by default.</strong> Browsing, previews, file operations, archive browsing, search and settings work with no network connection. The only online feature enabled by default is an optional GitHub Releases update check for the repository you configure; you can turn it off or clear the repository in Settings.</li>
-        <li><strong>No telemetry or accounts.</strong> No analytics, advertising or crash-upload SDK, and no sign-in. Files, tags, comments, settings, logs and the search index stay on your computer under <code>%APPDATA%\Kestrel</code> and <code>%LOCALAPPDATA%\Kestrel</code> (or the XDG directories on Linux).</li>
+        <li><strong>Offline by default.</strong> Browsing, previews, file operations, archive browsing, search, New-menu templates and settings work with no network connection. The only online feature enabled by default is an optional GitHub Releases update check for the repository you configure; you can turn it off or clear the repository in Settings.</li>
+        <li><strong>No telemetry, accounts, credit card or remote logging.</strong> No analytics, advertising, tracking, remote-logging or crash-upload SDK, no sign-in and no payment details. Files, tags, comments, settings, local diagnostic logs and the search index stay on your computer under <code>%APPDATA%\Kestrel</code> and <code>%LOCALAPPDATA%\Kestrel</code> (or the XDG directories on Linux). Your data is your data.</li>
+        <li><strong>Lightweight where it counts.</strong> With no Electron, no bundled Chromium and no Node runtime, the standalone installer is 5.3 MB (MSI fallback 4.59 MiB, MSIX 3.74 MiB), Kestrel’s own process uses 41.4 MB working set / 12.9 MB private at idle, idle CPU is 0.0%, and cold start to interactive is 804 ms p50 on the reference machine. The full seven-process WebView2 memory total (465.8 MB WS / 193.0 MB private) is disclosed in the methodology note.</li>
         <li><strong>Opt-in local search.</strong> A fresh install has no indexed locations until you add one in Settings. Content extraction is off by default. Indexed search uses a local SQLite FTS5 database; unindexed folders can be searched live with progress and Cancel.</li>
         <li><strong>Cloud roots without cloud APIs.</strong> Kestrel detects sync roots the operating system already manages (OneDrive, Dropbox, Google Drive, Nextcloud and similar) and makes no provider API calls or stored cloud accounts. OS-mediated SMB/cloud operations go through the OS and its providers.</li>
         <li><strong>Nearby Transfer is opt-in and LAN-only.</strong> Off by default. When enabled on both devices, it discovers peers over UDP 47823 and transfers directly over mutually authenticated TLS using ephemeral certificates and a six-digit pairing code. There is no cloud relay.</li>
@@ -250,12 +251,14 @@
       <h2 id="limits">What to still watch for</h2>
       <p>
         Privacy is not the only axis. Kestrel’s current beta-stage limits are documented on the
-        site: the installer is unsigned, in-app MTP browsing for phones is deferred to the system
-        file manager fallback, RAR archives can be read only when 7-Zip is installed (creation is
-        not supported), folder compare is a read-only preview rather than a two-way sync, secure
-        delete is best-effort on SSDs and copy-on-write file systems, plugins are managed from
-        Settings with automatic context-menu insertion not wired yet, and the interface ships in
-        English. Judge the app on those too.
+        site: the installer is unsigned, Volume Hub volume discovery and disk-image inspection are
+        read-only (in-app browsing of unmounted volumes, copy-out and writes are not available
+        yet), in-app MTP browsing for phones is deferred to the system file manager fallback, RAR
+        archives can be read only when 7-Zip is installed (creation is not supported), folder
+        compare is a read-only preview rather than a two-way sync, secure delete is best-effort on
+        SSDs and copy-on-write file systems, plugins are managed from Settings with automatic
+        context-menu insertion not wired yet, and the interface ships in English. Judge the app on
+        those too.
       </p>
 
       <h3>Keep reading</h3>

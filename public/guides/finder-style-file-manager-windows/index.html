@@ -74,7 +74,7 @@
             "headline": "Finder-style file browsing on Windows 11: Columns, Quick Look, tags and Stacks",
             "description": "What Finder habits such as Miller columns, Quick Look, tags, Stacks and Smart Folders look like on Windows 11, how Kestrel rebuilds them natively, and where File Explorer still fits.",
             "datePublished": "2026-12-19",
-            "dateModified": "2026-12-19",
+            "dateModified": "2026-12-22",
             "inLanguage": "en",
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
             "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" },
@@ -116,7 +116,7 @@
       <p class="doc__eyebrow">Guide · Browsing</p>
       <h1>Finder-style browsing on Windows 11, without the Mac.</h1>
       <div class="doc__meta">
-        <span>Updated 19 December 2026</span>
+        <span>Updated 22 December 2026</span>
         <span>8 min read</span>
         <span>Columns · Quick Look · Tags · Stacks</span>
       </div>
@@ -198,9 +198,12 @@
       <p>
         In Columns view, each folder opens the next column to the right. Press <kbd>←</kbd> and
         the parent column selects the child you came from, so moving back and forth never loses
-        your place. A preview shelf on the right shows the selected item with actions and metadata.
-        Folder headers offer sibling-folder menus for sideways jumps, and column widths are
-        remembered per folder.
+        your place. A preview shelf on the right shows the selected item with actions and metadata,
+        and the final <strong>Item Info</strong> column gathers kind, size, dates, title, author,
+        artist, album, dimensions, duration, tags, comments, path and folder contents. Column
+        headers show item counts (including selected/total) and offer sibling-folder menus for
+        sideways jumps; column widths are remembered per folder, and a single click immediately
+        refreshes Preview and Details.
       </p>
 
       <figure>
@@ -246,6 +249,8 @@
       <ul>
         <li><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> opens or focuses Kestrel from anywhere; <kbd>Win</kbd>+<kbd>E</kbd> still opens File Explorer. A lightweight helper keeps the shortcut alive after you close the window and starts with Windows.</li>
         <li>Taskbar Jump List entries for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.</li>
+        <li>New-menu templates that work offline without an office suite: Bitmap, Word (<code>.docx</code>), PowerPoint (<code>.pptx</code>), Excel (<code>.xlsx</code>), ZIP, Folder, Shortcut and Text Document.</li>
+        <li>Sort and View menus with Sort by / Group by submenus, plus per-column header menus in Details for sorting, grouping, selection, fitting, resetting widths and hiding columns.</li>
         <li>Shell context menus with Kestrel’s actions plus a delta-only “Show more options” for classic verbs, so commands are never duplicated.</li>
         <li>Drives with capacity bars and native drive tools, mapped SMB drives, detected cloud sync roots, WSL distro shortcuts, native properties/sharing/history bridges, and a default-file-manager hook.</li>
         <li>Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict choices Replace, Skip, Keep Both, Merge and apply-to-all; undo/redo and a crash-recovery journal.</li>
@@ -254,7 +259,9 @@
 
       <h2 id="limits">Where File Explorer still fits</h2>
       <p>
-        Kestrel is honest about gaps. In-app MTP browsing for phones and portable devices is
+        Kestrel is honest about gaps. Volume Hub volume discovery and disk-image inspection are
+        read-only — browsing files inside an OS-unmounted volume, copying files out and writing
+        to drives are not available yet; in-app MTP browsing for phones and portable devices is
         deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is
         installed and RAR creation is not supported; folder compare is a read-only preview, not a
         two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or

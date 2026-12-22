@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-19.
+- Generated from the rendered page on 2026-12-22.
 
 ---
 
@@ -24,7 +24,7 @@ Kestrel is a native file manager for Windows 11 and Linux built from scratch wit
 | Tabs & split view | Tear a tab into a new window, reopen closed tabs, restore a session, or split two independent panes. | `Ctrl`+`T` · `Ctrl`+`Shift`+`D` |
 
 ## Columns you can drill through
-In Columns view, each folder opens the next column to the right. Press `←` and the parent column selects the child you came from, so moving back and forth never loses your place. A preview shelf on the right shows the selected item with actions and metadata. Folder headers offer sibling-folder menus for sideways jumps, and column widths are remembered per folder.
+In Columns view, each folder opens the next column to the right. Press `←` and the parent column selects the child you came from, so moving back and forth never loses your place. A preview shelf on the right shows the selected item with actions and metadata, and the final **Item Info** column gathers kind, size, dates, title, author, artist, album, dimensions, duration, tags, comments, path and folder contents. Column headers show item counts (including selected/total) and offer sibling-folder menus for sideways jumps; column widths are remembered per folder, and a single click immediately refreshes Preview and Details.
 ![Kestrel Columns view drilling from Users into Documents, Projects and plan.md, with a preview shelf on the right.](https://kestrel.rajatmalik.dev/screenshots/views-columns.webp)
 *Columns view in Kestrel with the preview shelf open on plan.md. Real capture of the production UI using the built-in demo file set.*
 
@@ -45,13 +45,15 @@ Previews cover images (with rotate/undo), PDFs through the bundled PDF.js viewer
 Finder flow is only half the story. Kestrel keeps the Windows file-management muscle:
 - `Win`+`Shift`+`E` opens or focuses Kestrel from anywhere; `Win`+`E` still opens File Explorer. A lightweight helper keeps the shortcut alive after you close the window and starts with Windows.
 - Taskbar Jump List entries for New Window, New Tab, Home, Desktop, Documents, Downloads, Pictures, Settings and recent places.
+- New-menu templates that work offline without an office suite: Bitmap, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`), ZIP, Folder, Shortcut and Text Document.
+- Sort and View menus with Sort by / Group by submenus, plus per-column header menus in Details for sorting, grouping, selection, fitting, resetting widths and hiding columns.
 - Shell context menus with Kestrel’s actions plus a delta-only “Show more options” for classic verbs, so commands are never duplicated.
 - Drives with capacity bars and native drive tools, mapped SMB drives, detected cloud sync roots, WSL distro shortcuts, native properties/sharing/history bridges, and a default-file-manager hook.
 - Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict choices Replace, Skip, Keep Both, Merge and apply-to-all; undo/redo and a crash-recovery journal.
 - Linux is a first-class target too: Wayland first with X11 supported, XDG launchers, portals, GVFS mounts/eject and freedesktop Trash with Put Back. AppImage, .deb and .rpm packages come from the same release workflow.
 
 ## Where File Explorer still fits
-Kestrel is honest about gaps. In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
+Kestrel is honest about gaps. Volume Hub volume discovery and disk-image inspection are read-only — browsing files inside an OS-unmounted volume, copying files out and writing to drives are not available yet; in-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
 
 ### Keep reading
 - [How to choose a private, offline file manager for Windows 11](https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/)

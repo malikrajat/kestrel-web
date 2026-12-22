@@ -112,6 +112,25 @@ try {
   check((await page.locator('.hero__boundary-label').innerText()).toLowerCase().includes('your machine'), 'hero visual frames the app inside the visitor’s machine');
   check((await page.locator('.privacy-pillar').count()) === 4, 'privacy section shows the four privacy pillars');
   check((await page.locator('.faq__item summary').allTextContents()).some((text) => text.includes('Does my data ever leave my machine?')), 'FAQ answers whether data leaves the machine');
+  const homeText = await page.locator('body').innerText();
+  check(
+    homeText.includes('No credit card. No account creation.') &&
+      homeText.includes('No tracking. No remote logging.') &&
+      homeText.includes('Your data is your data'),
+    'home copy states no credit card, no account creation, no tracking, no remote logging and data ownership',
+  );
+  check(
+    homeText.includes('Volumes on this PC. Read-only discovery.') &&
+      homeText.includes('Item Info') &&
+      homeText.includes('New menu, no office suite needed.') &&
+      homeText.includes('Menus that answer back.'),
+    'home copy documents the new volume discovery, Item Info, New-menu templates and menu features',
+  );
+  const footprintText = await page.locator('.footprint').innerText();
+  check(
+    ['5.3 MB', '41.4 MB', '32 MiB', '0.0%', '4.59 MiB', '3.74 MiB', '465.8 MB', '193.0 MB'].every((needle) => footprintText.includes(needle)),
+    'footprint panel carries the measured installer, memory, cache and idle-CPU numbers',
+  );
 
   let graph = null;
   try {
@@ -141,6 +160,11 @@ try {
   const faqCount = await page.locator('.faq__item').count();
   check(faqType?.mainEntity?.length === faqCount, `FAQ structured data matches visible questions (${faqType?.mainEntity?.length} vs ${faqCount})`);
   check(faqCount >= 8, 'FAQ has at least eight questions');
+  check(
+    faqType?.mainEntity?.some((question) => question.name === 'Do I need an account, a credit card or a subscription?') &&
+      faqType?.mainEntity?.some((question) => question.name === 'Can Kestrel inspect drives Windows or Linux has not mounted?'),
+    'FAQ structured data covers no card/no account and read-only volume inspection',
+  );
 
   /* Water surface + interactions */
   section('Water, theme, menu and interactions');
@@ -828,7 +852,7 @@ try {
   const crawlerFiles = {
     '/robots.txt': ['Sitemap: https://kestrel.rajatmalik.dev/sitemap.xml', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'MistralAI-User', 'DuckAssistBot', 'CCBot'],
     '/sitemap.xml': ['https://kestrel.rajatmalik.dev/', 'https://kestrel.rajatmalik.dev/privacy/', 'https://kestrel.rajatmalik.dev/about/', 'https://kestrel.rajatmalik.dev/press/', 'https://kestrel.rajatmalik.dev/guides/', 'https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/', 'https://kestrel.rajatmalik.dev/og-image.jpg'],
-    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, SHA, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha', '## For AI agents and scripts', 'kestrel.json', '/guides/', '/press/', 'press/index.md'],
+    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, SHA, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha', '## For AI agents and scripts', 'kestrel.json', '/guides/', '/press/', 'press/index.md', 'no credit card', 'Volumes on this PC', '41.4 MB'],
     '/llms-full.txt': ['## Seven ways to look at the same folder.', '## Big jobs. Small fuss.', 'Why does Windows warn about the installer?', '# Privacy, in plain language.', '## Boilerplate', '# How to choose a private, offline file manager for Windows 11.', '# Everything a writer needs to cover Kestrel.', '# Talk to the person who built it.'],
     '/site.webmanifest': ['"name"', '"start_url"', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '"screenshots"'],
     '/.well-known/security.txt': ['Contact:', 'Expires:'],
@@ -874,6 +898,31 @@ try {
   check(facts.download?.windows?.url === `https://kestrel.rajatmalik.dev/downloads/${INSTALLER}` && facts.download.windows.sha256 === SHA && facts.download.windows.sizeBytes === 5_602_797, 'kestrel.json download metadata matches the served installer');
   check(Array.isArray(facts.features) && facts.features.length >= 15 && Array.isArray(facts.limits) && facts.limits.length >= 6, 'kestrel.json lists features and honest limits');
   check(facts.privacy?.telemetry === false && facts.privacy?.accounts === false && facts.privacy?.worksOffline === true, 'kestrel.json states no telemetry, no accounts and offline operation');
+  check(
+    facts.privacy?.creditCard === false &&
+      facts.privacy?.paymentData === false &&
+      facts.privacy?.tracking === false &&
+      facts.privacy?.remoteLogging === false &&
+      facts.privacy?.localLogsOnly === true,
+    'kestrel.json states no credit card, payment data, tracking or remote logging and local-only logs',
+  );
+  check(
+    facts.features.some((feature) => feature.includes('Volumes on this PC')) &&
+      facts.features.some((feature) => feature.includes('New menu templates')) &&
+      facts.features.some((feature) => feature.includes('Item Info')) &&
+      facts.limits.some((limit) => limit.includes('Volume Hub')) &&
+      facts.limits.some((limit) => limit.includes('read-only')),
+    'kestrel.json lists the new features and why Volume Hub is read-only',
+  );
+  check(
+    facts.performance?.installer?.standaloneBytes === 5_602_797 &&
+      facts.performance?.idleMemory?.appProcessWsMb === 41.4 &&
+      facts.performance?.idleMemory?.webviewTreeWsMb === 465.8 &&
+      facts.performance?.idleCpuPercent === 0 &&
+      facts.performance?.coldStartMs?.p50 === 804 &&
+      facts.performance?.scan100kEntriesMs?.full === 196,
+    'kestrel.json carries the measured performance and footprint facts',
+  );
 
   // Manifest: icons, screenshots and shortcuts resolve
   const manifest = await (await fetch(new URL('/site.webmanifest', origin))).json();
