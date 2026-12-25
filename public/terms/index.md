@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/terms/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-22.
+- Generated from the rendered page on 2026-12-25.
 
 ---
 
@@ -30,7 +30,7 @@ Product descriptions on this site are drawn from Kestrel's source code, document
 
 ## Third-party links and services
 Links to GitHub, rajatmalik.dev, LinkedIn, npm and other sites are offered for convenience. Those sites are operated by other people and have their own terms and privacy policies; the Kestrel project does not control them and is not responsible for their content or availability. When you download from GitHub Releases, use GitHub's service under GitHub's terms.
-The [contact form](https://kestrel.rajatmalik.dev/contact/) is the one part of this site that relies on other companies: hCaptcha provides the spam check and Web3Forms delivers the message to the project's inbox. Their services are subject to their own terms and privacy policies, and the [privacy notice](https://kestrel.rajatmalik.dev/privacy/#contact-form) explains what each receives. Nothing is sent to either service unless you open the contact page and use the form.
+Website measurement and the [contact form](https://kestrel.rajatmalik.dev/contact/) rely on other companies: Google Tag Manager (Google, container GTM-N7MLV3HZ) loads the measurement tags configured in it, Cloudflare Web Analytics counts visits, hCaptcha provides the spam check and Web3Forms delivers the message to the project's inbox. Their services are subject to their own terms and privacy policies, and the [privacy notice](https://kestrel.rajatmalik.dev/privacy/) explains what each receives. Nothing is sent to hCaptcha or Web3Forms unless you open the contact page and use the form.
 
 ## Names, marks and licences
 The Kestrel name, the Kestrel folder-and-wing logo, the site design and the site's original text and illustrations are © 2026 Rajat Malik, except for the open-source components and typefaces noted here. The Kestrel application's source code is MIT licensed; that licence does not grant rights to use the Kestrel name or logo to imply endorsement of a modified product. Journalists and reviewers may use the logo, screenshots and boilerplate in the [press & media kit](https://kestrel.rajatmalik.dev/press/) to refer to Kestrel, with credit to “Kestrel — kestrel.rajatmalik.dev”.
@@ -39,7 +39,7 @@ The Kestrel name, the Kestrel folder-and-wing logo, the site design and the site
 - **Trademarks:** Windows, File Explorer, Microsoft Store, macOS, Finder, AirDrop, Linux, GitHub, npm and LinkedIn are names or trademarks of their respective owners. Kestrel is an independent project and is not affiliated with, sponsored by or endorsed by any of them.
 
 ## Privacy
-How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site sets no cookies and runs no analytics; only the contact page's form uses third-party services (hCaptcha and Web3Forms); and the app sends no telemetry, has no accounts, no credit card and no tracking or remote logging, and keeps your files on your computer.
+How the site and the app handle data is explained in the [privacy notice](https://kestrel.rajatmalik.dev/privacy/). In short: Kestrel is completely private and works offline — your data never leaves your machine. This site uses Google Tag Manager (which loads measurement tags that may set cookies) and Cloudflare Web Analytics to count visits, and the contact form uses hCaptcha and Web3Forms; the app itself sends no telemetry, has no analytics or accounts, no credit card, and no tracking or remote logging, and keeps your files on your computer.
 
 ## Changes and contact
 These terms may be updated as the site and the app evolve; the effective date at the top will change when they do. Nothing in these terms limits rights you have under mandatory consumer law where you live. Questions can go through the [contact page](https://kestrel.rajatmalik.dev/contact/) or the public [issue tracker](https://github.com/malikrajat/kestrel/issues).

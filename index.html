@@ -66,6 +66,7 @@
 
     <!-- Applies the saved theme (and water preference) before first paint. -->
     <script src="/theme.js"></script>
+    <script src="/tag-manager.js"></script>
 
     <script type="application/ld+json">
       {
@@ -97,7 +98,7 @@
               "height": 630,
               "caption": "Kestrel — Completely private. Completely offline. On your machine."
             },
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-25",
             "inLanguage": "en"
           },
           {
@@ -1415,12 +1416,15 @@
               </article>
               <article class="card card--glow card--spot privacy-card" data-reveal data-spotlight>
                 <span class="card__icon card__icon--gold" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-shield" /></svg></span>
-                <h3>This site counts nothing.</h3>
+                <h3>This site counts visits, openly.</h3>
                 <p>
-                  No analytics, no cookies, no ad scripts, no third-party fonts — this page loads
-                  only its own files. The <a href="/contact/">contact page</a> is the one exception:
-                  its form uses Web3Forms and hCaptcha only when you choose to write. Your theme
-                  and water preference are kept in <code>localStorage</code>.
+                  The pages load Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare Web Analytics
+                  to measure visits; tags in the container may set cookies and receive standard
+                  request data. The water effect and demos run locally, and the
+                  <a href="/contact/">contact page</a> adds Web3Forms and hCaptcha only when you
+                  choose to write. Your theme and water preference stay in
+                  <code>localStorage</code>. Full details are in the
+                  <a href="/privacy/">privacy notice</a>.
                 </p>
               </article>
             </div>
@@ -2122,7 +2126,7 @@ cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
 
         <div class="share-strip" aria-labelledby="share-title">
           <div class="share-strip__copy">
-            <strong id="share-title">No ads. No trackers. Just word of mouth.</strong>
+            <strong id="share-title">No ads. No social scripts. Just word of mouth.</strong>
             <span>If Kestrel earns a place on your machine, pass the link to someone who still cares where their files live.</span>
           </div>
           <div class="share-strip__actions">
@@ -2139,7 +2143,7 @@ cd kestrel &amp;&amp; pnpm install &amp;&amp; pnpm tauri:build</code></pre>
 
         <div class="footer__bottom">
           <span>© 2026 Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" target="_blank" rel="noopener">Rajat Malik</a></span>
-          <span>No analytics, no cookies, no ads. Your files never leave your machine.</span>
+          <span>No ads. Website analytics are disclosed in the <a href="/privacy/">privacy notice</a>. Your files never leave your machine.</span>
         </div>
 
         <nav class="footer__legal" aria-label="Legal and site">

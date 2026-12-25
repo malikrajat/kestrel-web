@@ -1,21 +1,21 @@
 # Privacy, in plain language.
 
-> Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. No account, no credit card, no tracking, no telemetry, no remote logging — local-only app data, and the few optional network and contact-form services explained.
+> Kestrel's privacy promise in plain language: the app is completely private and offline with no account, credit card, tracking or telemetry; this website's Google Tag Manager and contact-form services are explained.
 
 - Canonical URL: https://kestrel.rajatmalik.dev/privacy/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-22.
+- Generated from the rendered page on 2026-12-25.
 
 ---
 
 Privacy
-There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** There is no account, no credit card, no sign-up, no tracking and no remote logging. The home page and every document load only their own files and run no analytics; the contact page's form uses two named services only when you choose to write. The app keeps your files, settings, tags, local diagnostic logs and index on your own computer.
+There are two things to explain here: this website and the Kestrel application. The short version: **Kestrel is completely private and completely offline — your data never leaves your machine.** The app has no account, credit card, sign-up, tracking or remote logging. The website itself loads Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare Web Analytics to count visits, and its contact form uses two named services only when you choose to write. The app keeps your files, settings, tags, local diagnostic logs and index on your own computer.
 
 ## The short version
 - **No telemetry, analytics, advertising, tracking, remote logging, accounts or credit card** in Kestrel. There is no sign-up, login, payment detail, subscription or paid tier.
 - **Completely private, completely offline: your data never leaves your machine.** Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.
-- **No cookies, no analytics. Third parties only on the contact page.** Fonts, styles, scripts, screenshots and the installer are served from this domain. The contact form loads hCaptcha and submits through Web3Forms only when you open and use it.
+- **App: no cookies or analytics. Site: Google Tag Manager and Cloudflare Web Analytics.** The app contains no analytics or tracking. This website loads Google Tag Manager (which can load measurement tags that may set cookies) and Cloudflare's cookieless beacon; the contact form loads hCaptcha and submits through Web3Forms only when you open and use it. All three website services are detailed below.
 - **Local logs only, never uploaded.** Kestrel writes rotating diagnostic logs on your PC so problems can be diagnosed; nothing is sent automatically and diagnostics stay on your PC unless you choose to export and share them.
 - **Your data is your data.** It stays under your user profile under your control; you can export settings or delete the local folders at any time.
 - **Opt-in by default:** search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery asks for elevation only when you press the scan button.
@@ -28,20 +28,23 @@ This site stores three small preferences in `localStorage` so your choices survi
 - `kestrel-theme` — `light` or `dark`.
 - `kestrel-water` — whether the interactive water background is `on` or `off`.
 - `kestrel-keymap` — the keyboard preset shown in the shortcut preview.
-These values never leave your browser and are not sent to any server. Clearing site data in your browser removes them. The only other local storage is your browser's own cache of the files it downloaded to display the page.
+These values never leave your browser and are not sent to any server. Clearing site data in your browser removes them. Google Tag Manager and any measurement tags it loads may store first-party cookies (such as `_ga` and `_ga_…`) to distinguish visits, as described below.
 
-### No cookies, no analytics
-This site sets no cookies and runs no analytics, tag manager, advertising, heat-map, session-recording or A/B-testing tool. The home page and every document except the contact page load no third-party fonts, scripts, videos or iframes. The interactive water effect is drawn locally by your browser using WebGL on a single canvas; it sends no data anywhere. Share buttons are plain links to those networks’ own share pages, and the copy buttons use your own clipboard — nothing is sent to another site unless you choose a link.
+### Website measurement and cookies
+This site uses two third-party services to measure visits and see which pages are read:
+- **Google Tag Manager (Google LLC).** Every page loads a small local loader (`/tag-manager.js`) that loads `gtm.js` from `www.googletagmanager.com` for container `GTM-N7MLV3HZ`. Google Tag Manager loads the measurement tags configured in that container (for example, a Google Analytics tag), which may set first-party cookies such as `_ga` and `_ga_…` and receive standard request data — your IP address (which Google uses to derive approximate location), browser and device details, page URL, referrer and interaction events — to produce aggregate traffic reports for the site owner. Google processes this under its own [privacy policy](https://policies.google.com/privacy); see [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites). This site does not add advertising, remarketing, session-recording, heat-map or A/B-testing tags.
+- **Cloudflare Web Analytics (Cloudflare, Inc.).** The hosting provider injects its cookieless analytics beacon at the edge on every page. It does not set cookies or use client-side fingerprinting; Cloudflare processes standard request data to provide aggregate page-view statistics.
+You can block Google Tag Manager and Cloudflare's beacon with a browser setting, an ad/tracker blocker or by disabling JavaScript; every page remains readable and usable without them. The rest of the site — the interactive water effect, the query demo, the theme switch and copy buttons — runs locally. Fonts, styles, scripts, screenshots and the installer are served from this domain, apart from Google Tag Manager and Cloudflare's analytics beacon. Share buttons are plain links to those networks’ own share pages, and the copy buttons use your own clipboard — nothing is sent to another site unless you choose a link.
 
 ### The contact form
-The [contact page](https://kestrel.rajatmalik.dev/contact/) is the only part of this site that involves another company. Nothing is sent to either service until you choose to open that page or press *Send message*.
+The [contact page](https://kestrel.rajatmalik.dev/contact/) adds two more third-party services beyond the tag manager and analytics described above. Nothing is sent to hCaptcha or Web3Forms until you choose to open that page or press *Send message*.
 - **hCaptcha (Intuition Machines, Inc.).** Opening the contact page loads hCaptcha's script and challenge frame to tell people from bots. hCaptcha receives standard request data — such as your IP address, browser details and the page address — and may set its own storage or cookies inside its challenge frame. It is not loaded on any other page of this site.
 - **Web3Forms.** When you press *Send message*, the name, email address, optional phone number, message and hCaptcha token you entered are posted to Web3Forms (api.web3forms.com). Web3Forms emails them to the site owner at [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev) with your email address as the reply-to. Nothing is posted publicly, there is no mailing list and the message is kept only as long as needed to answer it.
 - **No JavaScript or blocked spam check?** Without JavaScript the form opens your own email app instead. If hCaptcha is blocked you can still try the form; if the service refuses it, email [contact@rajatmalik.dev](mailto:contact@rajatmalik.dev) directly.
 The form asks you not to send passwords, licence keys or private files. hCaptcha and Web3Forms handle their own data under their respective privacy policies ([hcaptcha.com/privacy](https://www.hcaptcha.com/privacy) and [web3forms.com/privacy](https://web3forms.com/privacy)).
 
 ### Hosting and downloads
-Like any website, the hosting provider that serves these static files may process standard request information — such as your IP address, user agent, requested URL, timestamp and referring page — to deliver the site and protect it from abuse. That information is handled under the hosting provider's own policy; the site owner does not use it to identify you and does not combine it with any other data. Downloading the Windows installer is a direct file download from this domain; the SHA-256 checksum printed on the home page lets you verify that the file you received is the file that was published.
+Like any website, the hosting provider that serves these static files (Cloudflare Pages) may process standard request information — such as your IP address, user agent, requested URL, timestamp and referring page — to deliver the site and protect it from abuse. Cloudflare Web Analytics, described above, is also injected by the host. That information is handled under Cloudflare's own policy; the site owner does not use it to identify you and does not combine it with any other data. Downloading the Windows installer is a direct file download from this domain; the SHA-256 checksum printed on the home page lets you verify that the file you received is the file that was published.
 
 ## The Kestrel app
 Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is built to keep your files and activity on your own computer. It does not require an account, credit card or a connection, and it contains no third-party analytics, advertising, tracking, session-recording, remote-logging or crash-reporting SDKs. It does not bundle a browser or execute remote code as part of its own interface.
@@ -85,12 +88,13 @@ Kestrel makes network requests only in the following cases:
 - Export settings as JSON, or reset individual sections / all settings, in **Settings → Advanced**.
 - Delete the data folders listed above at any time, or use **Export diagnostics** only when you decide to share a report.
 - Clear this website's local storage in your browser to remove its theme, water and keymap preferences.
+- Block or delete measurement cookies (such as `_ga`) in your browser, or use an ad/tracker blocker, to stop website measurement.
 
 ## Children and sensitive data
-Kestrel does not knowingly collect personal information from anyone, including children. It does not process payment data, health data, location data or biometric data.
+The Kestrel app does not knowingly collect personal information from anyone, including children, and does not process payment data, health data, location data or biometric data. The website's analytics are aggregate traffic measurements and are not directed at children.
 
 ## International users
-Because Kestrel does not collect or transmit personal data to the developer, there is no international transfer of your data by the app. GitHub update requests and hosting-provider request logs are handled by those providers as described above.
+Because the Kestrel app does not collect or transmit personal data to the developer, there is no international transfer of app data. Website analytics and hosting-provider request data are processed by Google and Cloudflare as described above, which may involve processing outside your country.
 
 ## Changes and contact
 If this policy changes, the updated version will be published at this address with a new effective date and, where appropriate, noted in the app's release notes.

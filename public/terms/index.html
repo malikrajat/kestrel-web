@@ -42,6 +42,7 @@
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
+    <script src="/tag-manager.js"></script>
     <link rel="stylesheet" href="/legal/legal.css" />
     <script src="/legal/legal.js" defer></script>
     <script type="application/ld+json">
@@ -77,7 +78,7 @@
             "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/terms/#breadcrumb" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-25",
             "inLanguage": "en"
           }
         ]
@@ -113,7 +114,7 @@
       <p class="doc__eyebrow">Terms</p>
       <h1>Terms, without the fine-print maze.</h1>
       <div class="doc__meta">
-        <span>Effective 19 December 2026 · updated 22 December 2026</span>
+        <span>Effective 19 December 2026 · updated 25 December 2026</span>
         <span>Applies to kestrel.rajatmalik.dev</span>
         <span>Kestrel software is MIT licensed</span>
       </div>
@@ -216,11 +217,13 @@
         terms.
       </p>
       <p>
-        The <a href="/contact/">contact form</a> is the one part of this site that relies on other
-        companies: hCaptcha provides the spam check and Web3Forms delivers the message to the
-        project's inbox. Their services are subject to their own terms and privacy policies, and
-        the <a href="/privacy/#contact-form">privacy notice</a> explains what each receives.
-        Nothing is sent to either service unless you open the contact page and use the form.
+        Website measurement and the <a href="/contact/">contact form</a> rely on other companies:
+        Google Tag Manager (Google, container GTM-N7MLV3HZ) loads the measurement tags configured
+        in it, Cloudflare Web Analytics counts visits, hCaptcha provides the spam check and
+        Web3Forms delivers the message to the project's inbox. Their services are subject to their
+        own terms and privacy policies, and the <a href="/privacy/">privacy notice</a> explains
+        what each receives. Nothing is sent to hCaptcha or Web3Forms unless you open the contact
+        page and use the form.
       </p>
 
       <h2 id="ip">Names, marks and licences</h2>
@@ -255,10 +258,11 @@
       <p>
         How the site and the app handle data is explained in the
         <a href="/privacy/">privacy notice</a>. In short: Kestrel is completely private and works
-        offline — your data never leaves your machine. This site sets no cookies and runs no
-        analytics; only the contact page's form uses third-party services (hCaptcha and
-        Web3Forms); and the app sends no telemetry, has no accounts, no credit card and no
-        tracking or remote logging, and keeps your files on your computer.
+        offline — your data never leaves your machine. This site uses Google Tag Manager (which
+        loads measurement tags that may set cookies) and Cloudflare Web Analytics to count visits,
+        and the contact form uses hCaptcha and Web3Forms; the app itself sends no telemetry, has no
+        analytics or accounts, no credit card, and no tracking or remote logging, and keeps your
+        files on your computer.
       </p>
 
       <h2 id="changes">Changes and contact</h2>
@@ -280,7 +284,7 @@
           <a href="/about/">About this site</a>
           <a href="/contact/">Contact</a>
         </div>
-        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No analytics, no cookies, no ads.</p>
+        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No ads. See the <a href="/privacy/">privacy notice</a> for website analytics.</p>
       </footer>
     </main>
   </body>

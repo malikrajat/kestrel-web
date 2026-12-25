@@ -6,7 +6,7 @@
     <title>Privacy — Kestrel</title>
     <meta
       name="description"
-      content="Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. No account, no credit card, no tracking, no telemetry, no remote logging — local-only app data, and the few optional network and contact-form services explained."
+      content="Kestrel's privacy promise in plain language: the app is completely private and offline with no account, credit card, tracking or telemetry; this website's Google Tag Manager and contact-form services are explained."
     />
     <link rel="canonical" href="https://kestrel.rajatmalik.dev/privacy/" />
     <link rel="alternate" hreflang="en" href="https://kestrel.rajatmalik.dev/privacy/" />
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="Kestrel" />
     <meta property="og:locale" content="en" />
     <meta property="og:title" content="Privacy — Kestrel" />
-    <meta property="og:description" content="Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. No account, no credit card, no telemetry, no tracking, no remote logging." />
+    <meta property="og:description" content="Kestrel's privacy promise in plain language: the app is completely private and offline with no tracking or telemetry; the website's Google Tag Manager and contact form are explained." />
     <meta property="og:url" content="https://kestrel.rajatmalik.dev/privacy/" />
     <meta property="og:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -42,6 +42,7 @@
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
+    <script src="/tag-manager.js"></script>
     <link rel="stylesheet" href="/legal/legal.css" />
     <script src="/legal/legal.js" defer></script>
     <script type="application/ld+json">
@@ -73,12 +74,12 @@
             "@id": "https://kestrel.rajatmalik.dev/privacy/#webpage",
             "url": "https://kestrel.rajatmalik.dev/privacy/",
             "name": "Privacy — Kestrel",
-            "description": "Kestrel's privacy promise in plain language: completely private, completely offline, on your machine. No account, no credit card, no tracking, no telemetry, no remote logging — local-only app data, and the few optional network and contact-form services explained.",
+            "description": "Kestrel's privacy promise in plain language: the app is completely private and offline with no account, credit card, tracking or telemetry; this website's Google Tag Manager and contact-form services are explained.",
             "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/privacy/#breadcrumb" },
             "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-25",
             "inLanguage": "en"
           }
         ]
@@ -114,19 +115,19 @@
       <p class="doc__eyebrow">Privacy</p>
       <h1>Privacy, in plain language.</h1>
       <div class="doc__meta">
-        <span>Effective 15 December 2026 · updated 22 December 2026</span>
+        <span>Effective 15 December 2026 · updated 25 December 2026</span>
         <span>Applies to kestrel.rajatmalik.dev and the Kestrel app</span>
-        <span>No cookies · no trackers</span>
+        <span>App: no trackers · Site: Google Tag Manager</span>
       </div>
 
       <p class="doc__lead">
         There are two things to explain here: this website and the Kestrel application. The short
         version: <strong>Kestrel is completely private and completely offline — your data never
-        leaves your machine.</strong> There is no account, no credit card, no sign-up, no tracking
-        and no remote logging. The home page and every document load only their own files and run
-        no analytics; the contact page's form uses two named services only when you choose to
-        write. The app keeps your files, settings, tags, local diagnostic logs and index on your
-        own computer.
+        leaves your machine.</strong> The app has no account, credit card, sign-up, tracking or
+        remote logging. The website itself loads Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare
+        Web Analytics to count visits, and its contact form uses two named services only when you
+        choose to write. The app keeps your files, settings, tags, local diagnostic logs and index
+        on your own computer.
       </p>
 
       <nav class="toc" aria-label="On this page">
@@ -148,7 +149,7 @@
       <ul>
         <li><strong>No telemetry, analytics, advertising, tracking, remote logging, accounts or credit card</strong> in Kestrel. There is no sign-up, login, payment detail, subscription or paid tier.</li>
         <li><strong>Completely private, completely offline: your data never leaves your machine.</strong> Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.</li>
-        <li><strong>No cookies, no analytics. Third parties only on the contact page.</strong> Fonts, styles, scripts, screenshots and the installer are served from this domain. The contact form loads hCaptcha and submits through Web3Forms only when you open and use it.</li>
+        <li><strong>App: no cookies or analytics. Site: Google Tag Manager and Cloudflare Web Analytics.</strong> The app contains no analytics or tracking. This website loads Google Tag Manager (which can load measurement tags that may set cookies) and Cloudflare's cookieless beacon; the contact form loads hCaptcha and submits through Web3Forms only when you open and use it. All three website services are detailed below.</li>
         <li><strong>Local logs only, never uploaded.</strong> Kestrel writes rotating diagnostic logs on your PC so problems can be diagnosed; nothing is sent automatically and diagnostics stay on your PC unless you choose to export and share them.</li>
         <li><strong>Your data is your data.</strong> It stays under your user profile under your control; you can export settings or delete the local folders at any time.</li>
         <li><strong>Opt-in by default:</strong> search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery asks for elevation only when you press the scan button.</li>
@@ -168,25 +169,54 @@
       </ul>
       <p>
         These values never leave your browser and are not sent to any server. Clearing site data in
-        your browser removes them. The only other local storage is your browser's own cache of the
-        files it downloaded to display the page.
+        your browser removes them. Google Tag Manager and any measurement tags it loads may store
+        first-party cookies (such as <code>_ga</code> and <code>_ga_…</code>) to distinguish visits,
+        as described below.
       </p>
 
-      <h3>No cookies, no analytics</h3>
+      <h3>Website measurement and cookies</h3>
       <p>
-        This site sets no cookies and runs no analytics, tag manager, advertising, heat-map,
-        session-recording or A/B-testing tool. The home page and every document except the contact
-        page load no third-party fonts, scripts, videos or iframes. The interactive water effect is
-        drawn locally by your browser using WebGL on a single canvas; it sends no data anywhere.
-        Share buttons are plain links to those networks’ own share pages, and the copy buttons use
-        your own clipboard — nothing is sent to another site unless you choose a link.
+        This site uses two third-party services to measure visits and see which pages are read:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Tag Manager (Google LLC).</strong> Every page loads a small local loader
+          (<code>/tag-manager.js</code>) that loads <code>gtm.js</code> from
+          <code>www.googletagmanager.com</code> for container <code>GTM-N7MLV3HZ</code>. Google Tag
+          Manager loads the measurement tags configured in that container (for example, a Google
+          Analytics tag), which may set first-party cookies such as <code>_ga</code> and
+          <code>_ga_…</code> and receive standard request data — your IP address (which Google uses
+          to derive approximate location), browser and device details, page URL, referrer and
+          interaction events — to produce aggregate traffic reports for the site owner. Google
+          processes this under its own
+          <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>; see
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google
+          uses information from sites that use its services</a>. This site does not add
+          advertising, remarketing, session-recording, heat-map or A/B-testing tags.
+        </li>
+        <li>
+          <strong>Cloudflare Web Analytics (Cloudflare, Inc.).</strong> The hosting provider injects
+          its cookieless analytics beacon at the edge on every page. It does not set cookies or use
+          client-side fingerprinting; Cloudflare processes standard request data to provide
+          aggregate page-view statistics.
+        </li>
+      </ul>
+      <p>
+        You can block Google Tag Manager and Cloudflare's beacon with a browser setting, an
+        ad/tracker blocker or by disabling JavaScript; every page remains readable and usable
+        without them. The rest of the site — the interactive water effect, the query demo, the
+        theme switch and copy buttons — runs locally. Fonts, styles, scripts, screenshots and the
+        installer are served from this domain, apart from Google Tag Manager and Cloudflare's
+        analytics beacon. Share buttons are plain links to those networks’ own share pages, and
+        the copy buttons use your own clipboard — nothing is sent to another site unless you
+        choose a link.
       </p>
 
       <h3 id="contact-form">The contact form</h3>
       <p>
-        The <a href="/contact/">contact page</a> is the only part of this site that involves another
-        company. Nothing is sent to either service until you choose to open that page or press
-        <em>Send message</em>.
+        The <a href="/contact/">contact page</a> adds two more third-party services beyond the
+        tag manager and analytics described above. Nothing is sent to hCaptcha or Web3Forms until
+        you choose to open that page or press <em>Send message</em>.
       </p>
       <ul>
         <li>
@@ -220,10 +250,11 @@
 
       <h3>Hosting and downloads</h3>
       <p>
-        Like any website, the hosting provider that serves these static files may process standard
-        request information — such as your IP address, user agent, requested URL, timestamp and
-        referring page — to deliver the site and protect it from abuse. That information is handled
-        under the hosting provider's own policy; the site owner does not use it to identify you and
+        Like any website, the hosting provider that serves these static files (Cloudflare Pages)
+        may process standard request information — such as your IP address, user agent, requested
+        URL, timestamp and referring page — to deliver the site and protect it from abuse.
+        Cloudflare Web Analytics, described above, is also injected by the host. That information
+        is handled under Cloudflare's own policy; the site owner does not use it to identify you and
         does not combine it with any other data. Downloading the Windows installer is a direct file
         download from this domain; the SHA-256 checksum printed on the home page lets you verify
         that the file you received is the file that was published.
@@ -388,19 +419,22 @@
         <li>Export settings as JSON, or reset individual sections / all settings, in <strong>Settings → Advanced</strong>.</li>
         <li>Delete the data folders listed above at any time, or use <strong>Export diagnostics</strong> only when you decide to share a report.</li>
         <li>Clear this website's local storage in your browser to remove its theme, water and keymap preferences.</li>
+        <li>Block or delete measurement cookies (such as <code>_ga</code>) in your browser, or use an ad/tracker blocker, to stop website measurement.</li>
       </ul>
 
       <h2 id="children">Children and sensitive data</h2>
       <p>
-        Kestrel does not knowingly collect personal information from anyone, including children. It
-        does not process payment data, health data, location data or biometric data.
+        The Kestrel app does not knowingly collect personal information from anyone, including
+        children, and does not process payment data, health data, location data or biometric data.
+        The website's analytics are aggregate traffic measurements and are not directed at children.
       </p>
 
       <h2 id="international">International users</h2>
       <p>
-        Because Kestrel does not collect or transmit personal data to the developer, there is no
-        international transfer of your data by the app. GitHub update requests and hosting-provider
-        request logs are handled by those providers as described above.
+        Because the Kestrel app does not collect or transmit personal data to the developer, there
+        is no international transfer of app data. Website analytics and hosting-provider request
+        data are processed by Google and Cloudflare as described above, which may involve processing
+        outside your country.
       </p>
 
       <h2 id="changes">Changes and contact</h2>
@@ -425,7 +459,7 @@
           <a href="/about/">About this site</a>
           <a href="/contact/">Contact</a>
         </div>
-        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No analytics, no cookies, no ads.</p>
+        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No ads. See the <a href="/privacy/">privacy notice</a> for website analytics.</p>
       </footer>
     </main>
   </body>

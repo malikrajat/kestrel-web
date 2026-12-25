@@ -13,7 +13,7 @@ import { ensurePreview } from './server.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const SITE_DATE = '2026-12-22';
+const SITE_DATE = '2026-12-25';
 const SITE = 'https://kestrel.rajatmalik.dev';
 
 const PAGES = [

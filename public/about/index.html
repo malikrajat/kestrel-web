@@ -43,6 +43,7 @@
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
+    <script src="/tag-manager.js"></script>
     <link rel="stylesheet" href="/legal/legal.css" />
     <script src="/legal/legal.js" defer></script>
     <script type="application/ld+json">
@@ -79,7 +80,7 @@
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/about/#breadcrumb" },
             "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-25",
             "inLanguage": "en"
           }
         ]
@@ -116,8 +117,8 @@
       <h1>A small site about a swift tool.</h1>
       <div class="doc__meta">
         <span>kestrel.rajatmalik.dev</span>
-        <span>Updated 22 December 2026</span>
-        <span>Static · no trackers</span>
+        <span>Updated 25 December 2026</span>
+        <span>Static · analytics disclosed</span>
       </div>
 
       <p class="doc__lead">
@@ -153,7 +154,7 @@
         <li><strong>Typefaces</strong><span>Inter for reading, Space Grotesk for display and JetBrains Mono for labels and keys. All three are bundled from this domain under the SIL Open Font License 1.1; their licence texts ship in <code>/fonts/</code>.</span></li>
         <li><strong>Screenshots</strong><span>Every product image in <code>/screenshots/</code> is a capture of the Kestrel production interface using its built-in demo file set, exported as WebP. The Content-view row anatomy, the Job Center and the Nearby Transfer pairing panel are labelled illustrations or schematics, not screenshots. The hero wraps the real capture in a decorative “your machine” boundary, privacy chips and a “Local only” bar label drawn in CSS and inline SVG — a visual metaphor, not an extra app feature.</span></li>
         <li><strong>Performance numbers</strong><span>Taken from the December 2026 Kestrel performance and footprint audit on a Windows 11 reference machine. The home page's “How these numbers were measured” panel explains the host, the full seven-process WebView2 memory total and the limits; the full methodology lives in the repository at <code>docs/qa/performance.md</code>.</span></li>
-        <li><strong>Privacy</strong><span>Completely private by design: no analytics, no cookies, no ads, no tracking, no remote logging. The home page and static documents load no third-party fonts, scripts or iframes; the <a href="/contact/">contact page</a> uses Web3Forms and hCaptcha only when you open and use its form. The only browser storage is three local preferences (theme, water on/off, and keyboard preset preview), described in the <a href="/privacy/">privacy notice</a> — your data never leaves your machine.</span></li>
+        <li><strong>Privacy</strong><span>The Kestrel app is private by design: no analytics, no cookies, no ads, no tracking and no remote logging inside the application. This website uses Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare Web Analytics to count visits; the home page and static documents load no third-party fonts, videos or iframes, and the <a href="/contact/">contact page</a> adds Web3Forms and hCaptcha only when you open and use its form. Browser storage is three local preferences (theme, water on/off, and keyboard preset preview) plus cookies that measurement tags in the Google Tag Manager container may set, described in the <a href="/privacy/">privacy notice</a> — your files never leave your machine.</span></li>
         <li><strong>Crawlers &amp; agents</strong><span>The site is static HTML readable without JavaScript, with a <a href="/sitemap.xml">sitemap</a> (including image captions), <a href="/robots.txt">robots.txt</a> that welcomes search and AI crawlers, <a href="/llms.txt">llms.txt</a>, a full plain-Markdown copy in <a href="/llms-full.txt">llms-full.txt</a>, Markdown mirrors of each document, and a machine-readable <a href="/kestrel.json">kestrel.json</a> fact sheet with the installer URL, byte size and SHA-256 digest. Structured data covers the app, author, FAQ, install steps, articles and press assets. An IndexNow key and script help search engines pick up new pages after deployment. There are no invented ratings, user counts or testimonials anywhere on this site.</span></li>
         <li><strong>Media &amp; sharing</strong><span>Social cards use one optimised 1200×630 JPEG with complete Open Graph and Twitter metadata on every indexable page. Screenshots are real WebP captures with responsive 720 px variants and dimensions on every <code>&lt;img&gt;</code>. The <a href="/press/">press &amp; media kit</a> collects boilerplate, honest caveats, logos, all captures and plain share links; <a href="/guides/">guides</a> cover private file management, Finder-style browsing, cloud-free Windows↔Linux transfer and developer copy tools.</span></li>
       </ul>
@@ -194,7 +195,7 @@
           <a href="/terms/">Terms</a>
           <a href="/contact/">Contact</a>
         </div>
-        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No analytics, no cookies, no ads.</p>
+        <p>© <span data-year>2026</span> Kestrel · MIT licensed · Built by <a href="https://rajatmalik.dev/" rel="noopener">Rajat Malik</a>. No ads. See the <a href="/privacy/">privacy notice</a> for website analytics.</p>
       </footer>
     </main>
   </body>

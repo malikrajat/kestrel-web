@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/transfer-files-windows-linux-without-cloud/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-22.
+- Generated from the rendered page on 2026-12-25.
 
 ---
 

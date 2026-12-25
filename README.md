@@ -24,7 +24,7 @@ npm install
 npm run dev        # local dev server at http://127.0.0.1:5173
 npm run build      # typecheck + production build -> dist/
 npm run preview    # serve dist/ at http://127.0.0.1:4174
-npm run audit      # 387 assertions against the built site in Chromium (needs build first)
+npm run audit      # 394 assertions against the built site in Chromium (needs build first)
 npm run llms       # regenerate public/llms-full.txt and every per-page index.md mirror (needs build + preview)
 npm run icons      # regenerate PWA/touch icons from public/favicon.svg (Chromium)
 npm run shots      # regenerate 720px WebP variants of the nine home screenshots (Chromium)
@@ -214,11 +214,14 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
   type, buttons, cards, windows), `sections.css` (per-section layout) and `responsive.css`
   (breakpoints). Static documents and the contact page share `public/legal/legal.css`, including the
   form styles. No CSS-in-JS.
-- **No third-party requests except Cloudflare Web Analytics and the contact form.** Inter, Space
-  Grotesk and JetBrains Mono are bundled under `public/fonts/` (SIL OFL 1.1). Cloudflare injects
-  its cookieless Web Analytics beacon at the edge on every page. Only `/contact/` loads hCaptcha
-  (and only posts to Web3Forms when the visitor submits), disclosed in the privacy notice, the
-  terms, the about colophon and the home privacy card.
+- **Third-party requests are limited to Google Tag Manager, analytics and the contact form.**
+  Inter, Space Grotesk and JetBrains Mono are bundled under `public/fonts/` (SIL OFL 1.1).
+  Google Tag Manager (`GTM-N7MLV3HZ`, loaded through `public/tag-manager.js` + `gtm.js` from
+  `googletagmanager.com`) loads the measurement tags configured in the container, which may set
+  cookies; Cloudflare injects its cookieless Web Analytics beacon at the edge on every page. Only
+  `/contact/` loads hCaptcha (and only posts to Web3Forms when the visitor submits). All of this
+  is disclosed in the privacy notice, the terms, the about colophon and the home privacy card.
+  The app itself still has no analytics, cookies or tracking.
 - **Theme before first paint.** `public/theme.js` runs synchronously in `<head>` and sets
   `data-theme` from `localStorage` (`kestrel-theme`) or the system preference. The static documents
   share the same key.
@@ -263,6 +266,7 @@ the maker, and never buy reviews/stars or post the same link where self-promotio
 | `public/kestrel.json` | Machine-readable fact sheet: download URL, size, SHA-256, platforms, features, limits, privacy flags, measured performance/footprint data, methodology and links |
 | `public/*/index.md`, `public/guides/*/index.md` | Generated Markdown mirrors of privacy, terms, about, press, guides hub + four guides, and contact |
 | `public/site.webmanifest` | Install metadata, 192/512/maskable icons, wide screenshots and shortcuts |
+| `public/tag-manager.js` | Google Tag Manager (`GTM-N7MLV3HZ`) loader; external so the CSP needs no `'unsafe-inline'` |
 | `public/og-image.jpg` | 1200×630 JPEG social card (~128 KB; water rings, real Columns capture, measured stats, no version) |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180), `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png`, `icons/icon-256.png` | Brand icons from the app/vector |
 | `public/<32-hex>.txt` | IndexNow verification key, discovered by `tools/indexnow.mjs` and checked by the audit |
@@ -289,16 +293,18 @@ The site is a static directory (`dist/`) intended for **Cloudflare Pages** on th
 - **Headers:** `public/_headers` is copied to `dist/_headers`; Pages applies it and never serves it.
   The general rule sets HSTS (host-only, no `includeSubDomains`), `X-Frame-Options: DENY`, `nosniff`,
   `Referrer-Policy`, a closed `Permissions-Policy` and a CSP that allows only self plus Cloudflare
-  Web Analytics (`script-src 'self' https://static.cloudflareinsights.com`; inline styles allowed for
-  small custom properties; `connect-src 'self' https://cloudflareinsights.com`). A `/contact*` block
-  detaches that policy and adds only hCaptcha (`script-src`, `frame-src`, `style-src`, `connect-src`,
+  Web Analytics, Google Tag Manager and the Google Analytics endpoints its tags may use
+  (`script-src 'self' https://static.cloudflareinsights.com https://*.googletagmanager.com`;
+  inline styles allowed for small custom properties; `img-src` and `connect-src` allow the Google
+  endpoints and `connect-src 'self' https://cloudflareinsights.com`). A `/contact*` block detaches
+  that policy and adds only hCaptcha (`script-src`, `frame-src`, `style-src`, `connect-src`,
   `worker-src blob:`) plus `https://api.web3forms.com` for submissions; `form-action` includes
-  `mailto:` for the no-JS form. Both policies allow the Cloudflare beacon, which the edge injects on
-  every page.
+  `mailto:` for the no-JS form. Both policies allow the Cloudflare beacon and Google Tag Manager,
+  which are injected/loaded on every page.
 - **Download headers:** `/downloads/*` is served with `Content-Disposition: attachment` and a one-day
   cache. Hashed `/assets/*` and `/fonts/*` are cached for a year as immutable; screenshots and icons
-  for 30 days; `legal.js`/`legal.css`, `theme.js`, `llms*.txt`, `kestrel.json`, `sitemap.xml` and
-  `robots.txt` for 1 hour–1 day.
+  for 30 days; `legal.js`/`legal.css`, `theme.js`, `tag-manager.js`, `llms*.txt`, `kestrel.json`,
+  `sitemap.xml` and `robots.txt` for 1 hour–1 day.
 - **Environment:** `.env` carries `VITE_WEB3FORMS_ACCESS_KEY` (public routing key). Override in
   `.env.local` or the Pages build environment if a dedicated key is created.
 - **Domain:** bind `kestrel.rajatmalik.dev` to the Pages project. `public/CNAME` is kept for hosts
@@ -316,18 +322,21 @@ npm run indexnow                # submit all sitemap URLs via IndexNow (key file
 
 The audit applies the general `_headers` CSP in Chromium to the home, press, guide and privacy
 pages and fails on any console error; verify the real headers with the curl check above after
-deploy. Only the home page, documents and contact page are loaded from this origin except on
-`/contact/`, and Cloudflare injects its Web Analytics beacon at the edge on every page, so the
-general CSP names only Cloudflare Insights and the contact rule adds hCaptcha/Web3Forms.
+deploy. Pages load from this origin plus Google Tag Manager on every page (which may load Google
+Analytics tags from the container) and Cloudflare Web Analytics injected at the edge; the contact
+rule additionally allows hCaptcha and Web3Forms.
 
 ---
 
 ## Checks
 
 `npm run build` runs `tsc --noEmit` then Vite (home + contact entries). `npm run audit` drives the
-built site in Chromium and asserts **387 checks**:
+built site in Chromium and asserts **394 checks**:
 
-- clean load: no console errors, failed requests or third-party requests on the home page;
+- clean load: no console errors, failed requests or unexpected third-party requests on the home
+  page (Google Tag Manager and analytics hosts are stubbed and verified), the Google Search
+  Console verification meta tag, Google Tag Manager loader + `dataLayer` `gtm.js` event +
+  `gtm.js` request, and the home privacy card's measurement disclosure;
 - one `h1`, a privacy-led hero headline, the on-machine promise, the hero "your machine" boundary
   label, no-credit-card/no-account/no-tracking/no-remote-logging copy, the new feature cards
   (New-menu templates, menus, Item Info, read-only Volume Hub), the measured footprint panel
@@ -349,7 +358,8 @@ built site in Chromium and asserts **387 checks**:
   checksum copy to clipboard and copy-link share button, FAQ open/close;
 - static documents (privacy, terms, about, press, guides hub, all four guides, 404): titles, one
   h1, canonical, description, JPEG social card, Markdown mirror link, breadcrumb/page structured
-  data, image dimensions and loading, axe-core WCAG A/AA in dark and light, 360px overflow, and
+  data, image dimensions and loading, axe-core WCAG A/AA in dark and light, 360px overflow,
+  tag-manager loader on every document, the privacy notice's Google Tag Manager disclosure, and
   every internal document link responding 200;
 - press-kit copy button copies the boilerplate and restores its label;
 - contact page: fields, checkbox honeypot, mailto fallback action, hCaptcha widget mounted, theme
@@ -373,9 +383,9 @@ built site in Chromium and asserts **387 checks**:
   privacy flags and measured performance/footprint facts, `site.webmanifest` icons/screenshots/
   shortcuts, `security.txt`, responsive 720px variants, `og-image.jpg` size + real JPEG 1200×630
   dimensions, the IndexNow key file, and `_headers` directives (general CSP self + Cloudflare
-  Insights, contact CSP detached with only hCaptcha, Web3Forms and Cloudflare Insights, HSTS, cache
-  rules), plus a simulated general-CSP run across home, press, a guide and privacy with zero console
-  errors.
+  Insights + Google Tag Manager and the Google Analytics endpoints, contact CSP detached with only
+  hCaptcha, Web3Forms, Cloudflare Insights and Google Tag Manager, HSTS, cache rules), plus a
+  simulated general-CSP run across home, press, a guide and privacy with zero console errors.
 
 ---
 
@@ -400,10 +410,11 @@ public/
   privacy/ terms/ about/ press/ contact/   static documents + generated index.md if a source page
   guides/                  guides hub + 4 guides, each with generated index.md
   theme.js                 pre-paint theme + water preference bootstrap
+  tag-manager.js           Google Tag Manager loader (GTM-N7MLV3HZ)
   robots.txt sitemap.xml llms.txt llms-full.txt kestrel.json site.webmanifest _headers CNAME
   apple-touch-icon.png 404.html og-image.jpg favicon.svg favicon.ico <32-hex-indexnow>.txt
 tools/
-  audit.mjs                Playwright + axe audit of the built site (387 checks)
+  audit.mjs                Playwright + axe audit of the built site (394 checks)
   make-llms-full.mjs       regenerates llms-full.txt + per-page Markdown mirrors
   make-icons.mjs           regenerates 180/192/512/maskable icons from favicon.svg
   make-responsive-shots.mjs  regenerates 720px WebP screenshot variants
@@ -424,7 +435,7 @@ tools/
   structured data must stay version-free.
 - To refresh the generated Markdown after editing pages, run `npm run build && npm run llms &&
   npm run build && npm run audit`. `tools/make-llms-full.mjs` carries `SITE_DATE` (currently
-  `2026-12-22`); bump it when content changes. Markdown mirrors and `llms-full.txt` are generated;
+  `2026-12-25`); bump it when content changes. Markdown mirrors and `llms-full.txt` are generated;
   never hand-edit them. In CI, the `llms` step must leave `public/llms-full.txt` and every
   `index.md` mirror unchanged.
 - When adding a page: add it to `PAGES` in `tools/make-llms-full.mjs`, `public/sitemap.xml`, the
@@ -447,6 +458,12 @@ tools/
 - The water shader palette lives at the top of `scene()` in `src/water.ts`; light/dark factors are the
   `uLight` values in the same function. The floating hint copy/markup is `[data-water-hint]` in
   `index.html`, styled in `src/styles/sections.css`, dismissed in `src/main.ts`.
+- Google Tag Manager lives in `public/tag-manager.js` (container `GTM-N7MLV3HZ`) and is loaded
+  by every HTML page; the CSP in `public/_headers` allows `googletagmanager.com` and the Google
+  Analytics endpoints that container tags may use. Measurement tags (such as GA4) are configured
+  in the GTM container, not in this repository. The audit stubs those hosts so it stays offline
+  and deterministic. Keep the privacy notice, home privacy card, terms, about colophon and
+  `llms.txt` in sync if the container's tags change.
 - Share links/copy live in the footer `.share-strip` (`index.html` + `src/main.ts`), press page
   share row (`public/press/index.html`) and `public/legal/legal.js` (copy targets + native share).
   Keep the privacy notice in sync if a share feature ever adds a network request — it should not.

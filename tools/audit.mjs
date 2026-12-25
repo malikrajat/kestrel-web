@@ -30,6 +30,8 @@ function section(title) {
   console.log(`\n— ${title}`);
 }
 const near = (value, limit) => value <= limit + 1;
+const GTM_ID = 'GTM-N7MLV3HZ';
+const TAG_URL = /^https:\/\/(?:[^/]+\.)?(?:googletagmanager\.com|google-analytics\.com|analytics\.google\.com)\//i;
 
 const server = await ensurePreview();
 const origin = new URL(server.url).origin;
@@ -43,11 +45,23 @@ function watch(page, sink) {
   page.on('requestfailed', (request) => sink.failed.push(`${request.method()} ${request.url()}`));
   page.on('request', (request) => {
     const url = request.url();
-    if (/^https?:/i.test(url) && new URL(url).origin !== origin) sink.external.push(url);
+    if (!/^https?:/i.test(url) || new URL(url).origin === origin) return;
+    if (TAG_URL.test(url)) sink.tagManager.push(url);
+    else sink.external.push(url);
   });
 }
 function newSink() {
-  return { console: [], errors: [], failed: [], external: [] };
+  return { console: [], errors: [], failed: [], external: [], tagManager: [] };
+}
+async function stubTagManager(context) {
+  await context.route(TAG_URL, async (route) => {
+    const url = route.request().url();
+    if (/\/gtm\.js/.test(url)) {
+      await route.fulfill({ status: 200, contentType: 'application/javascript', body: `/* tag stub for the audit (${GTM_ID}) */` });
+    } else {
+      await route.fulfill({ status: 204, contentType: 'text/plain', body: '' });
+    }
+  });
 }
 function cleanSink(sink) {
   return sink.console.length === 0 && sink.errors.length === 0 && sink.failed.length === 0 && sink.external.length === 0;
@@ -63,6 +77,7 @@ try {
   section('Home page (desktop, dark)');
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark' });
   await desktop.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await stubTagManager(desktop);
   const page = await desktop.newPage();
   const sink = newSink();
   watch(page, sink);
@@ -92,8 +107,14 @@ try {
     installSteps: Array.from(document.querySelectorAll('.install-steps li')).map((item) => item.textContent?.replace(/\s+/g, ' ').trim() ?? ''),
     shareLinks: Array.from(document.querySelectorAll('.share-strip a')).map((link) => link.getAttribute('href') ?? ''),
     shareTitle: document.querySelector('.share-strip__copy strong')?.textContent?.trim() ?? '',
+    googleSiteVerification: document.querySelector('meta[name="google-site-verification"]')?.getAttribute('content') ?? '',
+    tagManagerLoader: Boolean(document.querySelector('script[src="/tag-manager.js"]')),
+    tagManagerData: Array.isArray(window.dataLayer) && window.dataLayer.some((entry) => entry && entry.event === 'gtm.js' && 'gtm.start' in entry),
   }));
   check(meta.title.startsWith('Kestrel —'), 'home title names Kestrel');
+  check(meta.googleSiteVerification === 'lTgQD1uJlZUR7Iqd2vCEJ54on_Gtxdhb-zX2o-NGDJQ', 'home carries the Google Search Console verification meta tag');
+  check(meta.tagManagerLoader && meta.tagManagerData, 'home loads Google Tag Manager (GTM-N7MLV3HZ) through the local loader');
+  check(sink.tagManager.some((url) => url.includes(`googletagmanager.com/gtm.js?id=${GTM_ID}`)), 'home requests gtm.js for GTM-N7MLV3HZ');
   check(meta.description.length > 110 && meta.description.length <= 165, `home meta description is present and search-sized (${meta.description.length} chars)`);
   check(meta.canonical === 'https://kestrel.rajatmalik.dev/', 'home canonical URL');
   check(meta.h1s === 1, 'exactly one h1 on home');
@@ -126,6 +147,7 @@ try {
       homeText.includes('Menus that answer back.'),
     'home copy documents the new volume discovery, Item Info, New-menu templates and menu features',
   );
+  check(homeText.includes('Google Tag Manager') && homeText.includes('Cloudflare Web Analytics'), 'home privacy card discloses website measurement');
   const footprintText = await page.locator('.footprint').innerText();
   check(
     ['5.3 MB', '41.4 MB', '32 MiB', '0.0%', '4.59 MiB', '3.74 MiB', '465.8 MB', '193.0 MB'].every((needle) => footprintText.includes(needle)),
@@ -348,7 +370,7 @@ try {
   check(overflows.length === 0, `no horizontal page overflow at 10 widths (${overflows.join('; ')})`);
   await page.setViewportSize({ width: 1440, height: 1000 });
 
-  check(cleanSink(sink), `no console errors, failed requests or third-party requests on home: ${describeSink(sink)}`);
+  check(cleanSink(sink), `no console errors, failed requests or unexpected third-party requests on home: ${describeSink(sink)}`);
   await desktop.close();
 
   /* ====================================================================== *
@@ -356,6 +378,7 @@ try {
    * ====================================================================== */
   section('Mobile (390 × 844)');
   const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+  await stubTagManager(mobileCtx);
   const mobile = await mobileCtx.newPage();
   const mSink = newSink();
   watch(mobile, mSink);
@@ -398,6 +421,7 @@ try {
    * ====================================================================== */
   section('Reduced motion');
   const reduceCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await stubTagManager(reduceCtx);
   const reduced = await reduceCtx.newPage();
   const rSink = newSink();
   watch(reduced, rSink);
@@ -453,10 +477,12 @@ try {
   ];
   const docsCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
   await docsCtx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await stubTagManager(docsCtx);
   const docPage = await docsCtx.newPage();
   const docSink = newSink();
   watch(docPage, docSink);
   let docsOk = true;
+  let docsTagManagerOk = true;
   const allDocLinks = new Set();
   for (const [path, expectedTitle, hasCanonical] of docs) {
     const res = await docPage.goto(new URL(path, origin).href, { waitUntil: 'networkidle' });
@@ -476,7 +502,9 @@ try {
       fontOk: document.fonts.check('16px Inter'),
       text: document.body.innerText,
       links: Array.from(new Set(Array.from(document.querySelectorAll('a[href^="/"]')).map((a) => a.getAttribute('href')))),
+      tagManager: Boolean(document.querySelector('script[src="/tag-manager.js"]')),
     }));
+    if (!info.tagManager) docsTagManagerOk = false;
     check(res?.status() === 200, `${path} responds 200`);
     check(info.title === expectedTitle, `${path} title is "${expectedTitle}" (got "${info.title}")`);
     check(info.h1 === 1, `${path} has one h1`);
@@ -517,6 +545,7 @@ try {
       }
     }
     if (path === '/404.html') check(info.robots.includes('noindex'), '404 page is noindex');
+    if (path === '/privacy/') check(info.text.includes('Google Tag Manager') && info.text.includes('GTM-N7MLV3HZ'), 'privacy notice discloses Google Tag Manager and its container ID');
     check(near(info.over, 0), `${path} has no desktop overflow (${info.over}px)`);
     const axeDoc = await new AxeBuilder({ page: docPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     check(axeDoc.violations.length === 0, `${path} has no axe violations: ${axeDoc.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`);
@@ -537,6 +566,7 @@ try {
     }
   }
   check(docLinksOk, `all ${allDocLinks.size} internal document links respond 200`);
+  check(docsTagManagerOk, 'every static document loads the tag-manager.js loader');
   // Theme toggle on documents + persistence to the home page
   // Press-kit copy buttons copy boilerplate and restore their label.
   await docPage.goto(new URL('/press/', origin).href, { waitUntil: 'networkidle' });
@@ -555,7 +585,7 @@ try {
   await docPage.goto(server.url, { waitUntil: 'networkidle' });
   check((await docPage.evaluate(() => document.documentElement.dataset.theme)) === themeAfter, 'document theme choice carries to the home page');
   check((await docPage.evaluate(() => localStorage.getItem('kestrel-theme'))) === themeAfter, 'document theme choice is stored under the shared key');
-  check(cleanSink(docSink), `documents load cleanly with no third-party requests: ${describeSink(docSink)}`);
+  check(cleanSink(docSink), `documents load cleanly with no unexpected third-party requests: ${describeSink(docSink)}`);
   await docsCtx.close();
 
   /* ====================================================================== *
@@ -570,6 +600,7 @@ try {
     host === 'api.web3forms.com' ||
     host === 'web3forms.com';
   const contactCtx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark' });
+  await stubTagManager(contactCtx);
   const contact = await contactCtx.newPage();
   const contactExternal = [];
   const contactConsole = [];
@@ -581,7 +612,7 @@ try {
   contact.on('request', (request) => {
     const url = request.url();
     if (!/^https?:/i.test(url)) return;
-    if (new URL(url).origin !== origin && !allowedContactHost(new URL(url).hostname)) contactExternal.push(url);
+    if (new URL(url).origin !== origin && !allowedContactHost(new URL(url).hostname) && !TAG_URL.test(url)) contactExternal.push(url);
   });
 
   const contactRes = await contact.goto(new URL('/contact/', origin).href, { waitUntil: 'domcontentloaded' });
@@ -611,9 +642,11 @@ try {
       jsonLd: document.querySelector('script[type="application/ld+json"]')?.textContent ?? '',
       links: Array.from(new Set(Array.from(document.querySelectorAll('a[href^="/"]')).map((a) => a.getAttribute('href')))),
       over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      tagManager: Boolean(document.querySelector('script[src="/tag-manager.js"]')),
     };
   });
   check(contactMeta.title === 'Contact — Kestrel', `contact title is "Contact — Kestrel" (got "${contactMeta.title}")`);
+  check(contactMeta.tagManager, 'contact page loads the tag-manager.js loader');
   check(contactMeta.ogImage === 'https://kestrel.rajatmalik.dev/og-image.jpg' && contactMeta.twitterImage === contactMeta.ogImage, 'contact page uses the shared JPEG social card');
   check(contactMeta.markdown === '/contact/index.md', 'contact page links its Markdown mirror');
   let contactGraph = null;
@@ -852,7 +885,7 @@ try {
   const crawlerFiles = {
     '/robots.txt': ['Sitemap: https://kestrel.rajatmalik.dev/sitemap.xml', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'MistralAI-User', 'DuckAssistBot', 'CCBot'],
     '/sitemap.xml': ['https://kestrel.rajatmalik.dev/', 'https://kestrel.rajatmalik.dev/privacy/', 'https://kestrel.rajatmalik.dev/about/', 'https://kestrel.rajatmalik.dev/press/', 'https://kestrel.rajatmalik.dev/guides/', 'https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/', 'https://kestrel.rajatmalik.dev/og-image.jpg'],
-    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, SHA, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha', '## For AI agents and scripts', 'kestrel.json', '/guides/', '/press/', 'press/index.md', 'no credit card', 'Volumes on this PC', '41.4 MB'],
+    '/llms.txt': ['# Kestrel', 'Windows power. Finder flow. Kestrel speed.', INSTALLER, SHA, 'contact@rajatmalik.dev', 'Web3Forms and hCaptcha', 'Google Tag Manager', '## For AI agents and scripts', 'kestrel.json', '/guides/', '/press/', 'press/index.md', 'no credit card', 'Volumes on this PC', '41.4 MB'],
     '/llms-full.txt': ['## Seven ways to look at the same folder.', '## Big jobs. Small fuss.', 'Why does Windows warn about the installer?', '# Privacy, in plain language.', '## Boilerplate', '# How to choose a private, offline file manager for Windows 11.', '# Everything a writer needs to cover Kestrel.', '# Talk to the person who built it.'],
     '/site.webmanifest': ['"name"', '"start_url"', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', '"screenshots"'],
     '/.well-known/security.txt': ['Contact:', 'Expires:'],
@@ -860,9 +893,9 @@ try {
     '/og-image.jpg': [],
     '/favicon.svg': ['<svg'],
     '/press/index.md': ['# Everything a writer needs to cover Kestrel.', '## Quick facts', '## Boilerplate', '## Screenshots', '## Share Kestrel'],
-    '/privacy/index.md': ['# Privacy, in plain language.', '## The short version', '### The contact form'],
-    '/terms/index.md': ['# Terms, without the fine-print maze.', '## Downloads, checksums and release status'],
-    '/about/index.md': ['# A small site about a swift tool.', '## Why the water?'],
+    '/privacy/index.md': ['# Privacy, in plain language.', '## The short version', '### The contact form', 'Google Tag Manager'],
+    '/terms/index.md': ['# Terms, without the fine-print maze.', '## Downloads, checksums and release status', 'Google Tag Manager'],
+    '/about/index.md': ['# A small site about a swift tool.', '## Why the water?', 'Google Tag Manager'],
     '/contact/index.md': ['# Talk to the person who built it.', 'contact@rajatmalik.dev', '## Other ways in'],
     '/guides/index.md': ['# Guides for calm, private file management.', 'How to transfer files between Windows and Linux without the cloud'],
     '/guides/private-file-manager-windows/index.md': ['# How to choose a private, offline file manager for Windows 11.', '## The seven-question checklist'],
@@ -1003,10 +1036,11 @@ try {
     check(
       generalCsp.includes('Content-Security-Policy:') &&
         generalCsp.includes("default-src 'self'") &&
-        generalCsp.includes("script-src 'self' https://static.cloudflareinsights.com;") &&
-        generalCsp.includes("connect-src 'self' https://cloudflareinsights.com;") &&
+        generalCsp.includes("script-src 'self' https://static.cloudflareinsights.com https://*.googletagmanager.com;") &&
+        generalCsp.includes("img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com;") &&
+        generalCsp.includes("connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;") &&
         !/hcaptcha|web3forms/i.test(generalCsp),
-      'general CSP stays self-only plus the Cloudflare Insights beacon',
+      'general CSP stays self plus Cloudflare Insights and Google Tag Manager',
     );
     check(
       contactCsp.includes('! Content-Security-Policy') &&
@@ -1015,9 +1049,12 @@ try {
         contactCsp.includes('https://api.web3forms.com') &&
         contactCsp.includes('https://static.cloudflareinsights.com') &&
         contactCsp.includes('https://cloudflareinsights.com') &&
+        contactCsp.includes('https://*.googletagmanager.com') &&
+        contactCsp.includes('https://*.google-analytics.com') &&
+        contactCsp.includes('https://*.analytics.google.com') &&
         contactCsp.includes("frame-src https://hcaptcha.com https://*.hcaptcha.com https://*.hcaptcha.net") &&
         contactCsp.includes("form-action 'self' mailto:"),
-      'contact CSP detaches the general policy and allows only hCaptcha, Web3Forms and Cloudflare Insights',
+      'contact CSP detaches the general policy and allows only hCaptcha, Web3Forms, Cloudflare Insights and Google Tag Manager',
     );
     const hsts = directives.split(/\r?\n/).find((line) => line.trim().startsWith('Strict-Transport-Security:')) ?? '';
     check(hsts.includes('max-age=31536000') && !/includeSubDomains/i.test(hsts), 'HSTS present without includeSubDomains');
@@ -1032,7 +1069,16 @@ try {
       .replace(/^Content-Security-Policy:\s*/, '');
     const cspCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await cspCtx.route('**/*', async (route) => {
-      if (!route.request().url().startsWith(origin)) return route.continue();
+      const url = route.request().url();
+      if (TAG_URL.test(url)) {
+        if (/\/gtm\.js/.test(url)) {
+          await route.fulfill({ status: 200, contentType: 'application/javascript', body: `/* tag stub for the audit (${GTM_ID}) */` });
+        } else {
+          await route.fulfill({ status: 204, contentType: 'text/plain', body: '' });
+        }
+        return;
+      }
+      if (!url.startsWith(origin)) return route.continue();
       const response = await route.fetch();
       await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': generalCspPolicy } });
     });
