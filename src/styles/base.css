@@ -76,6 +76,12 @@
   --success: #4ade80;
   --danger: #ff7c7c;
   --selection: rgba(77, 163, 255, 0.36);
+  --sponsor: #ea4aaa;
+  --sponsor-soft: rgba(234, 74, 170, 0.14);
+  --sponsor-line: rgba(234, 74, 170, 0.48);
+  --sponsor-text: #ffd9ee;
+  --sponsor-text-hover: #ffffff;
+  --sponsor-soft-hover: rgba(234, 74, 170, 0.24);
 
   --gradient: linear-gradient(108deg, #9be6ff 0%, #55adff 44%, #2a82f4 100%);
   --gradient-text: linear-gradient(100deg, #9be6ff 0%, #5bb6ff 42%, #ffd66b 96%);
@@ -146,6 +152,12 @@ html[data-theme='light'] {
   --success: #047857;
   --danger: #c62828;
   --selection: rgba(13, 100, 211, 0.22);
+  --sponsor: #b81f73;
+  --sponsor-soft: rgba(219, 39, 119, 0.1);
+  --sponsor-line: rgba(184, 31, 115, 0.44);
+  --sponsor-text: #7a0f4b;
+  --sponsor-text-hover: #5c0a38;
+  --sponsor-soft-hover: rgba(219, 39, 119, 0.18);
 
   --gradient: linear-gradient(108deg, #1b8bdd 0%, #0f63cf 52%, #0a4aa6 100%);
   --gradient-text: linear-gradient(100deg, #0878b8 0%, #0d64d3 45%, #a85f00 98%);
@@ -258,6 +270,10 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
   vertical-align: middle;
+}
+.icon--heart {
+  fill: currentColor;
+  stroke: none;
 }
 
 .sr-only {
@@ -469,6 +485,32 @@ html[data-theme='light'] .eyebrow {
   background-size: 100% 100%;
 }
 
+/* Highlighted key phrases (privacy, speed and new-feature callouts). */
+mark {
+  color: var(--text);
+  font-weight: 620;
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    rgba(255, 205, 84, 0.38) 42%,
+    rgba(255, 205, 84, 0.38) 94%,
+    transparent 94%
+  );
+  border-radius: 5px;
+  padding: 0.02em 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-theme='light'] mark {
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    rgba(236, 160, 34, 0.32) 42%,
+    rgba(236, 160, 34, 0.32) 94%,
+    transparent 94%
+  );
+}
+
 .micro {
   font-size: 0.82rem;
   line-height: 1.6;
@@ -639,6 +681,21 @@ html[data-theme='light'] .btn--primary:hover {
   border-color: var(--accent-line);
   background: var(--accent-soft);
   color: var(--text);
+}
+.btn--sponsor {
+  color: var(--sponsor-text);
+  background: var(--sponsor-soft);
+  border-color: var(--sponsor-line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn--sponsor:hover {
+  color: var(--sponsor-text-hover);
+  background: var(--sponsor-soft-hover);
+  border-color: var(--sponsor);
+}
+.btn--sponsor .icon--heart {
+  color: var(--sponsor);
 }
 .btn--shine {
   overflow: hidden;

@@ -29,12 +29,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. Fast. On your machine." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Terms — Kestrel" />
     <meta name="twitter:description" content="Terms for the Kestrel website and MIT-licensed open-source software." />
     <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline, fast file manager for Windows 11, Linux and macOS." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -78,7 +78,7 @@
             "isPartOf": { "@id": "https://kestrel.rajatmalik.dev/#website" },
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/terms/#breadcrumb" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-25",
+            "dateModified": "2026-12-26",
             "inLanguage": "en"
           }
         ]
@@ -114,7 +114,7 @@
       <p class="doc__eyebrow">Terms</p>
       <h1>Terms, without the fine-print maze.</h1>
       <div class="doc__meta">
-        <span>Effective 19 December 2026 · updated 25 December 2026</span>
+        <span>Effective 19 December 2026 · updated 26 December 2026</span>
         <span>Applies to kestrel.rajatmalik.dev</span>
         <span>Kestrel software is MIT licensed</span>
       </div>
@@ -161,9 +161,13 @@
       <p>
         The installer offered on this site is a local release-candidate build of Kestrel.
         The SHA-256 checksum shown next to the download matches the exact file served here, so you
-        can verify its integrity after downloading. At the time of writing this build is not
-        Authenticode code-signed and the Microsoft Store listing is still pending; Windows
-        SmartScreen or other security software may ask you to confirm before running it.
+        can verify its integrity after downloading. At the time of writing this Windows build is
+        not Authenticode code-signed and the Microsoft Store listing is still pending; Windows
+        SmartScreen or other security software may ask you to confirm before running it. The macOS
+        universal <code>.app</code>/<code>.dmg</code> is built from the same source on a Mac with
+        <code>pnpm dist:mac</code>; no signed or notarized macOS artifact is hosted on this page yet,
+        and unsigned local builds open via right-click, Open. Real-Mac hardware QA, Apple Developer
+        signing/notarization and VoiceOver checks remain manual release steps.
       </p>
       <div class="callout callout--gold">
         <p>
@@ -204,8 +208,10 @@
         produce different results. Comparisons against other file managers are architectural (no
         Electron, no bundled Chromium, no Node runtime), not third-party benchmarks. Where
         something is partial or not yet included — unsigned builds, pending Store identity,
-        English-only UI, read-only volume discovery without in-app browsing yet, deferred features
-        — the site says so.
+        English-only UI, read-only in-app browsing for APFS/NTFS/ext4/HFS+ (only FAT/exFAT can be
+        edited in-app, after explicit consent), gated encrypted-volume unlock and ext4/HFS+ write
+        helpers not shipped, deferred features, real-Mac interactive QA and Apple signing — the
+        site says so.
       </p>
 
       <h2 id="links">Third-party links and services</h2>
@@ -275,6 +281,10 @@
       </p>
 
       <footer class="doc-footer">
+        <a class="doc-sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Kestrel on GitHub Sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg>
+          Sponsor Kestrel on GitHub
+        </a>
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>

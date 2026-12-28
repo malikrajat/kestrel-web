@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Kestrel — file manager for Windows 11 and Linux",
+  "name": "Kestrel — fast, private file manager for Windows 11, Linux and macOS",
   "short_name": "Kestrel",
-  "description": "Completely private. Completely offline. On your machine. Your data never leaves your machine — Windows power. Finder flow. Kestrel speed.",
+  "description": "Completely private. Completely offline. Fast. On your machine. Your data stays on your local machine — Windows power. Finder flow. Kestrel speed.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
@@ -77,7 +77,7 @@
     {
       "name": "Download Kestrel",
       "short_name": "Download",
-      "description": "Get the Windows installer",
+      "description": "Download for Windows 11, Linux and macOS",
       "url": "/#download",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },

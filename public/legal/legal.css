@@ -38,6 +38,12 @@
   --gold: #ffcd54;
   --gold-soft: rgba(255, 205, 84, 0.1);
   --gold-line: rgba(255, 205, 84, 0.32);
+  --sponsor: #ea4aaa;
+  --sponsor-soft: rgba(234, 74, 170, 0.14);
+  --sponsor-line: rgba(234, 74, 170, 0.48);
+  --sponsor-text: #ffd9ee;
+  --sponsor-text-hover: #ffffff;
+  --sponsor-soft-hover: rgba(234, 74, 170, 0.24);
   --pill-bg: rgba(126, 200, 255, 0.08);
   --kbd-bg: rgba(6, 22, 42, 0.72);
   --nav-bg: rgba(4, 15, 30, 0.72);
@@ -63,6 +69,12 @@ html[data-theme='light'] {
   --gold: #965500;
   --gold-soft: rgba(236, 160, 34, 0.15);
   --gold-line: rgba(150, 85, 0, 0.28);
+  --sponsor: #b81f73;
+  --sponsor-soft: rgba(219, 39, 119, 0.1);
+  --sponsor-line: rgba(184, 31, 115, 0.44);
+  --sponsor-text: #7a0f4b;
+  --sponsor-text-hover: #5c0a38;
+  --sponsor-soft-hover: rgba(219, 39, 119, 0.18);
   --pill-bg: rgba(255, 255, 255, 0.6);
   --kbd-bg: rgba(255, 255, 255, 0.8);
   --nav-bg: rgba(243, 250, 255, 0.82);
@@ -1032,6 +1044,36 @@ html[data-theme='light'] .btn {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
+.doc-sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.44rem 0.88rem;
+  border-radius: var(--pill);
+  border: 1px solid var(--sponsor-line);
+  background: var(--sponsor-soft);
+  color: var(--sponsor-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.doc-sponsor svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: var(--sponsor);
+  stroke: none;
+}
+.doc-sponsor:hover {
+  border-color: var(--sponsor);
+  background: var(--sponsor-soft-hover);
+  color: var(--sponsor-text-hover);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
 .doc-footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -1072,6 +1114,27 @@ html[data-theme='light'] .btn {
 .btn--ghost:hover {
   border-color: var(--accent-2);
   box-shadow: none;
+}
+.btn--sponsor,
+html[data-theme='light'] .btn--sponsor {
+  color: var(--sponsor-text) !important;
+  background: var(--sponsor-soft) !important;
+  border: 1px solid var(--sponsor-line);
+  box-shadow: none;
+}
+.btn--sponsor:hover,
+html[data-theme='light'] .btn--sponsor:hover {
+  color: var(--sponsor-text-hover) !important;
+  background: var(--sponsor-soft-hover) !important;
+  border-color: var(--sponsor);
+  box-shadow: none;
+}
+.btn--sponsor svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: var(--sponsor);
+  stroke: none;
 }
 .btn--sm {
   padding: 0.5rem 0.95rem;

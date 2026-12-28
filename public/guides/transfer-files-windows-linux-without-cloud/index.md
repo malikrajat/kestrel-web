@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/transfer-files-windows-linux-without-cloud/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-25.
+- Generated from the rendered page on 2026-12-26.
 
 ---
 
@@ -26,17 +26,17 @@ None of these is “best” for every job. If you just want to push a project fo
 - **Off by default.** A fresh Kestrel install is not discoverable. You turn Nearby Transfer on per device in **Settings → Nearby Transfer** or from the Nearby panel.
 - **Same LAN only.** Devices discover each other with a UDP broadcast on port 47823, then connect directly. There is no cloud relay, no account and no internet step.
 - **Mutual TLS with ephemeral certificates.** Each transfer uses a fresh TLS connection, verified by a six-digit pairing code shown on the devices. Confirm the code before accepting.
-- **Works across platforms.** Windows to Linux, Linux to Windows and Linux to Linux all use the same protocol (implemented with rustls in Kestrel’s transfer crate).
+- **Works across platforms.** Windows to Linux, Linux to Windows, Windows to macOS, Linux to macOS and Linux to Linux all use the same open LAN protocol (implemented with rustls in Kestrel’s transfer crate). Windows, Linux and macOS builds of Kestrel can pair with each other.
 - **You stay in control.** The receiver sees the sender and an item summary and chooses Accept or Decline, with an optional destination folder (Downloads by default) and an optional “Always allow this device.”
 - **Visible jobs.** Sending, receiving, pausing and cancelling appear in the Job Center with progress. Cancelled or failed transfers clean up partial `.part` files.
 
 ## Step by step: send a folder
-- **Install Kestrel on both machines.** On Windows 11 grab the [installer](https://kestrel.rajatmalik.dev/#download) (unsigned release candidate; verify the SHA-256 first). On Linux use an AppImage, `.deb` or `.rpm` from the release workflow, or [build from source](https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md).
+- **Install Kestrel on both machines.** On Windows 11 grab the [installer](https://kestrel.rajatmalik.dev/#download) (unsigned release candidate; verify the SHA-256 first). On Linux use an AppImage, `.deb` or `.rpm` from the release workflow, or [build from source](https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md). On macOS 11+ build the universal `.app` + `.dmg` with `pnpm dist:mac` (Apple Silicon + Intel); local builds are unsigned unless Apple Developer signing/notarization is configured.
 - **Put both devices on the same trusted network.** A home router or phone hotspot is typical. Guest Wi-Fi networks that isolate clients from each other will block discovery.
 - **Enable Nearby Transfer on both devices.** Open Settings → Nearby Transfer (or the Nearby panel) and turn discoverability on. Nothing is discoverable until you do this.
 - **Choose the file or folder and pick Share → Send via Nearby Transfer.** Kestrel looks for visible devices on the LAN.
 - **Confirm the six-digit pairing code.** Check that the code shown during pairing matches on both screens before continuing. If you are receiving, review the sender and item summary and choose Accept.
-- **Allow the firewall on private networks.** The first time, Windows Defender Firewall (or your Linux firewall) may ask. Allow Kestrel on private networks, and let UDP 47823 and the direct transfer port through if prompted.
+- **Allow the firewall on private/local networks.** The first time, Windows Defender Firewall, the macOS firewall or your Linux firewall may ask. Allow Kestrel on private or local networks, and let UDP 47823 and TCP 47824 transfer through if prompted.
 - **Watch or steer the job.** Progress, speed, pause, resume and cancel live in the Job Center. When it finishes, the files are in the destination folder you chose.
 
 ## What “encrypted, LAN-only” means
@@ -54,4 +54,4 @@ That also sets the boundary: Nearby Transfer is for devices on the same local ne
 - [How to choose a private, offline file manager for Windows 11](https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/)
 - [Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks](https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/)
 - [Nearby Transfer on the home page](https://kestrel.rajatmalik.dev/#nearby) · [Common questions](https://kestrel.rajatmalik.dev/#faq)
-**Send files across your desk, not across the internet.** Kestrel is free, MIT licensed and local by default on Windows 11 and Linux.
+**Send files across your desk, not across the internet.** Kestrel is free, MIT licensed and local by default on Windows 11, Linux and macOS 11+.

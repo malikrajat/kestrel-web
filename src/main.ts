@@ -511,7 +511,7 @@ copyButton?.addEventListener('click', async () => {
  * ========================================================================== */
 
 const shareUrl = 'https://kestrel.rajatmalik.dev/';
-const shareTitle = 'Kestrel — Completely private. Completely offline. On your machine.';
+const shareTitle = 'Kestrel - Completely private. Completely offline. Fast. On your machine.';
 const nativeShareButton = $<HTMLButtonElement>('[data-share-native]');
 if (nativeShareButton) {
   if (typeof navigator.share === 'function') {

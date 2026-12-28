@@ -29,12 +29,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. Fast. On your machine." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to transfer files between Windows and Linux without the cloud" />
     <meta name="twitter:description" content="USB, SMB, SFTP, Syncthing or LAN-only Nearby Transfer — without a cloud account." />
     <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline, fast file manager for Windows 11, Linux and macOS." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -76,7 +76,7 @@
             "headline": "How to transfer files between Windows and Linux without the cloud",
             "description": "Practical ways to move files between a Windows 11 PC and a Linux machine on the same network without a cloud account, including Kestrel's opt-in Nearby Transfer and its limits.",
             "datePublished": "2026-12-19",
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-26",
             "inLanguage": "en",
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
             "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" },
@@ -118,7 +118,7 @@
       <p class="doc__eyebrow">Guide · Windows ↔ Linux</p>
       <h1>Move files between Windows and Linux without the cloud.</h1>
       <div class="doc__meta">
-        <span>Updated 22 December 2026</span>
+        <span>Updated 26 December 2026</span>
         <span>7 min read</span>
         <span>Same LAN · no account · no relay</span>
       </div>
@@ -192,19 +192,19 @@
         <li><strong>Off by default.</strong> A fresh Kestrel install is not discoverable. You turn Nearby Transfer on per device in <strong>Settings → Nearby Transfer</strong> or from the Nearby panel.</li>
         <li><strong>Same LAN only.</strong> Devices discover each other with a UDP broadcast on port 47823, then connect directly. There is no cloud relay, no account and no internet step.</li>
         <li><strong>Mutual TLS with ephemeral certificates.</strong> Each transfer uses a fresh TLS connection, verified by a six-digit pairing code shown on the devices. Confirm the code before accepting.</li>
-        <li><strong>Works across platforms.</strong> Windows to Linux, Linux to Windows and Linux to Linux all use the same protocol (implemented with rustls in Kestrel’s transfer crate).</li>
+        <li><strong>Works across platforms.</strong> Windows to Linux, Linux to Windows, Windows to macOS, Linux to macOS and Linux to Linux all use the same open LAN protocol (implemented with rustls in Kestrel’s transfer crate). Windows, Linux and macOS builds of Kestrel can pair with each other.</li>
         <li><strong>You stay in control.</strong> The receiver sees the sender and an item summary and chooses Accept or Decline, with an optional destination folder (Downloads by default) and an optional “Always allow this device.”</li>
         <li><strong>Visible jobs.</strong> Sending, receiving, pausing and cancelling appear in the Job Center with progress. Cancelled or failed transfers clean up partial <code>.part</code> files.</li>
       </ul>
 
       <h2 id="steps">Step by step: send a folder</h2>
       <ol>
-        <li><strong>Install Kestrel on both machines.</strong> On Windows 11 grab the <a href="/#download">installer</a> (unsigned release candidate; verify the SHA-256 first). On Linux use an AppImage, <code>.deb</code> or <code>.rpm</code> from the release workflow, or <a href="https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md" rel="noopener">build from source</a>.</li>
+        <li><strong>Install Kestrel on both machines.</strong> On Windows 11 grab the <a href="/#download">installer</a> (unsigned release candidate; verify the SHA-256 first). On Linux use an AppImage, <code>.deb</code> or <code>.rpm</code> from the release workflow, or <a href="https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md" rel="noopener">build from source</a>. On macOS 11+ build the universal <code>.app</code> + <code>.dmg</code> with <code>pnpm dist:mac</code> (Apple Silicon + Intel); local builds are unsigned unless Apple Developer signing/notarization is configured.</li>
         <li><strong>Put both devices on the same trusted network.</strong> A home router or phone hotspot is typical. Guest Wi-Fi networks that isolate clients from each other will block discovery.</li>
         <li><strong>Enable Nearby Transfer on both devices.</strong> Open Settings → Nearby Transfer (or the Nearby panel) and turn discoverability on. Nothing is discoverable until you do this.</li>
         <li><strong>Choose the file or folder and pick Share → Send via Nearby Transfer.</strong> Kestrel looks for visible devices on the LAN.</li>
         <li><strong>Confirm the six-digit pairing code.</strong> Check that the code shown during pairing matches on both screens before continuing. If you are receiving, review the sender and item summary and choose Accept.</li>
-        <li><strong>Allow the firewall on private networks.</strong> The first time, Windows Defender Firewall (or your Linux firewall) may ask. Allow Kestrel on private networks, and let UDP 47823 and the direct transfer port through if prompted.</li>
+        <li><strong>Allow the firewall on private/local networks.</strong> The first time, Windows Defender Firewall, the macOS firewall or your Linux firewall may ask. Allow Kestrel on private or local networks, and let UDP 47823 and TCP 47824 transfer through if prompted.</li>
         <li><strong>Watch or steer the job.</strong> Progress, speed, pause, resume and cancel live in the Job Center. When it finishes, the files are in the destination folder you chose.</li>
       </ol>
 
@@ -249,7 +249,7 @@
       </ul>
 
       <div class="cta-box">
-        <p><strong>Send files across your desk, not across the internet.</strong> Kestrel is free, MIT licensed and local by default on Windows 11 and Linux.</p>
+        <p><strong>Send files across your desk, not across the internet.</strong> Kestrel is free, MIT licensed and local by default on Windows 11, Linux and macOS 11+.</p>
         <div class="btn-row">
           <a class="btn" href="/#download">Download Kestrel <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/guides/">All guides</a>
@@ -257,6 +257,10 @@
       </div>
 
       <footer class="doc-footer">
+        <a class="doc-sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Kestrel on GitHub Sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg>
+          Sponsor Kestrel on GitHub
+        </a>
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>

@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/terms/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-25.
+- Generated from the rendered page on 2026-12-26.
 
 ---
 
@@ -17,7 +17,7 @@ Kestrel is free and open-source software released under the **MIT License**. The
 The application is a file manager: it can copy, move, rename, replace and delete files when you ask it to. Undo, Trash, conflict prompts and recovery journals are there to reduce the chance of mistakes, but no software can make file operations risk-free. Review confirmations, especially for permanent deletion and hard undo, before you approve them.
 
 ## Downloads, checksums and release status
-The installer offered on this site is a local release-candidate build of Kestrel. The SHA-256 checksum shown next to the download matches the exact file served here, so you can verify its integrity after downloading. At the time of writing this build is not Authenticode code-signed and the Microsoft Store listing is still pending; Windows SmartScreen or other security software may ask you to confirm before running it.
+The installer offered on this site is a local release-candidate build of Kestrel. The SHA-256 checksum shown next to the download matches the exact file served here, so you can verify its integrity after downloading. At the time of writing this Windows build is not Authenticode code-signed and the Microsoft Store listing is still pending; Windows SmartScreen or other security software may ask you to confirm before running it. The macOS universal `.app`/`.dmg` is built from the same source on a Mac with `pnpm dist:mac`; no signed or notarized macOS artifact is hosted on this page yet, and unsigned local builds open via right-click, Open. Real-Mac hardware QA, Apple Developer signing/notarization and VoiceOver checks remain manual release steps.
 Download Kestrel only from this site or from the project's GitHub repository. The project does not distribute modified installers, bundleware or ad-wrapped downloads. If a mirror asks you to install something extra, it is not from us.
 Automatic update checks are optional and can be turned off in Settings. When a GitHub release is published with a checksum, Kestrel verifies downloaded installers before you choose to install them. Future versions may add, change or remove features, and no particular release schedule or support period is promised.
 
@@ -26,7 +26,7 @@ This website is provided for information about Kestrel: what it does, where to d
 The site is provided “as is” and “as available”, without warranties of any kind. It may be unavailable, change or be updated at any time. The interactive search demo runs entirely in your browser on a fixed set of sample file names; it is an illustration of Kestrel's query language, not a live search of your computer.
 
 ## Accuracy and performance figures
-Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance and footprint numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Comparisons against other file managers are architectural (no Electron, no bundled Chromium, no Node runtime), not third-party benchmarks. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, read-only volume discovery without in-app browsing yet, deferred features — the site says so.
+Product descriptions on this site are drawn from Kestrel's source code, documentation and verification reports. Performance and footprint numbers on the home page come from the project's December 2026 audit on one reference Windows 11 machine (Intel Core i7-10850H, 32 GB RAM, SSD, 125% display scaling), with the release build and the noted fixtures. They are measurements, not guarantees: your hardware, storage, antivirus and folders will produce different results. Comparisons against other file managers are architectural (no Electron, no bundled Chromium, no Node runtime), not third-party benchmarks. Where something is partial or not yet included — unsigned builds, pending Store identity, English-only UI, read-only in-app browsing for APFS/NTFS/ext4/HFS+ (only FAT/exFAT can be edited in-app, after explicit consent), gated encrypted-volume unlock and ext4/HFS+ write helpers not shipped, deferred features, real-Mac interactive QA and Apple signing — the site says so.
 
 ## Third-party links and services
 Links to GitHub, rajatmalik.dev, LinkedIn, npm and other sites are offered for convenience. Those sites are operated by other people and have their own terms and privacy policies; the Kestrel project does not control them and is not responsible for their content or availability. When you download from GitHub Releases, use GitHub's service under GitHub's terms.

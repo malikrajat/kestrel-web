@@ -29,12 +29,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. Fast. On your machine." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Privacy — Kestrel" />
     <meta name="twitter:description" content="Kestrel's privacy promise in plain language: completely private, completely offline, on your machine." />
     <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline, fast file manager for Windows 11, Linux and macOS." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -79,7 +79,7 @@
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/privacy/#breadcrumb" },
             "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-25",
+            "dateModified": "2026-12-26",
             "inLanguage": "en"
           }
         ]
@@ -115,19 +115,19 @@
       <p class="doc__eyebrow">Privacy</p>
       <h1>Privacy, in plain language.</h1>
       <div class="doc__meta">
-        <span>Effective 15 December 2026 · updated 25 December 2026</span>
+        <span>Effective 15 December 2026 · updated 26 December 2026</span>
         <span>Applies to kestrel.rajatmalik.dev and the Kestrel app</span>
         <span>App: no trackers · Site: Google Tag Manager</span>
       </div>
 
       <p class="doc__lead">
         There are two things to explain here: this website and the Kestrel application. The short
-        version: <strong>Kestrel is completely private and completely offline — your data never
-        leaves your machine.</strong> The app has no account, credit card, sign-up, tracking or
-        remote logging. The website itself loads Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare
-        Web Analytics to count visits, and its contact form uses two named services only when you
-        choose to write. The app keeps your files, settings, tags, local diagnostic logs and index
-        on your own computer.
+        version: <strong>Kestrel is completely private, completely offline and fast — your data
+        stays on your local machine and never leaves it.</strong> The app has no account, credit
+        card, sign-up, tracking or remote logging. The website itself loads Google Tag Manager
+        (GTM-N7MLV3HZ) and Cloudflare Web Analytics to count visits, and its contact form uses two
+        named services only when you choose to write. The app keeps your files, settings, tags,
+        local diagnostic logs and index on your own computer.
       </p>
 
       <nav class="toc" aria-label="On this page">
@@ -148,11 +148,11 @@
       <h2 id="short">The short version</h2>
       <ul>
         <li><strong>No telemetry, analytics, advertising, tracking, remote logging, accounts or credit card</strong> in Kestrel. There is no sign-up, login, payment detail, subscription or paid tier.</li>
-        <li><strong>Completely private, completely offline: your data never leaves your machine.</strong> Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search and settings work with no network connection.</li>
+        <li><strong>Completely private, completely offline, completely yours: your data stays on your local machine.</strong> Kestrel does not upload files, file names, paths, contents, tags, comments or previews anywhere. Browsing, previews, file operations, archives, search, in-app volume browsing and settings work with no network connection. Kestrel runs on Windows 11, Linux and macOS (one universal app for Apple Silicon and Intel).</li>
         <li><strong>App: no cookies or analytics. Site: Google Tag Manager and Cloudflare Web Analytics.</strong> The app contains no analytics or tracking. This website loads Google Tag Manager (which can load measurement tags that may set cookies) and Cloudflare's cookieless beacon; the contact form loads hCaptcha and submits through Web3Forms only when you open and use it. All three website services are detailed below.</li>
         <li><strong>Local logs only, never uploaded.</strong> Kestrel writes rotating diagnostic logs on your PC so problems can be diagnosed; nothing is sent automatically and diagnostics stay on your PC unless you choose to export and share them.</li>
         <li><strong>Your data is your data.</strong> It stays under your user profile under your control; you can export settings or delete the local folders at any time.</li>
-        <li><strong>Opt-in by default:</strong> search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery asks for elevation only when you press the scan button.</li>
+        <li><strong>Opt-in by default:</strong> search indexing, content extraction and Nearby Transfer are off until you enable them. Raw volume discovery, opening an unmounted volume, enabling FAT/exFAT editing and using the optional system authorization prompt happen only when you choose that action.</li>
         <li><strong>One online feature is on by default:</strong> optional update checks against the public GitHub Releases API for the repository you configure. You can turn it off or clear the repository.</li>
       </ul>
 
@@ -262,21 +262,33 @@
 
       <h2 id="app">The Kestrel app</h2>
       <p>
-        Kestrel is a native desktop file manager for Windows 11 and newer and for Linux. It is
-        built to keep your files and activity on your own computer. It does not require an account,
-        credit card or a connection, and it contains no third-party analytics, advertising,
-        tracking, session-recording, remote-logging or crash-reporting SDKs. It does not bundle a
-        browser or execute remote code as part of its own interface.
+        Kestrel is a native desktop file manager for <strong>Windows 11 and newer</strong> (x64;
+        Arm64 best-effort), <strong>Linux</strong> (Wayland first, X11 supported) and
+        <strong>macOS 11+</strong> (one universal app for Apple Silicon and Intel). It is built to
+        keep your files and activity on your own computer. It does not require an account, credit
+        card or a connection, and it contains no third-party analytics, advertising, tracking,
+        session-recording, remote-logging or crash-reporting SDKs. It does not bundle a browser or
+        execute remote code as part of its own interface.
       </p>
       <p>
-        <strong>Volume discovery is read-only.</strong> The Volume Hub lists partitions and
-        fingerprints filesystems by reading partition tables and filesystem metadata; it never
-        writes to a drive and installs no kernel driver or FUSE layer. Raw discovery of a physical
-        disk can request Administrator or root through the normal operating-system prompt
-        (Windows UAC or Linux <code>pkexec</code>). The elevated helper writes its scan result to a
-        private temporary file with restricted permissions, the app reads and deletes it, and
-        nothing is uploaded. Without elevation, Kestrel falls back to the mount metadata the
-        operating system already provides.
+        <strong>Volume browsing is local and explicit.</strong> The Volume Hub reads partition
+        tables and filesystem metadata to list disks, partitions and disk images. Readable foreign
+        partitions open in Kestrel read-only by default: <strong>FAT12/16/32, exFAT, NTFS,
+        ext2/3/4, APFS (including child volumes), HFS+/HFSX, ISO 9660 and UDF</strong>. Only
+        <strong>FAT12/16/32 and exFAT</strong> can be edited in-app, and only after an explicit
+        per-session confirmation; dirty, hibernated or OS-mounted volumes stay read-only. NTFS,
+        ext2/3/4, APFS and HFS+ remain read-only in-app. Accessing a raw unmounted partition or
+        enabling editing can request elevation through the normal operating-system prompt (Windows
+        UAC, Linux <code>pkexec</code>, or macOS administrator authorization via
+        <code>osascript</code>). A one-shot helper serves only bounded ranges for the confirmed
+        volume, verifies device identity, and exits when the session closes; no kernel driver, FUSE
+        layer or background service is installed. Permanent deletes on raw volumes do not use
+        Trash, are not undoable and require a confirmation with count and size. Kestrel never
+        formats, partitions or repairs drives. Temporary preview, Open With and drag-out staging
+        copies are bounded (preview staging is capped at 64 MiB) and cleaned up automatically;
+        optional volume consent stores only a stable volume id when you tick “Remember for this
+        volume” (off by default), never passwords or file contents. Native OS mounts remain the
+        primary path when available.
       </p>
 
       <h2 id="stored">What Kestrel stores locally</h2>
@@ -332,12 +344,15 @@
         </table>
       </div>
       <p>
-        On Linux the equivalent files live under the XDG directories used by Kestrel
-        (<code>~/.config/kestrel</code>, <code>~/.local/share/kestrel</code>,
-        <code>~/.cache/kestrel</code>, <code>~/.local/state/kestrel/logs</code>). Portable mode
-        stores its data next to the application executable. You can delete these folders at any
-        time. Uninstalling the app removes the program but leaves your settings, tags and logs in
-        place unless you remove them yourself.
+        On <strong>Linux</strong> the equivalent files live under the XDG directories used by
+        Kestrel (<code>~/.config/kestrel</code>, <code>~/.local/share/kestrel</code>,
+        <code>~/.cache/kestrel</code>, <code>~/.local/state/kestrel/logs</code>). On
+        <strong>macOS</strong> they live under <code>~/Library/Application Support/Kestrel</code>
+        (settings, app database, search index, diagnostics), <code>~/Library/Caches/Kestrel</code>
+        (caches and staged previews) and <code>~/Library/Logs/Kestrel</code> (rotating logs).
+        Portable mode stores its data next to the application executable. You can delete these
+        folders at any time. Uninstalling the app removes the program but leaves your settings,
+        tags and logs in place unless you remove them yourself.
       </p>
 
       <h2 id="network">When Kestrel uses the network</h2>
@@ -349,22 +364,23 @@
           <strong>Settings → About &amp; Updates</strong> (default <code>malikrajat/kestrel</code>):
           <code>https://api.github.com/repos/&lt;owner&gt;/&lt;repo&gt;/releases/latest</code> for
           the Stable channel, or <code>.../releases?per_page=20</code> for the Beta channel. If a
-          newer release exists and you choose to download it (or automatic download is enabled),
-          Kestrel downloads the matching installer from
+          newer release exists and you choose to download it, Kestrel downloads the matching
+          installer or macOS universal <code>.dmg</code> from
           <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/releases/download/...</code> and
-          verifies its size and SHA-256 digest when one is published. GitHub receives your IP
-          address, the app's User-Agent (<code>Kestrel/&lt;version&gt;</code>) and standard request
-          metadata under GitHub's Privacy Statement. Kestrel sends no identifiers, file names or
-          usage data with these requests. You can disable automatic checks and downloads, or clear
-          the repository field, at any time.
+          verifies its size and SHA-256 digest when one is published. Nothing is downloaded or
+          installed automatically. GitHub receives your IP address, the app's User-Agent
+          (<code>Kestrel/&lt;version&gt;</code>) and standard request metadata under GitHub's
+          Privacy Statement. Kestrel sends no identifiers, file names or usage data with these
+          requests. You can turn update checks off or clear the repository field at any time.
         </li>
         <li>
           <strong>Nearby Transfer (optional, off by default).</strong> When you enable Nearby
           Transfer and send or receive files, Kestrel discovers devices on your local network using
-          UDP broadcast on port 47823 and connects directly to the chosen device over mutually
-          authenticated TLS. Files travel only between the two devices on your LAN; there is no
-          cloud relay, no internet service and no account. The discovery broadcast and transfer
-          connection are not used for anything else.
+          UDP broadcast on port 47823 and connects directly to the chosen device on TCP port 47824
+          over mutually authenticated TLS. Windows, Linux and macOS use the same protocol. Files
+          travel only between the two devices on your LAN; there is no cloud relay, no internet
+          service and no account. The discovery broadcast and transfer connection are not used for
+          anything else.
         </li>
         <li>
           <strong>Links you click.</strong> Buttons such as this website, the developer portfolio,
@@ -378,9 +394,11 @@
         </li>
         <li>
           <strong>Operations you start through your operating system.</strong> Network drives, SMB
-          shares and cloud placeholder files are handled by Windows or Linux and the provider
-          clients installed on your machine. Kestrel makes no cloud-provider API calls and stores
-          no cloud accounts.
+          shares and cloud placeholder files are handled by Windows, Linux or macOS (Finder network
+          mounts and the macOS Keychain for remembered credentials) and the provider clients
+          installed on your machine. Kestrel makes no cloud-provider API calls, does not link Apple
+          services such as iCloud authentication, AirDrop, Handoff or Continuity, and stores no
+          cloud accounts.
         </li>
       </ol>
 
@@ -407,7 +425,7 @@
       <ul>
         <li><strong>Internet (<code>internetClient</code>):</strong> used only for optional GitHub update checks and links you open.</li>
         <li><strong>Full trust (<code>runFullTrust</code>) on Windows/MSIX:</strong> Kestrel is a desktop file manager and needs normal access to the files and folders you browse, copy, move, tag or move to the Recycle Bin, and to local storage for its metadata database.</li>
-        <li><strong>Administrator / root elevation (optional, on demand, read-only):</strong> only when you press the Volume Hub scan button, the system UAC or <code>pkexec</code> prompt opens a one-shot helper that reads raw partition metadata to list devices. It writes nothing to any drive, leaves no background service and exits before the result is displayed.</li>
+        <li><strong>Administrator / root / macOS authorization (optional, on demand):</strong> only when you press the Volume Hub raw scan or open an action that needs raw disk access, the system UAC, <code>pkexec</code> or macOS administrator authorization prompt opens a one-shot helper that reads partition metadata or serves bounded ranges for the confirmed volume. It leaves no background service or kernel driver and exits when closed; volume passwords are sent only to the local helper, zeroized after the attempt and never logged or saved.</li>
         <li>Kestrel does not request camera, microphone, location, contacts, calendar, phone-call or background-task permissions.</li>
       </ul>
 
@@ -450,6 +468,10 @@
       </p>
 
       <footer class="doc-footer">
+        <a class="doc-sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Kestrel on GitHub Sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg>
+          Sponsor Kestrel on GitHub
+        </a>
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>

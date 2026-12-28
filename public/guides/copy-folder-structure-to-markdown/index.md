@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-25.
+- Generated from the rendered page on 2026-12-26.
 
 ---
 
@@ -61,4 +61,4 @@ That snippet is just an example of the kind of text you can paste. You can pair 
 - [Finder-style browsing on Windows 11: Columns, Quick Look, tags and Stacks](https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/)
 - [How to choose a private, offline file manager for Windows 11](https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/)
 - [How to transfer files between Windows and Linux without the cloud](https://kestrel.rajatmalik.dev/guides/transfer-files-windows-linux-without-cloud/)
-**Developer tools, no terminal required.** Copy Path As, Copy Folder Structure, Open in Terminal and Calculate SHA-256 are built into Kestrel.
+**Developer tools, no terminal required.** Copy Path As, Copy Folder Structure, Open in Terminal and Calculate SHA-256 are built into Kestrel on Windows 11, Linux and macOS.

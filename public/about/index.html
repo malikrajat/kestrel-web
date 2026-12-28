@@ -30,12 +30,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. On your machine." />
+    <meta property="og:image:alt" content="Kestrel — Completely private. Completely offline. Fast. On your machine." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="About this site — Kestrel" />
     <meta name="twitter:description" content="How kestrel.rajatmalik.dev is made: the water shader, real screenshots, typefaces and the maker behind Kestrel." />
     <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Kestrel — completely private, offline file manager for Windows 11 and Linux." />
+    <meta name="twitter:image:alt" content="Kestrel — completely private, offline, fast file manager for Windows 11, Linux and macOS." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -80,7 +80,7 @@
             "breadcrumb": { "@id": "https://kestrel.rajatmalik.dev/about/#breadcrumb" },
             "about": { "@id": "https://kestrel.rajatmalik.dev/#app" },
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
-            "dateModified": "2026-12-25",
+            "dateModified": "2026-12-26",
             "inLanguage": "en"
           }
         ]
@@ -114,19 +114,19 @@
 
     <main class="doc" id="main">
       <p class="doc__eyebrow">About this site</p>
-      <h1>A small site about a swift tool.</h1>
+      <h1>A small site about a fast tool.</h1>
       <div class="doc__meta">
         <span>kestrel.rajatmalik.dev</span>
-        <span>Updated 25 December 2026</span>
+        <span>Updated 26 December 2026</span>
         <span>Static · analytics disclosed</span>
       </div>
 
       <p class="doc__lead">
-        This is the product site for <strong>Kestrel</strong>, a native file manager for Windows 11
-        and Linux. The app lives in its own repository and is never modified from here; this
-        project only describes it, shows real captures of it and links to the installer. Every
-        claim on the home page can be traced to the application's source, documentation or
-        performance audit.
+        This is the product site for <strong>Kestrel</strong>, a fast, native file manager for
+        <strong>Windows 11, Linux and macOS</strong>. The app lives in its own repository and is
+        never modified from here; this project only describes it, shows real captures of it and
+        links to the Windows installer, macOS build guide and source. Every claim on the home page
+        can be traced to the application's source, documentation or performance audit.
       </p>
 
       <h2>Why the water?</h2>
@@ -152,11 +152,11 @@
       <ul class="colophon">
         <li><strong>Stack</strong><span>Vite, TypeScript and plain HTML and CSS — no UI framework. The home page uses one small module for interactions and one for the water shader; the contact page is a second Vite entry with its own small script for validation, mail delivery and the hCaptcha widget. Both pages are static HTML, so crawlers and visitors without JavaScript still get every word and a working mail fallback.</span></li>
         <li><strong>Typefaces</strong><span>Inter for reading, Space Grotesk for display and JetBrains Mono for labels and keys. All three are bundled from this domain under the SIL Open Font License 1.1; their licence texts ship in <code>/fonts/</code>.</span></li>
-        <li><strong>Screenshots</strong><span>Every product image in <code>/screenshots/</code> is a capture of the Kestrel production interface using its built-in demo file set, exported as WebP. The Content-view row anatomy, the Job Center and the Nearby Transfer pairing panel are labelled illustrations or schematics, not screenshots. The hero wraps the real capture in a decorative “your machine” boundary, privacy chips and a “Local only” bar label drawn in CSS and inline SVG — a visual metaphor, not an extra app feature.</span></li>
+        <li><strong>Screenshots</strong><span>Every product image in <code>/screenshots/</code> is a capture of the Kestrel production interface (Windows build) using its built-in demo file set, exported as WebP; the macOS app carries the same views and features with native traffic lights and Finder/Quick Look integration. The Content-view row anatomy, the Job Center and the Nearby Transfer pairing panel are labelled illustrations or schematics, not screenshots. The hero wraps the real capture in a decorative “your machine” boundary, privacy chips and a “Local only” bar label drawn in CSS and inline SVG — a visual metaphor, not an extra app feature.</span></li>
         <li><strong>Performance numbers</strong><span>Taken from the December 2026 Kestrel performance and footprint audit on a Windows 11 reference machine. The home page's “How these numbers were measured” panel explains the host, the full seven-process WebView2 memory total and the limits; the full methodology lives in the repository at <code>docs/qa/performance.md</code>.</span></li>
-        <li><strong>Privacy</strong><span>The Kestrel app is private by design: no analytics, no cookies, no ads, no tracking and no remote logging inside the application. This website uses Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare Web Analytics to count visits; the home page and static documents load no third-party fonts, videos or iframes, and the <a href="/contact/">contact page</a> adds Web3Forms and hCaptcha only when you open and use its form. Browser storage is three local preferences (theme, water on/off, and keyboard preset preview) plus cookies that measurement tags in the Google Tag Manager container may set, described in the <a href="/privacy/">privacy notice</a> — your files never leave your machine.</span></li>
+        <li><strong>Privacy</strong><span>The Kestrel app is private by design: no analytics, no cookies, no ads, no tracking and no remote logging inside the application. This website uses Google Tag Manager (GTM-N7MLV3HZ) and Cloudflare Web Analytics to count visits; the home page and static documents load no third-party fonts, videos or iframes, and the <a href="/contact/">contact page</a> adds Web3Forms and hCaptcha only when you open and use its form. Browser storage is three local preferences (theme, water on/off, and keyboard preset preview) plus cookies that measurement tags in the Google Tag Manager container may set, described in the <a href="/privacy/">privacy notice</a> — your data stays on your local machine.</span></li>
         <li><strong>Crawlers &amp; agents</strong><span>The site is static HTML readable without JavaScript, with a <a href="/sitemap.xml">sitemap</a> (including image captions), <a href="/robots.txt">robots.txt</a> that welcomes search and AI crawlers, <a href="/llms.txt">llms.txt</a>, a full plain-Markdown copy in <a href="/llms-full.txt">llms-full.txt</a>, Markdown mirrors of each document, and a machine-readable <a href="/kestrel.json">kestrel.json</a> fact sheet with the installer URL, byte size and SHA-256 digest. Structured data covers the app, author, FAQ, install steps, articles and press assets. An IndexNow key and script help search engines pick up new pages after deployment. There are no invented ratings, user counts or testimonials anywhere on this site.</span></li>
-        <li><strong>Media &amp; sharing</strong><span>Social cards use one optimised 1200×630 JPEG with complete Open Graph and Twitter metadata on every indexable page. Screenshots are real WebP captures with responsive 720 px variants and dimensions on every <code>&lt;img&gt;</code>. The <a href="/press/">press &amp; media kit</a> collects boilerplate, honest caveats, logos, all captures and plain share links; <a href="/guides/">guides</a> cover private file management, Finder-style browsing, cloud-free Windows↔Linux transfer and developer copy tools.</span></li>
+        <li><strong>Media &amp; sharing</strong><span>Social cards use one optimised 1200×630 JPEG with complete Open Graph and Twitter metadata on every indexable page. Screenshots are real WebP captures with responsive 720 px variants and dimensions on every <code>&lt;img&gt;</code>. The <a href="/press/">press &amp; media kit</a> collects boilerplate, honest caveats, logos, all captures and plain share links; <a href="/guides/">guides</a> cover private file management, Finder-style browsing, cloud-free Windows↔Linux (and macOS) transfer and developer copy tools.</span></li>
       </ul>
 
       <h2>The maker</h2>
@@ -182,10 +182,15 @@
 
       <p>
         <a class="btn" href="/">Back to Kestrel <span aria-hidden="true">→</span></a>
+        <a class="btn btn--sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg> Sponsor Kestrel on GitHub</a>
         <a class="btn btn--ghost" href="/press/">Press &amp; media kit</a>
       </p>
 
       <footer class="doc-footer">
+        <a class="doc-sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Kestrel on GitHub Sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg>
+          Sponsor Kestrel on GitHub
+        </a>
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>

@@ -129,7 +129,9 @@ try {
   check(meta.imagesMissingDims === 0, 'every home image declares width and height');
   check(meta.installSteps.length === 3 && meta.installSteps.join(' ').includes('Get-FileHash') && meta.installSteps.join(' ').includes('More info') && meta.installSteps.join(' ').includes('Run anyway'), 'download card shows download, verify and SmartScreen install steps');
   check(meta.shareLinks.some((href) => href.includes('twitter.com/intent')) && meta.shareLinks.some((href) => href.includes('reddit.com/submit')) && meta.shareLinks.some((href) => href.includes('news.ycombinator.com')) && meta.shareLinks.some((href) => href.includes('linkedin.com/sharing')) && meta.shareLinks.some((href) => href.startsWith('mailto:')) && meta.shareTitle.includes('word of mouth'), 'footer offers plain share links for the main networks plus email');
-  check((await page.locator('.hero__promise').innerText()).includes('Your data never leaves your machine'), 'hero carries the on-machine promise');
+  const heroPromiseText = (await page.locator('.hero__promise').innerText()).replace(/\s+/g, ' ');
+  check(heroPromiseText.includes('Your data stays on your local machine') && heroPromiseText.includes('Your data is your data') && heroPromiseText.includes('no account, no credit card'), 'hero carries the local-machine, data-ownership and no-account/no-card promise');
+  check((await page.locator('.hero__title').innerText()).includes('Fast.'), 'hero headline highlights speed alongside privacy and offline');
   check((await page.locator('.hero__boundary-label').innerText()).toLowerCase().includes('your machine'), 'hero visual frames the app inside the visitor’s machine');
   check((await page.locator('.privacy-pillar').count()) === 4, 'privacy section shows the four privacy pillars');
   check((await page.locator('.faq__item summary').allTextContents()).some((text) => text.includes('Does my data ever leave my machine?')), 'FAQ answers whether data leaves the machine');
@@ -141,11 +143,17 @@ try {
     'home copy states no credit card, no account creation, no tracking, no remote logging and data ownership',
   );
   check(
-    homeText.includes('Volumes on this PC. Read-only discovery.') &&
+    homeText.includes('Now on Mac. One universal app.') &&
+      homeText.includes('Every drive, opened inside Kestrel.') &&
+      homeText.includes('Safe by default on foreign drives.') &&
       homeText.includes('Item Info') &&
       homeText.includes('New menu, no office suite needed.') &&
       homeText.includes('Menus that answer back.'),
-    'home copy documents the new volume discovery, Item Info, New-menu templates and menu features',
+    'home copy documents the new macOS app, in-app volume browser, safe foreign-drive handling, Item Info, New-menu templates and menu features',
+  );
+  check(
+    homeText.includes('Windows 11') && homeText.includes('macOS 11+') && homeText.includes('Apple Silicon') && homeText.includes('FAT12/16/32 and exFAT'),
+    'home copy names Windows, Linux and macOS, Apple Silicon/Intel and the volume filesystem support',
   );
   check(homeText.includes('Google Tag Manager') && homeText.includes('Cloudflare Web Analytics'), 'home privacy card discloses website measurement');
   const footprintText = await page.locator('.footprint').innerText();
@@ -183,9 +191,13 @@ try {
   check(faqType?.mainEntity?.length === faqCount, `FAQ structured data matches visible questions (${faqType?.mainEntity?.length} vs ${faqCount})`);
   check(faqCount >= 8, 'FAQ has at least eight questions');
   check(
-    faqType?.mainEntity?.some((question) => question.name === 'Do I need an account, a credit card or a subscription?') &&
-      faqType?.mainEntity?.some((question) => question.name === 'Can Kestrel inspect drives Windows or Linux has not mounted?'),
-    'FAQ structured data covers no card/no account and read-only volume inspection',
+    faqCount === 15 &&
+      faqType?.mainEntity?.some((question) => question.name === 'Do I need an account, a credit card or a subscription?') &&
+      faqType?.mainEntity?.some((question) => question.name === 'Does Kestrel run on macOS?') &&
+      faqType?.mainEntity?.some((question) => question.name === 'Can Kestrel open drives formatted for another OS?') &&
+      faqType?.mainEntity?.some((question) => question.name === 'Can I use a Windows NTFS pen drive on a MacBook?') &&
+      faqType?.mainEntity?.some((question) => question.name === 'What is not included yet?'),
+    'FAQ structured data covers no card/no account, macOS, foreign-drive and NTFS questions',
   );
 
   /* Water surface + interactions */
@@ -535,9 +547,24 @@ try {
       const docImageCount = await docPage.evaluate(() => document.querySelectorAll('main img').length);
       if (docImageCount > 0) {
         const brokenDocImages = await docPage.evaluate(async () => {
+          const images = Array.from(document.querySelectorAll('main img'));
+          for (const img of images) {
+            img.scrollIntoView({ block: 'center' });
+            await new Promise((resolve) => setTimeout(resolve, 40));
+          }
           window.scrollTo(0, document.documentElement.scrollHeight);
-          await new Promise((resolve) => setTimeout(resolve, 900));
-          return Array.from(document.querySelectorAll('main img'))
+          await Promise.all(
+            images.map((img) =>
+              img.complete
+                ? Promise.resolve()
+                : new Promise((resolve) => {
+                    img.addEventListener('load', resolve, { once: true });
+                    img.addEventListener('error', resolve, { once: true });
+                    setTimeout(resolve, 5000);
+                  }),
+            ),
+          );
+          return images
             .filter((img) => !img.complete || img.naturalWidth === 0)
             .map((img) => img.getAttribute('src'));
         });
@@ -574,7 +601,7 @@ try {
   await pressCopy.click();
   await docPage.waitForTimeout(180);
   check((await pressCopy.textContent())?.includes('Copied'), 'press boilerplate copy button reports copied');
-  check((await docPage.evaluate(() => navigator.clipboard.readText().catch(() => ''))).includes('Kestrel is a swift, native file manager'), 'press boilerplate copy button copies the paragraph text');
+  check((await docPage.evaluate(() => navigator.clipboard.readText().catch(() => ''))).includes('Kestrel is a fast, native file manager'), 'press boilerplate copy button copies the paragraph text');
   await docPage.waitForTimeout(2300);
   check((await pressCopy.textContent()) === 'Copy one-liner', 'press boilerplate copy button label restores');
   await docPage.goto(new URL('/privacy/', origin).href, { waitUntil: 'networkidle' });
@@ -895,7 +922,7 @@ try {
     '/press/index.md': ['# Everything a writer needs to cover Kestrel.', '## Quick facts', '## Boilerplate', '## Screenshots', '## Share Kestrel'],
     '/privacy/index.md': ['# Privacy, in plain language.', '## The short version', '### The contact form', 'Google Tag Manager'],
     '/terms/index.md': ['# Terms, without the fine-print maze.', '## Downloads, checksums and release status', 'Google Tag Manager'],
-    '/about/index.md': ['# A small site about a swift tool.', '## Why the water?', 'Google Tag Manager'],
+    '/about/index.md': ['# A small site about a fast tool.', '## Why the water?', 'Google Tag Manager'],
     '/contact/index.md': ['# Talk to the person who built it.', 'contact@rajatmalik.dev', '## Other ways in'],
     '/guides/index.md': ['# Guides for calm, private file management.', 'How to transfer files between Windows and Linux without the cloud'],
     '/guides/private-file-manager-windows/index.md': ['# How to choose a private, offline file manager for Windows 11.', '## The seven-question checklist'],
@@ -940,12 +967,14 @@ try {
     'kestrel.json states no credit card, payment data, tracking or remote logging and local-only logs',
   );
   check(
-    facts.features.some((feature) => feature.includes('Volumes on this PC')) &&
+    facts.features.some((feature) => feature.includes('In-app universal volume browser')) &&
+      facts.features.some((feature) => feature.includes('Universal macOS app')) &&
       facts.features.some((feature) => feature.includes('New menu templates')) &&
       facts.features.some((feature) => feature.includes('Item Info')) &&
-      facts.limits.some((limit) => limit.includes('Volume Hub')) &&
-      facts.limits.some((limit) => limit.includes('read-only')),
-    'kestrel.json lists the new features and why Volume Hub is read-only',
+      facts.limits.some((limit) => limit.includes('read-only')) &&
+      facts.limits.some((limit) => limit.includes('macOS')) &&
+      facts.limits.some((limit) => limit.includes('FAT12/16/32')),
+    'kestrel.json lists the new macOS, volume-browser, templates and Item Info features and honest limits',
   );
   check(
     facts.performance?.installer?.standaloneBytes === 5_602_797 &&

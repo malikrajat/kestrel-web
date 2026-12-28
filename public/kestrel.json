@@ -1,7 +1,7 @@
 {
   "name": "Kestrel",
-  "tagline": "Completely private. Completely offline. On your machine.",
-  "description": "A swift, native, completely private file manager for Windows 11 and Linux. Your data never leaves your machine: no account, no credit card, no tracking, no telemetry, no remote logging and no cloud, and browsing, previews, archives, search, volume inspection and file operations all work offline.",
+  "tagline": "Completely private. Completely offline. Fast. On your machine.",
+  "description": "A fast, native, completely private file manager for Windows 11, Linux and macOS (one universal app for Apple Silicon and Intel). Your data stays on your local machine and never leaves it: no account, no credit card, no tracking, no telemetry, no remote logging and no cloud. Browsing, previews, archives, search, in-app volume browsing and file operations all work offline.",
   "url": "https://kestrel.rajatmalik.dev/",
   "source": "https://github.com/malikrajat/kestrel",
   "issues": "https://github.com/malikrajat/kestrel/issues",
@@ -17,9 +17,13 @@
   "platforms": {
     "supported": [
       "Windows 11 and newer (x64 primary; Arm64 best-effort)",
-      "Linux (Wayland first, X11 supported; Ubuntu 24.04+ and Fedora current are reference desktops; AppImage, deb and rpm packages)"
+      "Linux (Wayland first, X11 supported; Ubuntu 24.04+ and Fedora current are reference desktops; AppImage, deb and rpm packages)",
+      "macOS 11+ (one universal .app + .dmg for Apple Silicon arm64 and Intel x86_64; built on a Mac with `pnpm dist:mac`)"
     ],
-    "notSupported": ["Windows 10", "macOS", "iOS", "Android"]
+    "notSupported": ["Windows 10", "iOS", "Android"],
+    "outOfScope": [
+      "Apple-only services: AirDrop, iCloud authentication/sync engine, Handoff, Continuity, Universal Clipboard, Sidecar and iPhone Mirroring"
+    ]
   },
   "download": {
     "windows": {
@@ -32,6 +36,13 @@
       "signing": "Unsigned local release-candidate build. Authenticode signing and Microsoft Store identity are pending; Windows SmartScreen may ask the user to confirm.",
       "verifyPowerShell": "(Get-FileHash .\\Kestrel_x64-setup.exe -Algorithm SHA256).Hash",
       "installNote": "Run the installer. If SmartScreen appears for this unsigned build, choose More info, then Run anyway."
+    },
+    "macos": {
+      "buildCommand": "pnpm dist:mac",
+      "artifacts": "Universal .app + .dmg (arm64 + x86_64)",
+      "url": "https://github.com/malikrajat/kestrel/releases",
+      "buildGuide": "https://github.com/malikrajat/kestrel/blob/main/docs/release/build.md",
+      "note": "Built on a Mac with Xcode Command Line Tools; the script installs both Rust targets and verifies arm64 + x86_64 with lipo. No signed or notarized macOS artifact is hosted on this page yet; local builds are unsigned unless Apple Developer signing/notarization credentials are configured, and real-Mac interactive QA, VoiceOver and Gatekeeper acceptance remain manual release steps. Optional NTFS read-write needs external macFUSE + ntfs-3g (not bundled)."
     },
     "linux": {
       "packages": ["AppImage", "deb", "rpm"],
@@ -58,10 +69,15 @@
     "worksOffline": true,
     "localLogsOnly": true,
     "indexing": "Strictly opt-in per folder; content extraction off by default; local SQLite FTS5 index.",
-    "nearbyTransfer": "Off by default; LAN-only UDP discovery on 47823 and direct mutually authenticated TLS with ephemeral certificates and a six-digit pairing code; no cloud relay.",
-    "updateChecks": "Optional GitHub Releases update checks for the configured repository are the only online feature on by default; they send no identifiers, file names or usage data and can be turned off or the repository cleared.",
-    "volumeDiscovery": "Read-only partition and filesystem discovery plus disk-image inspection. No writes to drives, no kernel driver, no FUSE, no mounting. Optional elevated scan uses the normal UAC/pkexec prompt; its temporary result file is read and deleted, and nothing is uploaded.",
-    "localData": ["%APPDATA%\\Kestrel", "%LOCALAPPDATA%\\Kestrel (Windows)", "XDG config, data, cache and state directories (Linux)"],
+    "nearbyTransfer": "Off by default; LAN-only UDP discovery on 47823 and direct mutually authenticated TLS on TCP 47824 with ephemeral certificates and a six-digit pairing code. Windows, Linux and macOS use the same protocol. No cloud relay.",
+    "updateChecks": "Optional GitHub Releases update checks for the configured repository are the only online feature on by default; they send no identifiers, file names or usage data and can be turned off or the repository cleared. Nothing is downloaded or installed automatically.",
+    "volumeAccess": "In-app local volume browser: readable foreign partitions and disk images open read-only by default (NTFS, ext2/3/4, APFS containers and child volumes, HFS+/HFSX, ISO 9660, UDF). Only FAT12/16/32 and exFAT can be edited in-app, and only after an explicit per-session confirmation; dirty, hibernated or OS-mounted volumes stay read-only. ext4/HFS+ write helpers and BitLocker/LUKS unlock engines are gated and not shipped; btrfs/XFS/ReFS/classic HFS/swap/LVM2 are detect-only. No kernel driver, FUSE layer or formatting. Raw access uses an on-demand UAC/pkexec/osascript helper serving bounded ranges for the confirmed volume, exits when the session closes, and the webview never receives raw device read/write IPC. Optional 'Remember for this volume' stores only a stable id (off by default); passwords are zeroized and never logged or saved.",
+    "localData": [
+      "%APPDATA%\\Kestrel",
+      "%LOCALAPPDATA%\\Kestrel (Windows)",
+      "XDG config, data, cache and state directories (Linux)",
+      "~/Library/Application Support/Kestrel, ~/Library/Caches/Kestrel, ~/Library/Logs/Kestrel (macOS)"
+    ],
     "privacyNotice": "https://kestrel.rajatmalik.dev/privacy/"
   },
   "performance": {
@@ -77,50 +93,64 @@
     "installer": { "standaloneBytes": 5602797, "standaloneLabel": "5.3 MB", "msiFallbackMiB": 4.59, "msixMiB": 3.74 },
     "idleMemory": { "appProcessWsMb": 41.4, "appProcessPrivateMb": 12.9, "webviewTreeWsMb": 465.8, "webviewTreePrivateMb": 193.0, "processes": 7 },
     "cacheCaps": { "previewMiB": 32, "previewEntries": 96, "thumbnails": 600, "icons": 2000 },
-    "comparisonNote": "Architectural, not benchmarks of other file managers: no Electron, no bundled Chromium, no Node runtime. WebView2 is the shared Windows runtime; total tree memory is disclosed in full.",
+    "comparisonNote": "Architectural, not benchmarks of other file managers: no Electron, no bundled Chromium, no Node runtime. WebView2 is the shared Windows runtime; total tree memory is disclosed in full. Speed and footprint figures were measured on Windows 11; the macOS and Linux builds share the codebase but are not benchmarked here.",
     "methodology": "https://github.com/malikrajat/kestrel/blob/main/docs/qa/performance.md"
   },
+  "tests": {
+    "frontend": "288 Vitest tests across 49 files",
+    "rustWindows": "442 tests passed, 0 failed, 2 ignored in cargo test --workspace",
+    "rustLinuxWsl": "457 tests passed, 0 failed, 2 ignored in cargo test --workspace on WSL2 Ubuntu 24.04",
+    "macosPlatform": "23 pure-helper tests passed on kestrel-platform-macos; aarch64-apple-darwin cross-check clean",
+    "note": "Test counts from the 2026-12-26 working tree verification reports."
+  },
   "features": [
+    "Completely private and completely offline: your files, tags, search index, local logs and settings stay on your local machine and never leave it",
+    "No account, no credit card, no subscription, no tracking, no telemetry and no remote logging; local diagnostic logs stay on your machine",
+    "Fast by design: 5.3 MB installer, 804 ms cold-start p50, 196 ms scan of 100,000 entries, 95.3% of native copy speed and 0.0% idle CPU on the reference Windows 11 machine",
     "Seven virtualized views: Icons with Stacks, Tiles, Content, List, Details, Columns and Gallery",
     "Finder-style Quick Look with Space, arrow navigation, full-screen and image rotation",
     "Tabs that tear off into new windows, session restore, dual pane and linked navigation",
     "Command palette with fuzzy search for commands, settings, recents, tags and paths",
-    "Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center",
-    "Conflict handling with Replace, Skip, Keep Both, Merge and apply-to-all",
+    "Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict handling with Replace, Skip, Keep Both, Merge and apply-to-all",
     "Undo and redo across file operations, plus a crash-recovery operation journal",
     "Archive browsing, extraction and compression for ZIP, 7z, TAR and TAR.GZ with optional AES-256",
     "Batch rename with regex, tokens, live preview, conflict checks and undo",
-    "Built-in New menu templates without an office suite: Bitmap, Word, PowerPoint, Excel and ZIP alongside Folder, Shortcut and Text Document",
+    "Built-in New menu templates without an office suite: Bitmap, Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and ZIP alongside Folder, Shortcut and Text Document",
     "Sort menu, View sort/group submenus and per-column header menus for sorting, grouping, selection, fitting, resetting widths and hiding columns",
     "Columns Item Info metadata column with item counts in column headers and the status bar",
     "Expanded keyboard shortcuts for tabs, panes, selection, sorting, navigation and Settings",
     "Opt-in local SQLite FTS5 search with query tokens, live unindexed search and Smart Folders",
-    "Encrypted LAN-only Nearby Transfer between Windows and Linux",
-    "This PC Volumes on this PC: read-only discovery of physical disks and partitions including OS-unmounted volumes, filesystem badges, optional elevated read-only scan and disk-image inspection (in-app browsing and writes are not included yet)",
-    "Windows shell context menus, Win+Shift+E global hotkey, Taskbar Jump List and WSL discovery",
-    "Linux Wayland and X11 support, XDG launchers, portals and GVFS mounts",
+    "Encrypted LAN-only Nearby Transfer between Windows, Linux and macOS: UDP 47823 discovery, direct mutually authenticated TLS on TCP 47824, six-digit pairing code",
+    "In-app universal volume browser: browse readable foreign partitions and disk images read-only (NTFS, ext2/3/4, APFS containers and child volumes, HFS+/HFSX, ISO 9660, UDF); edit FAT12/16/32 and exFAT only after explicit per-session consent; safely eject; dirty/hibernated/OS-mounted volumes stay read-only; no kernel driver or FUSE layer",
+    "Windows shell context menus, Win+Shift+E global hotkey, Taskbar Jump List, WSL discovery, native network/cloud-root integration",
+    "Linux Wayland and X11 support, XDG launchers, portals, GVFS mounts, udisks2 and freedesktop Trash with Put Back",
+    "Universal macOS app for Apple Silicon and Intel: one arm64 + x86_64 .app/.dmg with native Finder/Quick Look icons and thumbnails, AppKit clipboard and drag-out, macOS Trash with Put Back, diskutil/hdiutil drives, Disk Utility, Finder network mounts with Keychain, Bonjour discovery, Spotlight/Recoll connectors, osascript notifications, Terminal/iTerm2/Warp/kitty/Alacritty/WezTerm and macOS-style keyboard preset by default",
+    "Optional macOS NTFS read-write through an external macFUSE + ntfs-3g helper (not bundled); in-app NTFS stays read-only on every platform",
     "Quick Actions and power tools: PDFs from images, image conversion, duplicate finder, checksums, disk usage treemap, split/join and folder compare preview",
     "Developer tools: Copy Path As (absolute, relative, parent, quoted, Unix, file URL, Markdown), Copy Folder Structure, Open in Terminal and detected editors or IDEs",
     "Custom Actions with argument-array execution and a local Plugin API with a Settings manager",
-    "Light, dark and system themes, compact density, reduced motion, high contrast, keyboard presets and rebinding"
+    "Light, dark and system themes, compact density, reduced motion, high contrast, keyboard presets and rebinding",
+    "No telemetry, no accounts, no credit card, no advertising and no cloud dependency"
   ],
   "limits": [
-    "Volume Hub currently discovers disks and partitions and inspects disk images read-only; browsing files inside an unmounted volume, copying files out and writing to drives are not available yet.",
-    "Optional elevated raw volume scanning requires Administrator/root; without it Kestrel falls back to OS mount metadata. No kernel driver or FUSE layer is installed.",
+    "In-app volume browsing keeps NTFS, ext2/3/4, APFS and HFS+ read-only; only FAT12/16/32 and exFAT can be edited in-app, after explicit consent. ext4/HFS+ write helpers and BitLocker/LUKS unlock engines are gated and not shipped; FileVault APFS unlock has not been validated against a real macOS-created FileVault image; btrfs, XFS, ReFS, classic HFS, swap and LVM2 are detect-only.",
+    "Raw volume access needs an on-demand Administrator/root/authorization prompt (UAC, pkexec or macOS osascript); no kernel driver, FUSE layer or background service is installed. Kestrel never formats, partitions or repairs drives. Permanent deletes on raw volumes have no Trash or undo; symbolic links, ACLs, xattrs, ADS and resource forks are not copied; volume preview staging is capped at 64 MiB.",
+    "Optional macOS NTFS read-write requires external macFUSE + ntfs-3g (not bundled); without it macOS mounts NTFS read-only and in-app NTFS stays read-only.",
+    "The macOS port is implemented as a universal .app/.dmg built with pnpm dist:mac and covered by pure-helper tests; no signed/notarized macOS artifact is hosted on this page yet, local builds are unsigned unless Apple Developer signing/notarization credentials are configured, and real-Mac interactive QA, VoiceOver and Gatekeeper acceptance remain manual release steps.",
+    "The Windows installer is an unsigned local release-candidate build; Authenticode signing and Microsoft Store identity are pending.",
     "In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback.",
     "RAR archives can be read only when 7-Zip is installed; RAR creation is not supported.",
-    "Folder compare is a read-only preview, not a two-way sync.",
-    "Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems.",
+    "Folder compare is a read-only preview, not a two-way sync. Secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems.",
     "Plugins are managed and tested from Settings and through the API; automatic insertion into main context menus is not wired yet.",
     "Nearby Transfer interrupted transfers do not resume yet; partial files are cleaned up so a retry starts clean.",
-    "The interface ships in English.",
-    "The Windows installer is an unsigned release-candidate build; Authenticode signing and Microsoft Store identity are pending."
+    "Apple-only services such as AirDrop, iCloud authentication, Handoff, Continuity, Sidecar and iPhone Mirroring are out of scope.",
+    "The interface ships in English. Windows 10, iOS and Android are not supported."
   ],
   "technology": {
     "framework": "Tauri 2",
     "backend": "Rust",
     "frontend": "React and TypeScript",
-    "webView": "WebView2 on Windows, WebKitGTK on Linux",
+    "webView": "WebView2 on Windows, WebKitGTK on Linux, native WKWebView/AppKit platform integration on macOS",
     "notIncluded": ["Electron", "bundled Chromium", "Node runtime"]
   },
   "author": {
@@ -140,5 +170,5 @@
     "security": "https://kestrel.rajatmalik.dev/.well-known/security.txt",
     "contact": "mailto:contact@rajatmalik.dev"
   },
-  "lastUpdated": "2026-12-22"
+  "lastUpdated": "2026-12-26"
 }

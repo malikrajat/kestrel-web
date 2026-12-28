@@ -2,7 +2,7 @@
   "name": "kestrel-web",
   "version": "1.0.0",
   "private": true,
-  "description": "The product website for Kestrel — a swift, native file manager for Windows 11 and Linux.",
+  "description": "The product website for Kestrel — a fast, private, offline file manager for Windows 11, Linux and macOS.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",

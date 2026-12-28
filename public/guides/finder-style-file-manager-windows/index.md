@@ -5,7 +5,7 @@
 - Canonical URL: https://kestrel.rajatmalik.dev/guides/finder-style-file-manager-windows/
 - Full site Markdown: https://kestrel.rajatmalik.dev/llms-full.txt
 - Machine-readable facts: https://kestrel.rajatmalik.dev/kestrel.json
-- Generated from the rendered page on 2026-12-25.
+- Generated from the rendered page on 2026-12-26.
 
 ---
 
@@ -13,7 +13,7 @@ Guide · Browsing
 People who like macOS Finder usually mean a few specific habits: columns you can drill through, Space to preview a file without opening an app, colourful tags, saved searches that stay fresh and a big friendly icon grid. Those habits are not Apple-only ideas. Here is how they translate to Windows 11 — and how Kestrel rebuilds them natively rather than running Finder or cloning Explorer.
 
 ## What “Finder-style” actually means
-Kestrel is a native file manager for Windows 11 and Linux built from scratch with Tauri 2, a Rust backend and a React and TypeScript interface. It is not a fork of Windows File Explorer or macOS Finder, there are no Apple frameworks involved, and there is no macOS target. Finder concepts are re-implemented for Windows and Linux alongside Explorer’s file operations — one window with both sets of habits.
+Kestrel is a fast, native file manager for Windows 11, Linux and macOS built from scratch with Tauri 2, a Rust backend and a React and TypeScript interface. It is not a fork of Windows File Explorer or macOS Finder; Finder concepts are re-implemented natively for Windows, Linux and macOS alongside Explorer’s file operations — one window with both sets of habits. On macOS, Kestrel is one universal app for Apple Silicon and Intel with native Finder, Quick Look, AppKit clipboard and drag-out, Trash with Put Back, and the macOS-style keyboard preset by default. Apple-only services such as AirDrop, Handoff and iCloud authentication remain out of scope.
 | Finder habit | What Kestrel does | Shortcut |
 | --- | --- | --- |
 | Miller columns | Drill through nested folders in columns, with a preview shelf and sibling-folder menus on column headers. | `←` / `→` |
@@ -51,13 +51,14 @@ Finder flow is only half the story. Kestrel keeps the Windows file-management mu
 - Drives with capacity bars and native drive tools, mapped SMB drives, detected cloud sync roots, WSL distro shortcuts, native properties/sharing/history bridges, and a default-file-manager hook.
 - Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict choices Replace, Skip, Keep Both, Merge and apply-to-all; undo/redo and a crash-recovery journal.
 - Linux is a first-class target too: Wayland first with X11 supported, XDG launchers, portals, GVFS mounts/eject and freedesktop Trash with Put Back. AppImage, .deb and .rpm packages come from the same release workflow.
+- macOS is a universal Mac app: `pnpm dist:mac` builds one `.app` + `.dmg` for Apple Silicon and Intel, with Finder/Quick Look integration, Keychain network mounts, `diskutil`/`hdiutil` drives and Disk Utility, macOS Trash with Put Back, AppKit clipboard and drag-out, and the macOS-style keyboard preset by default. Local builds are unsigned unless Apple Developer signing/notarization is configured, and real-Mac interactive QA remains manual.
 
 ## Where File Explorer still fits
-Kestrel is honest about gaps. Volume Hub volume discovery and disk-image inspection are read-only — browsing files inside an OS-unmounted volume, copying files out and writing to drives are not available yet; in-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
+Kestrel is honest about gaps. The in-app volume browser opens readable foreign partitions and disk images: NTFS, ext2/3/4, APFS and HFS+ stay read-only, while FAT12/16/32 and exFAT can be edited in-app only after explicit consent; dirty, hibernated or OS-mounted volumes stay read-only, ext4/HFS+ write helpers and BitLocker/LUKS unlock engines are gated and not shipped, and btrfs/XFS/ReFS/classic HFS/swap/LVM2 are detect-only. In-app MTP browsing for phones and portable devices is deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is installed and RAR creation is not supported; folder compare is a read-only preview, not a two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested from Settings and automatic context-menu insertion is not wired yet; and the interface ships in English. The current Windows installer is an unsigned release candidate and the Microsoft Store identity is still pending; the macOS universal app is built from source with `pnpm dist:mac`, is unsigned unless Apple signing/notarization is configured, and real-Mac QA remains manual. If you need those today, File Explorer or another tool may still be the right fallback — Kestrel is designed to sit beside it, not break it.
 
 ### Keep reading
 - [How to choose a private, offline file manager for Windows 11](https://kestrel.rajatmalik.dev/guides/private-file-manager-windows/)
 - [How to transfer files between Windows and Linux without the cloud](https://kestrel.rajatmalik.dev/guides/transfer-files-windows-linux-without-cloud/)
 - [Copy a folder structure as Markdown or text for docs and AI prompts](https://kestrel.rajatmalik.dev/guides/copy-folder-structure-to-markdown/)
 - [The side-by-side comparison table on the home page](https://kestrel.rajatmalik.dev/#compare)
-**Windows power. Finder flow. Kestrel speed.** Free, MIT licensed, completely private and offline on Windows 11 and Linux.
+**Windows power. Finder flow. Kestrel speed.** Free, MIT licensed, completely private, offline and fast on Windows 11, Linux and macOS.

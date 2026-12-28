@@ -32,7 +32,7 @@
     <meta property="og:image:alt" content="Kestrel Columns view showing the Documents folder and a preview shelf with plan.md." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Finder-style file browsing on Windows 11" />
-    <meta name="twitter:description" content="Columns, Quick Look, tags, Stacks and Smart Folders rebuilt natively for Windows 11 and Linux." />
+    <meta name="twitter:description" content="Columns, Quick Look, tags, Stacks and Smart Folders rebuilt natively for Windows 11, Linux and macOS." />
     <meta name="twitter:image" content="https://kestrel.rajatmalik.dev/screenshots/views-columns.webp" />
     <meta name="twitter:image:alt" content="Kestrel Columns view on Windows 11 with plan.md in the preview shelf." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -76,7 +76,7 @@
             "headline": "Finder-style file browsing on Windows 11: Columns, Quick Look, tags and Stacks",
             "description": "What Finder habits such as Miller columns, Quick Look, tags, Stacks and Smart Folders look like on Windows 11, how Kestrel rebuilds them natively, and where File Explorer still fits.",
             "datePublished": "2026-12-19",
-            "dateModified": "2026-12-22",
+            "dateModified": "2026-12-26",
             "inLanguage": "en",
             "author": { "@id": "https://kestrel.rajatmalik.dev/#author" },
             "publisher": { "@id": "https://kestrel.rajatmalik.dev/#author" },
@@ -118,7 +118,7 @@
       <p class="doc__eyebrow">Guide · Browsing</p>
       <h1>Finder-style browsing on Windows 11, without the Mac.</h1>
       <div class="doc__meta">
-        <span>Updated 22 December 2026</span>
+        <span>Updated 26 December 2026</span>
         <span>8 min read</span>
         <span>Columns · Quick Look · Tags · Stacks</span>
       </div>
@@ -145,11 +145,14 @@
 
       <h2 id="what">What “Finder-style” actually means</h2>
       <p>
-        Kestrel is a native file manager for Windows 11 and Linux built from scratch with Tauri 2,
-        a Rust backend and a React and TypeScript interface. It is not a fork of Windows File
-        Explorer or macOS Finder, there are no Apple frameworks involved, and there is no macOS
-        target. Finder concepts are re-implemented for Windows and Linux alongside Explorer’s file
-        operations — one window with both sets of habits.
+        Kestrel is a fast, native file manager for Windows 11, Linux and macOS built from scratch
+        with Tauri 2, a Rust backend and a React and TypeScript interface. It is not a fork of
+        Windows File Explorer or macOS Finder; Finder concepts are re-implemented natively for
+        Windows, Linux and macOS alongside Explorer’s file operations — one window with both sets
+        of habits. On macOS, Kestrel is one universal app for Apple Silicon and Intel with native
+        Finder, Quick Look, AppKit clipboard and drag-out, Trash with Put Back, and the macOS-style
+        keyboard preset by default. Apple-only services such as AirDrop, Handoff and iCloud
+        authentication remain out of scope.
       </p>
 
       <div class="table-wrap">
@@ -257,21 +260,27 @@
         <li>Drives with capacity bars and native drive tools, mapped SMB drives, detected cloud sync roots, WSL distro shortcuts, native properties/sharing/history bridges, and a default-file-manager hook.</li>
         <li>Streaming copy and move with pause, resume, cancel, speed and ETA in the Job Center; conflict choices Replace, Skip, Keep Both, Merge and apply-to-all; undo/redo and a crash-recovery journal.</li>
         <li>Linux is a first-class target too: Wayland first with X11 supported, XDG launchers, portals, GVFS mounts/eject and freedesktop Trash with Put Back. AppImage, .deb and .rpm packages come from the same release workflow.</li>
+        <li>macOS is a universal Mac app: <code>pnpm dist:mac</code> builds one <code>.app</code> + <code>.dmg</code> for Apple Silicon and Intel, with Finder/Quick Look integration, Keychain network mounts, <code>diskutil</code>/<code>hdiutil</code> drives and Disk Utility, macOS Trash with Put Back, AppKit clipboard and drag-out, and the macOS-style keyboard preset by default. Local builds are unsigned unless Apple Developer signing/notarization is configured, and real-Mac interactive QA remains manual.</li>
       </ul>
 
       <h2 id="limits">Where File Explorer still fits</h2>
       <p>
-        Kestrel is honest about gaps. Volume Hub volume discovery and disk-image inspection are
-        read-only — browsing files inside an OS-unmounted volume, copying files out and writing
-        to drives are not available yet; in-app MTP browsing for phones and portable devices is
-        deferred to the system file manager fallback; RAR archives can be read only when 7-Zip is
-        installed and RAR creation is not supported; folder compare is a read-only preview, not a
-        two-way sync; secure delete is best-effort and cannot guarantee erasure on SSDs or
-        copy-on-write file systems; plugins are managed and tested from Settings and automatic
-        context-menu insertion is not wired yet; and the interface ships in English. The current
-        Windows installer is an unsigned release candidate and the Microsoft Store identity is
-        still pending. If you need those today, File Explorer or another tool may still be the
-        right fallback — Kestrel is designed to sit beside it, not break it.
+        Kestrel is honest about gaps. The in-app volume browser opens readable foreign partitions
+        and disk images: NTFS, ext2/3/4, APFS and HFS+ stay read-only, while FAT12/16/32 and exFAT
+        can be edited in-app only after explicit consent; dirty, hibernated or OS-mounted volumes
+        stay read-only, ext4/HFS+ write helpers and BitLocker/LUKS unlock engines are gated and not
+        shipped, and btrfs/XFS/ReFS/classic HFS/swap/LVM2 are detect-only. In-app MTP browsing for
+        phones and portable devices is deferred to the system file manager fallback; RAR archives
+        can be read only when 7-Zip is installed and RAR creation is not supported; folder compare
+        is a read-only preview, not a two-way sync; secure delete is best-effort and cannot
+        guarantee erasure on SSDs or copy-on-write file systems; plugins are managed and tested
+        from Settings and automatic context-menu insertion is not wired yet; and the interface
+        ships in English. The current Windows installer is an unsigned release candidate and the
+        Microsoft Store identity is still pending; the macOS universal app is built from source
+        with <code>pnpm dist:mac</code>, is unsigned unless Apple signing/notarization is
+        configured, and real-Mac QA remains manual. If you need those today, File Explorer or
+        another tool may still be the right fallback — Kestrel is designed to sit beside it, not
+        break it.
       </p>
 
       <h3>Keep reading</h3>
@@ -283,7 +292,7 @@
       </ul>
 
       <div class="cta-box">
-        <p><strong>Windows power. Finder flow. Kestrel speed.</strong> Free, MIT licensed, completely private and offline on Windows 11 and Linux.</p>
+        <p><strong>Windows power. Finder flow. Kestrel speed.</strong> Free, MIT licensed, completely private, offline and fast on Windows 11, Linux and macOS.</p>
         <div class="btn-row">
           <a class="btn" href="/#download">Download Kestrel <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/guides/">All guides</a>
@@ -291,6 +300,10 @@
       </div>
 
       <footer class="doc-footer">
+        <a class="doc-sponsor" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Kestrel on GitHub Sponsors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z" /></svg>
+          Sponsor Kestrel on GitHub
+        </a>
         <div class="doc-footer__links">
           <a href="/">Home</a>
           <a href="/#download">Download</a>
